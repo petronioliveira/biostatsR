@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html xmlns="http://www.w3.org/1999/xhtml" lang="pt" xml:lang="pt"><head>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="pt-BR" xml:lang="pt-BR"><head>
 
 <meta charset="utf-8">
 <meta name="generator" content="quarto-1.7.33">
@@ -95,7 +95,7 @@ div.csl-indent {
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-ea385d0e468b0dd5ea5bf0780b1290d9.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-364982630eef5352dd1537128a8ed5cb.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-806c95bdecf85540f7beab145150c922.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -285,7 +285,7 @@ window.Quarto = {
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true">
- <span class="menu-text">Módulo IV: Probabilidades e Distribuições</span></a>
+ <span class="menu-text">Parte IV - Probabilidades e Distribuições</span></a>
           <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true" aria-label="Alternar seção">
             <i class="bi bi-chevron-right ms-2"></i>
           </a> 
@@ -314,7 +314,7 @@ window.Quarto = {
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true">
- <span class="menu-text">Módulo V: Inferência Estatística</span></a>
+ <span class="menu-text">Parte V - Inferência Estatística</span></a>
           <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true" aria-label="Alternar seção">
             <i class="bi bi-chevron-right ms-2"></i>
           </a> 
@@ -436,6 +436,12 @@ window.Quarto = {
  <span class="menu-text"><span class="chapter-number">23</span>&nbsp; <span class="chapter-title">Análise de Sobrevida</span></span></a>
   </div>
 </li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./24-reg_log_bin.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">24</span>&nbsp; <span class="chapter-title">Regressão Logística Binária</span></span></a>
+  </div>
+</li>
       </ul>
   </li>
     </ul>
@@ -477,7 +483,7 @@ window.Quarto = {
 
 <header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./21-testesDiag.html">Parte IX - Bioestatística Aplicada à Epidemiologia</a></li><li class="breadcrumb-item"><a href="./21-testesDiag.html"><span class="chapter-number">21</span>&nbsp; <span class="chapter-title">Avaliação de testes diagnósticos</span></a></li></ol></nav>
 <div class="quarto-title">
-<div class="quarto-title-block"><div><h1 class="title"><span class="chapter-number">21</span>&nbsp; <span class="chapter-title">Avaliação de testes diagnósticos</span></h1><button type="button" class="btn code-tools-button" id="quarto-code-tools-source"><i class="bi"></i> Código</button></div></div>
+<div class="quarto-title-block"><div><h1 class="title"><span class="chapter-number">21</span>&nbsp; <span class="chapter-title">Avaliação de testes diagnósticos</span></h1><button type="button" class="btn code-tools-button dropdown-toggle" id="quarto-code-tools-menu" data-bs-toggle="dropdown" aria-expanded="false"><i class="bi"></i> Código</button><ul class="dropdown-menu dropdown-menu-end" aria-labelelledby="quarto-code-tools-menu"><li><a id="quarto-show-all-code" class="dropdown-item" href="javascript:void(0)" role="button">Mostrar o código</a></li><li><a id="quarto-hide-all-code" class="dropdown-item" href="javascript:void(0)" role="button">Esconder o código</a></li><li><hr class="dropdown-divider"></li><li><a id="quarto-view-source" class="dropdown-item" href="javascript:void(0)" role="button">Ver o código fonte</a></li></ul></div></div>
 </div>
 
 
@@ -497,12 +503,15 @@ window.Quarto = {
 <section id="pacotes-necessários-neste-capítulo" class="level2" data-number="21.1">
 <h2 data-number="21.1" class="anchored" data-anchor-id="pacotes-necessários-neste-capítulo"><span class="header-section-number">21.1</span> Pacotes necessários neste capítulo</h2>
 <div class="cell">
+<details class="code-fold">
+<summary>Mostrar código-fonte</summary>
 <div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>pacman<span class="sc">::</span><span class="fu">p_load</span>(epiR,</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>               flextable,</span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>               knitr,</span>
 <span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>               pROC,</span>
 <span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>               readxl,</span>
 <span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>               vcd)</span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
 </div>
 </section>
 <section id="sec-diagbayes" class="level2" data-number="21.2">
@@ -556,8 +565,11 @@ Cenário
 <h4 data-number="21.3.1.1" class="anchored" data-anchor-id="leitura-e-observação-dos-dados"><span class="header-section-number">21.3.1.1</span> Leitura e observação dos dados</h4>
 <p>Será usada a função <code>read_excel()</code> do pacote <code>readxl</code> para ler os dados e a função <code>str()</code> para observar a sua estrutura:</p>
 <div class="cell">
+<details class="code-fold">
+<summary>Mostrar código-fonte</summary>
 <div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>dados <span class="ot">&lt;-</span> readxl<span class="sc">::</span><span class="fu">read_excel</span> (<span class="st">"dados/dadosApendicite.xlsx"</span>)</span>
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="fu">str</span>(dados)</span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
 <div class="cell-output cell-output-stdout">
 <pre><code>tibble [156 × 3] (S3: tbl_df/tbl/data.frame)
  $ id        : num [1:156] 1 2 3 4 5 6 7 8 9 10 ...
@@ -567,6 +579,8 @@ Cenário
 </div>
 <p>As variáveis <code>apendicite</code> e <code>eco</code> foram exibidas como variáveis numéricas e serão transformadas em fatores:</p>
 <div class="cell">
+<details class="code-fold">
+<summary>Mostrar código-fonte</summary>
 <div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>dados<span class="sc">$</span>apendicite <span class="ot">&lt;-</span> <span class="fu">factor</span>(dados<span class="sc">$</span>apendicite,</span>
 <span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>                           <span class="at">levels =</span> <span class="fu">c</span>(<span class="dv">1</span>,<span class="dv">2</span>),</span>
 <span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>                           <span class="at">labels =</span> <span class="fu">c</span>(<span class="st">"Presente"</span>, </span>
@@ -576,13 +590,17 @@ Cenário
 <span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a>                    <span class="at">levels =</span> <span class="fu">c</span>(<span class="dv">1</span>,<span class="dv">2</span>),</span>
 <span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a>                    <span class="at">labels =</span> <span class="fu">c</span>(<span class="st">"Positivo"</span>, </span>
 <span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a>                               <span class="st">"Negativo"</span>))</span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
 </div>
 </section>
 <section id="construção-de-uma-tabela-de-contingência-2times2" class="level4" data-number="21.3.1.2">
 <h4 data-number="21.3.1.2" class="anchored" data-anchor-id="construção-de-uma-tabela-de-contingência-2times2"><span class="header-section-number">21.3.1.2</span> Construção de uma tabela de contingência <span class="math inline">\(2\times2\)</span></h4>
 <div class="cell">
+<details class="code-fold">
+<summary>Mostrar código-fonte</summary>
 <div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>tab_ap <span class="ot">&lt;-</span> <span class="fu">with</span>(dados, <span class="fu">table</span>(eco, apendicite, <span class="at">dnn =</span> <span class="fu">c</span> (<span class="st">"Eco"</span>, <span class="st">"Apendicite"</span>)))</span>
 <span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="fu">addmargins</span>(tab_ap, <span class="at">FUN =</span> sum)</span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
 <div class="cell-output cell-output-stdout">
 <pre><code>Margins computed over dimensions
 in the following order:
@@ -607,9 +625,12 @@ Eco        Presente Ausente sum
 </ul>
 <p>Os resultados serão atribuídos a um objeto de nome <code>diag</code>:</p>
 <div class="cell">
+<details class="code-fold">
+<summary>Mostrar código-fonte</summary>
 <div class="sourceCode cell-code" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>diag <span class="ot">&lt;-</span> epiR<span class="sc">::</span><span class="fu">epi.tests</span>(tab_ap, </span>
 <span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>                        <span class="at">conf.level =</span> <span class="fl">0.95</span>)</span>
 <span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>(diag)</span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
 <div class="cell-output cell-output-stdout">
 <pre><code>          Outcome +    Outcome -      Total
 Test +           85            7         92
@@ -664,17 +685,23 @@ Figura&nbsp;21.2: Prevalência e valor preditivo
 </div>
 <p>O VPP e o VPN são iguais a:</p>
 <div class="cell">
+<details class="code-fold">
+<summary>Mostrar código-fonte</summary>
 <div class="sourceCode cell-code" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>a <span class="ot">&lt;-</span> <span class="dv">7</span></span>
 <span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>b <span class="ot">&lt;-</span> <span class="dv">41</span></span>
 <span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>c <span class="ot">&lt;-</span> <span class="dv">4</span></span>
 <span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a>d <span class="ot">&lt;-</span> <span class="dv">104</span></span>
 <span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a>vpp <span class="ot">=</span> a<span class="sc">/</span>(a <span class="sc">+</span> b)</span>
 <span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(vpp, <span class="dv">3</span>)<span class="sc">*</span><span class="dv">100</span></span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] 14.6</code></pre>
 </div>
+<details class="code-fold">
+<summary>Mostrar código-fonte</summary>
 <div class="sourceCode cell-code" id="cb12"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a>vpn <span class="ot">=</span> d<span class="sc">/</span>(c <span class="sc">+</span> d)</span>
 <span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(vpn, <span class="dv">3</span>)<span class="sc">*</span><span class="dv">100</span></span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] 96.3</code></pre>
 </div>
@@ -711,20 +738,26 @@ Figura&nbsp;21.2: Prevalência e valor preditivo
 <p><strong>Probabilidade</strong> é a proporção de pessoas que apresentam uma determinada característica (teste positivo, sinal clínico).<br>
 <strong>Odds</strong> (chance) representa a razão entre duas características complementares, ou seja, a probabilidade de um evento dividido pela probabilidade do não evento (1 – evento). Ambos contêm as mesmas informações de maneiras diferentes. Por exemplo, usando os dados da tabela <code>tab_ap</code> (veja <a href="#sec-exapendicite" class="quarto-xref"><span>Seção 21.3.1</span></a>), verifica-se que a probabilidade (<em>p</em>) de uma ultrassonografia positiva para apendicite aguda é igual</p>
 <div class="cell">
+<details class="code-fold">
+<summary>Mostrar código-fonte</summary>
 <div class="sourceCode cell-code" id="cb14"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a>a <span class="ot">&lt;-</span> tab_ap[<span class="dv">1</span>,<span class="dv">1</span>]</span>
 <span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a>b <span class="ot">&lt;-</span> tab_ap[<span class="dv">1</span>,<span class="dv">2</span>]</span>
 <span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a>c <span class="ot">&lt;-</span> tab_ap[<span class="dv">2</span>,<span class="dv">1</span>]</span>
 <span id="cb14-4"><a href="#cb14-4" aria-hidden="true" tabindex="-1"></a>d <span class="ot">&lt;-</span> tab_ap[<span class="dv">2</span>,<span class="dv">2</span>]</span>
 <span id="cb14-5"><a href="#cb14-5" aria-hidden="true" tabindex="-1"></a>p <span class="ot">&lt;-</span> (a <span class="sc">+</span> b)<span class="sc">/</span>(a <span class="sc">+</span> b <span class="sc">+</span> c <span class="sc">+</span> d)</span>
 <span id="cb14-6"><a href="#cb14-6" aria-hidden="true" tabindex="-1"></a>p</span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] 0.5897436</code></pre>
 </div>
 </div>
 <p>e que o <em>odds</em> da ultrassonografia positiva<a href="#fn2" class="footnote-ref" id="fnref2" role="doc-noteref"><sup>2</sup></a> é</p>
 <div class="no-row-height column-margin column-container"><div id="fn2"><p><sup>2</sup>&nbsp;Existem duas maneiras de descrever uma estimativa de odds: ou como um número isolado, por exemplo, 0,25, subentendendo que expressa uma razão, 0,25:1,0, ou de forma clara como uma razão 1:4. Ou seja, para cada indivíduo com o fator existem quatro sem o fator. Tradicional e comumente usados no mundo das apostas em corridas de cavalos.</p></div></div><div class="cell">
+<details class="code-fold">
+<summary>Mostrar código-fonte</summary>
 <div class="sourceCode cell-code" id="cb16"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a> odds <span class="ot">&lt;-</span> (a <span class="sc">+</span> b)<span class="sc">/</span>(c <span class="sc">+</span> d) </span>
 <span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a> odds</span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] 1.4375</code></pre>
 </div>
@@ -733,8 +766,11 @@ Figura&nbsp;21.2: Prevalência e valor preditivo
 <p><span class="math display">\[p=\frac{odds}{1+odds}\]</span></p>
 <p>Voltando ao exemplo (<a href="#sec-exapendicite" class="quarto-xref"><span>Seção 21.3.1</span></a>):</p>
 <div class="cell">
+<details class="code-fold">
+<summary>Mostrar código-fonte</summary>
 <div class="sourceCode cell-code" id="cb18"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a>p <span class="ot">=</span> odds<span class="sc">/</span>(<span class="dv">1</span> <span class="sc">+</span> odds)</span>
 <span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a>p</span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] 0.5897436</code></pre>
 </div>
@@ -742,8 +778,11 @@ Figura&nbsp;21.2: Prevalência e valor preditivo
 <p>e</p>
 <p><span class="math display">\[odds=\frac{p}{1-p}\]</span></p>
 <div class="cell">
+<details class="code-fold">
+<summary>Mostrar código-fonte</summary>
 <div class="sourceCode cell-code" id="cb20"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a>odds <span class="ot">=</span> p<span class="sc">/</span>(<span class="dv">1</span><span class="sc">-</span>p)</span>
 <span id="cb20-2"><a href="#cb20-2" aria-hidden="true" tabindex="-1"></a>odds</span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] 1.4375</code></pre>
 </div>
@@ -755,6 +794,8 @@ Figura&nbsp;21.2: Prevalência e valor preditivo
 <p><span class="math display">\[p_{pos} = \frac{odds_{pos}}{1-odds_{pos}}\]</span></p>
 <p>No exemplo (<a href="#sec-exapendicite" class="quarto-xref"><span>Seção 21.3.1</span></a>), foi verificado que o LR (+) é igual a 2,32 e a prevalência de apendicite aguda é em torno de 7% pode-se prever a probabilidade de haver apendicite aguda, diante de uma ultrassonografia alterada:</p>
 <div class="cell">
+<details class="code-fold">
+<summary>Mostrar código-fonte</summary>
 <div class="sourceCode cell-code" id="cb22"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a>prev <span class="ot">&lt;-</span>  <span class="fl">0.07</span></span>
 <span id="cb22-2"><a href="#cb22-2" aria-hidden="true" tabindex="-1"></a>LR <span class="ot">&lt;-</span>  <span class="fl">2.32</span></span>
 <span id="cb22-3"><a href="#cb22-3" aria-hidden="true" tabindex="-1"></a></span>
@@ -765,6 +806,7 @@ Figura&nbsp;21.2: Prevalência e valor preditivo
 <span id="cb22-8"><a href="#cb22-8" aria-hidden="true" tabindex="-1"></a>p_pos <span class="ot">&lt;-</span> odds_pos<span class="sc">/</span>(odds_pos <span class="sc">+</span><span class="dv">1</span>)</span>
 <span id="cb22-9"><a href="#cb22-9" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb22-10"><a href="#cb22-10" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(p_pos, <span class="dv">3</span>)</span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] 0.149</code></pre>
 </div>
@@ -813,8 +855,11 @@ Figura&nbsp;21.4: Populações de indivíduos normais (curva em azul) e diabéti
 <h4 data-number="21.6.1.1" class="anchored" data-anchor-id="leitura-e-observação-dos-dados-1"><span class="header-section-number">21.6.1.1</span> Leitura e observação dos dados</h4>
 <p>Como é um arquivo em Excel, a leitura será realizada pela função <code>read_excel()</code> do pacote <code>readxl</code>:</p>
 <div class="cell">
+<details class="code-fold">
+<summary>Mostrar código-fonte</summary>
 <div class="sourceCode cell-code" id="cb24"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a>testes <span class="ot">&lt;-</span> readxl<span class="sc">::</span><span class="fu">read_excel</span>(<span class="st">"dados/dadosTestes.xlsx"</span>)</span>
 <span id="cb24-2"><a href="#cb24-2" aria-hidden="true" tabindex="-1"></a><span class="fu">str</span>(testes)</span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
 <div class="cell-output cell-output-stdout">
 <pre><code>tibble [145 × 5] (S3: tbl_df/tbl/data.frame)
  $ id    : num [1:145] 1 2 3 4 5 6 7 8 9 10 ...
@@ -826,7 +871,10 @@ Figura&nbsp;21.4: Populações de indivíduos normais (curva em azul) e diabéti
 </div>
 <p>A variável <code>doença</code> será transformada em fator:</p>
 <div class="cell">
+<details class="code-fold">
+<summary>Mostrar código-fonte</summary>
 <div class="sourceCode cell-code" id="cb26"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a>testes<span class="sc">$</span>doenca <span class="ot">&lt;-</span> <span class="fu">as.factor</span>(testes<span class="sc">$</span>doenca)</span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
 </div>
 <p>As curvas ROC são usadas para avaliar qual teste é mais útil para prever quais pacientes serão positivos para a doença. A hipótese nula é que a área sob a curva ROC é igual a 0,5, ou seja, a habilidade do teste para identificar casos positivos e negativos é a esperada por acaso.</p>
 <p>A <a href="#fig-status123" class="quarto-xref">Figura&nbsp;<span>21.5</span></a> mostra a quantidade de sobreposição na distribuição da medição dos testes bioquímicos contínuos em ambos os grupos doença positiva e doença negativa. No Teste 1, a sobreposição é completa e não haverá um ponto de corte que separe efetivamente os dois grupos. Nos Testes 2 e 3, há uma maior separação das medidas de teste entre os grupos, particularmente para Teste 3.</p>
@@ -863,6 +911,8 @@ Figura&nbsp;21.5: Resultado do teste vs doença
 <p>Usar a função com os argumentos variável resposta (<code>doenca</code>), variável preditora (<code>teste3</code>, <code>teste2</code> e <code>teste1</code>), indicação de que o gráfico deve ser desenhado (<code>plot = TRUE</code>). Como por padrão o gráfico é plotado com a sensibilidade no eixo <em>x</em> e a especificidade no eixo <em>y</em>; deve-se acrescentar o argumento <code>legacy.axes = TRUE</code> para aparecer o seu complemento, os falsos positivos (<span class="math inline">\(1 – especificidade\)</span>).</p>
 <p>Além desses, pode-se usar vários outros argumentos como: <code>print.auc = TRUE</code>, que imprime no gráfico a <code>AUC</code> e <code>ci</code> que é o intervalo de confiança da AUC. Para que a sensibilidade e especificidade apareçam como uma percentagem, deve-se usar o argumento <code>percent = TRUE</code>, pois o padrão é <code>FALSE</code>. Os demais argumentos são os rótulos dos eixos, cor da curva, largura da curva (<code>lwd</code>).</p>
 <div class="cell" data-layout-align="center">
+<details class="code-fold">
+<summary>Mostrar código-fonte</summary>
 <div class="sourceCode cell-code" id="cb27"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a>roc3 <span class="ot">&lt;-</span> <span class="fu">roc</span> (testes<span class="sc">$</span>doenca,</span>
 <span id="cb27-2"><a href="#cb27-2" aria-hidden="true" tabindex="-1"></a>             testes<span class="sc">$</span>teste3, </span>
 <span id="cb27-3"><a href="#cb27-3" aria-hidden="true" tabindex="-1"></a>             <span class="at">plot=</span><span class="cn">TRUE</span>,</span>
@@ -907,6 +957,7 @@ Figura&nbsp;21.5: Resultado do teste vs doença
 <span id="cb27-42"><a href="#cb27-42" aria-hidden="true" tabindex="-1"></a><span class="fu">text</span> (<span class="fl">0.73</span>,<span class="fl">0.80</span>,<span class="st">"Teste 3"</span>, <span class="at">col=</span><span class="st">"steelblue"</span>, <span class="at">cex =</span> <span class="dv">1</span>)</span>
 <span id="cb27-43"><a href="#cb27-43" aria-hidden="true" tabindex="-1"></a><span class="fu">text</span> (<span class="fl">0.53</span>,<span class="fl">0.73</span>,<span class="st">"Teste 2"</span>, <span class="at">col=</span><span class="st">"chartreuse4"</span>, <span class="at">cex =</span> <span class="dv">1</span>)</span>
 <span id="cb27-44"><a href="#cb27-44" aria-hidden="true" tabindex="-1"></a><span class="fu">text</span> (<span class="fl">0.35</span>,<span class="fl">0.65</span>,<span class="st">"Teste 1"</span>, <span class="at">col=</span><span class="st">"tomato"</span>, <span class="at">cex =</span> <span class="dv">1</span>) </span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
 <div class="cell-output-display">
 <div id="fig-roc" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center">
 <figure class="quarto-float quarto-float-fig figure">
@@ -927,29 +978,47 @@ Figura&nbsp;21.6: Curvas ROC para os Testes 1, 2 e 3
 <p>A área abaixo da reta diagonal é equivalente a 0,5 da área total. Quanto maior a área sob a curva ROC, mais útil é o teste para predizer os pacientes que têm a doença. Uma curva que cai substancialmente abaixo da linha diagonal indica que o teste tem pouca capacidade de diagnosticar a doença. Quando há uma separação perfeita dos valores dos dois grupos, isto é, sem sobreposição das distribuições, a área sob a curva ROC é igual a 1 (a curva ROC alcançará o canto superior esquerdo do gráfico).</p>
 <p>A área sob a curva (<em>Area Under the Curve</em> – AUC) e seu intervalo de confiança de 95% podem ser obtidos com os comandos usados na construção da <a href="#fig-roc" class="quarto-xref">Figura&nbsp;<span>21.6</span></a> ou separadamente usando as funções <code>auc()</code> e <code>ci.auc()</code> do pacote <code>pROC</code>.</p>
 <div class="cell">
+<details class="code-fold">
+<summary>Mostrar código-fonte</summary>
 <div class="sourceCode cell-code" id="cb28"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb28-1"><a href="#cb28-1" aria-hidden="true" tabindex="-1"></a><span class="fu">auc</span> (roc1) </span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
 <div class="cell-output cell-output-stdout">
 <pre><code>Area under the curve: 0.5891</code></pre>
 </div>
+<details class="code-fold">
+<summary>Mostrar código-fonte</summary>
 <div class="sourceCode cell-code" id="cb30"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb30-1"><a href="#cb30-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ci.auc</span> (roc1)</span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
 <div class="cell-output cell-output-stdout">
-<pre><code>95% CI: 0.4908-0.6844 (2000 stratified bootstrap replicates)</code></pre>
+<pre><code>95% CI: 0.49-0.6816 (2000 stratified bootstrap replicates)</code></pre>
 </div>
+<details class="code-fold">
+<summary>Mostrar código-fonte</summary>
 <div class="sourceCode cell-code" id="cb32"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb32-1"><a href="#cb32-1" aria-hidden="true" tabindex="-1"></a><span class="fu">auc</span>(roc2) </span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
 <div class="cell-output cell-output-stdout">
 <pre><code>Area under the curve: 0.7616</code></pre>
 </div>
+<details class="code-fold">
+<summary>Mostrar código-fonte</summary>
 <div class="sourceCode cell-code" id="cb34"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb34-1"><a href="#cb34-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ci.auc</span>(roc2)</span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
 <div class="cell-output cell-output-stdout">
-<pre><code>95% CI: 0.6741-0.8367 (2000 stratified bootstrap replicates)</code></pre>
+<pre><code>95% CI: 0.673-0.8371 (2000 stratified bootstrap replicates)</code></pre>
 </div>
+<details class="code-fold">
+<summary>Mostrar código-fonte</summary>
 <div class="sourceCode cell-code" id="cb36"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb36-1"><a href="#cb36-1" aria-hidden="true" tabindex="-1"></a><span class="fu">auc</span> (roc3) </span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
 <div class="cell-output cell-output-stdout">
 <pre><code>Area under the curve: 0.898</code></pre>
 </div>
+<details class="code-fold">
+<summary>Mostrar código-fonte</summary>
 <div class="sourceCode cell-code" id="cb38"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb38-1"><a href="#cb38-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ci.auc</span>(roc3)</span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
 <div class="cell-output cell-output-stdout">
-<pre><code>95% CI: 0.8347-0.9396 (2000 stratified bootstrap replicates)</code></pre>
+<pre><code>95% CI: 0.8342-0.9381 (2000 stratified bootstrap replicates)</code></pre>
 </div>
 </div>
 <p>A acurácia geral de um teste pode ser descrita como a área sob a curva; quanto maior for a área, melhor será o teste. Na <a href="#fig-roc" class="quarto-xref">Figura&nbsp;<span>21.6</span></a>, o Teste 3 tem uma AUC maior que os outros dois testes.<br>
@@ -962,7 +1031,7 @@ Tabela&nbsp;21.1: Acurácia do teste diagnóstico
 </figcaption>
 <div aria-describedby="tbl-roc1-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell-output-display">
-<div class="tabwid"><style>.cl-b04c5a3a{}.cl-b042fbc0{font-family:'Arial';font-size:11pt;font-weight:bold;font-style:normal;text-decoration:none;color:rgba(0, 0, 0, 1.00);background-color:transparent;}.cl-b042fbe8{font-family:'Arial';font-size:11pt;font-weight:normal;font-style:normal;text-decoration:none;color:rgba(0, 0, 0, 1.00);background-color:transparent;}.cl-b047cf06{margin:0;text-align:center;border-bottom: 0 solid rgba(0, 0, 0, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);padding-bottom:5pt;padding-top:5pt;padding-left:5pt;padding-right:5pt;line-height: 1;background-color:transparent;}.cl-b047f90e{width:1.05in;background-color:transparent;vertical-align: middle;border-bottom: 1.5pt solid rgba(102, 102, 102, 1.00);border-top: 1.5pt solid rgba(102, 102, 102, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-b047f918{width:1.619in;background-color:transparent;vertical-align: middle;border-bottom: 1.5pt solid rgba(102, 102, 102, 1.00);border-top: 1.5pt solid rgba(102, 102, 102, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-b047f922{width:1.05in;background-color:transparent;vertical-align: middle;border-bottom: 0 solid rgba(0, 0, 0, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-b047f923{width:1.619in;background-color:transparent;vertical-align: middle;border-bottom: 0 solid rgba(0, 0, 0, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-b047f92c{width:1.05in;background-color:transparent;vertical-align: middle;border-bottom: 1.5pt solid rgba(102, 102, 102, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-b047f936{width:1.619in;background-color:transparent;vertical-align: middle;border-bottom: 1.5pt solid rgba(102, 102, 102, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}</style><table data-quarto-disable-processing="true" class="cl-b04c5a3a"><thead><tr style="overflow-wrap:break-word;"><th class="cl-b047f90e"><p class="cl-b047cf06"><span class="cl-b042fbc0">AUC</span></p></th><th class="cl-b047f918"><p class="cl-b047cf06"><span class="cl-b042fbc0">Qualidade do Teste</span></p></th></tr></thead><tbody><tr style="overflow-wrap:break-word;"><td class="cl-b047f922"><p class="cl-b047cf06"><span class="cl-b042fbe8">&gt;0,90</span></p></td><td class="cl-b047f923"><p class="cl-b047cf06"><span class="cl-b042fbe8">excelente</span></p></td></tr><tr style="overflow-wrap:break-word;"><td class="cl-b047f922"><p class="cl-b047cf06"><span class="cl-b042fbe8">0,80 a 0,90</span></p></td><td class="cl-b047f923"><p class="cl-b047cf06"><span class="cl-b042fbe8">muito bom</span></p></td></tr><tr style="overflow-wrap:break-word;"><td class="cl-b047f922"><p class="cl-b047cf06"><span class="cl-b042fbe8">0,70 a 0,80</span></p></td><td class="cl-b047f923"><p class="cl-b047cf06"><span class="cl-b042fbe8">bom</span></p></td></tr><tr style="overflow-wrap:break-word;"><td class="cl-b047f922"><p class="cl-b047cf06"><span class="cl-b042fbe8">0,60 a 0,70</span></p></td><td class="cl-b047f923"><p class="cl-b047cf06"><span class="cl-b042fbe8">suficiente</span></p></td></tr><tr style="overflow-wrap:break-word;"><td class="cl-b047f922"><p class="cl-b047cf06"><span class="cl-b042fbe8">0,50 a 0,60</span></p></td><td class="cl-b047f923"><p class="cl-b047cf06"><span class="cl-b042fbe8">ruim</span></p></td></tr><tr style="overflow-wrap:break-word;"><td class="cl-b047f92c"><p class="cl-b047cf06"><span class="cl-b042fbe8">&lt;0,50</span></p></td><td class="cl-b047f936"><p class="cl-b047cf06"><span class="cl-b042fbe8">ignorar teste</span></p></td></tr></tbody></table></div>
+<div class="tabwid"><style>.cl-3a49a872{}.cl-3a40b4b0{font-family:'Arial';font-size:11pt;font-weight:bold;font-style:normal;text-decoration:none;color:rgba(0, 0, 0, 1.00);background-color:transparent;}.cl-3a40b4c4{font-family:'Arial';font-size:11pt;font-weight:normal;font-style:normal;text-decoration:none;color:rgba(0, 0, 0, 1.00);background-color:transparent;}.cl-3a443b12{margin:0;text-align:center;border-bottom: 0 solid rgba(0, 0, 0, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);padding-bottom:5pt;padding-top:5pt;padding-left:5pt;padding-right:5pt;line-height: 1;background-color:transparent;}.cl-3a44783e{width:1.05in;background-color:transparent;vertical-align: middle;border-bottom: 1.5pt solid rgba(102, 102, 102, 1.00);border-top: 1.5pt solid rgba(102, 102, 102, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-3a447848{width:1.619in;background-color:transparent;vertical-align: middle;border-bottom: 1.5pt solid rgba(102, 102, 102, 1.00);border-top: 1.5pt solid rgba(102, 102, 102, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-3a447849{width:1.05in;background-color:transparent;vertical-align: middle;border-bottom: 0 solid rgba(0, 0, 0, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-3a447852{width:1.619in;background-color:transparent;vertical-align: middle;border-bottom: 0 solid rgba(0, 0, 0, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-3a44785c{width:1.05in;background-color:transparent;vertical-align: middle;border-bottom: 1.5pt solid rgba(102, 102, 102, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-3a44785d{width:1.619in;background-color:transparent;vertical-align: middle;border-bottom: 1.5pt solid rgba(102, 102, 102, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}</style><table data-quarto-disable-processing="true" class="cl-3a49a872"><thead><tr style="overflow-wrap:break-word;"><th class="cl-3a44783e"><p class="cl-3a443b12"><span class="cl-3a40b4b0">AUC</span></p></th><th class="cl-3a447848"><p class="cl-3a443b12"><span class="cl-3a40b4b0">Qualidade do Teste</span></p></th></tr></thead><tbody><tr style="overflow-wrap:break-word;"><td class="cl-3a447849"><p class="cl-3a443b12"><span class="cl-3a40b4c4">&gt;0,90</span></p></td><td class="cl-3a447852"><p class="cl-3a443b12"><span class="cl-3a40b4c4">excelente</span></p></td></tr><tr style="overflow-wrap:break-word;"><td class="cl-3a447849"><p class="cl-3a443b12"><span class="cl-3a40b4c4">0,80 a 0,90</span></p></td><td class="cl-3a447852"><p class="cl-3a443b12"><span class="cl-3a40b4c4">muito bom</span></p></td></tr><tr style="overflow-wrap:break-word;"><td class="cl-3a447849"><p class="cl-3a443b12"><span class="cl-3a40b4c4">0,70 a 0,80</span></p></td><td class="cl-3a447852"><p class="cl-3a443b12"><span class="cl-3a40b4c4">bom</span></p></td></tr><tr style="overflow-wrap:break-word;"><td class="cl-3a447849"><p class="cl-3a443b12"><span class="cl-3a40b4c4">0,60 a 0,70</span></p></td><td class="cl-3a447852"><p class="cl-3a443b12"><span class="cl-3a40b4c4">suficiente</span></p></td></tr><tr style="overflow-wrap:break-word;"><td class="cl-3a447849"><p class="cl-3a443b12"><span class="cl-3a40b4c4">0,50 a 0,60</span></p></td><td class="cl-3a447852"><p class="cl-3a443b12"><span class="cl-3a40b4c4">ruim</span></p></td></tr><tr style="overflow-wrap:break-word;"><td class="cl-3a44785c"><p class="cl-3a443b12"><span class="cl-3a40b4c4">&lt;0,50</span></p></td><td class="cl-3a44785d"><p class="cl-3a443b12"><span class="cl-3a40b4c4">ignorar teste</span></p></td></tr></tbody></table></div>
 </div>
 </div>
 </figure>
@@ -972,13 +1041,16 @@ Tabela&nbsp;21.1: Acurácia do teste diagnóstico
 <p><u>Comparando duas curvas</u></p>
 <p>Pode-se comparar duas curvas ROC com a função <code>roc.test()</code>, por exemplo, comparando as curvas dos Teste 3 e 2 <span class="citation" data-cites="delong1988comparing">(<a href="#ref-delong1988comparing" role="doc-biblioref">16</a>)</span>:</p>
 <div class="cell">
+<details class="code-fold">
+<summary>Mostrar código-fonte</summary>
 <div class="sourceCode cell-code" id="cb40"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb40-1"><a href="#cb40-1" aria-hidden="true" tabindex="-1"></a><span class="fu">roc.test</span>(roc3, roc2)</span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
 <div class="cell-output cell-output-stdout">
 <pre><code>
     Bootstrap test for two correlated ROC curves
 
 data:  roc3 and roc2
-D = 4.8466, boot.n = 2000, boot.stratified = 1, p-value = 1.256e-06
+D = 4.7607, boot.n = 2000, boot.stratified = 1, p-value = 1.929e-06
 alternative hypothesis: true difference in AUC is not equal to 0
 sample estimates:
 Smoothed AUC of roc1 Smoothed AUC of roc2 
@@ -991,6 +1063,8 @@ Smoothed AUC of roc1 Smoothed AUC of roc2
 <h4 data-number="21.6.2.2" class="anchored" data-anchor-id="melhor-ponto-de-corte"><span class="header-section-number">21.6.2.2</span> Melhor ponto de corte</h4>
 <p>O melhor ponto de corte (<em>Best Critical Value</em>), que às vezes é chamado de <em>ponto de diagnóstico ótimo</em> ou <em>de Youden</em>, é o ponto da curva mais próximo da parte superior do eixo <em>y</em> (<a href="#fig-roc" class="quarto-xref">Figura&nbsp;<span>21.6</span></a>, Teste 3). Este é o ponto em que a taxa de verdadeiros positivos é otimizada e a taxa de falsos positivos é minimizada. O melhor ponto de corte para o Teste 3 é mostrado na <a href="#fig-roc3" class="quarto-xref">Figura&nbsp;<span>21.7</span></a>. Este melhor ponto de corte pode ser identificado a partir dos pontos de coordenadas da curva, usando a função <code>roc()</code> com os seguintes argumentos:</p>
 <div class="cell" data-layout-align="center">
+<details class="code-fold">
+<summary>Mostrar código-fonte</summary>
 <div class="sourceCode cell-code" id="cb42"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb42-1"><a href="#cb42-1" aria-hidden="true" tabindex="-1"></a>best <span class="ot">&lt;-</span> <span class="fu">roc</span> (testes<span class="sc">$</span>doenca, </span>
 <span id="cb42-2"><a href="#cb42-2" aria-hidden="true" tabindex="-1"></a>     testes<span class="sc">$</span>teste3,</span>
 <span id="cb42-3"><a href="#cb42-3" aria-hidden="true" tabindex="-1"></a>     <span class="at">plot =</span> <span class="cn">TRUE</span>,</span>
@@ -1004,6 +1078,7 @@ Smoothed AUC of roc1 Smoothed AUC of roc2
 <span id="cb42-11"><a href="#cb42-11" aria-hidden="true" tabindex="-1"></a>     <span class="at">col=</span><span class="st">"steelblue"</span>,</span>
 <span id="cb42-12"><a href="#cb42-12" aria-hidden="true" tabindex="-1"></a>     <span class="at">lwd=</span><span class="dv">2</span>)</span>
 <span id="cb42-13"><a href="#cb42-13" aria-hidden="true" tabindex="-1"></a>best</span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
 <div class="cell-output cell-output-stdout">
 <pre><code>
 Call:
@@ -1030,8 +1105,11 @@ Figura&nbsp;21.7: Melhor ponto de corte
 <p><span class="math display">\[LR \left(+\right) = \frac{0.845}{\left (1-0.854\right)} = 5,79\]</span></p>
 <p>As coordenadas da curva ROC podem ser obtida com a seguinte programação, a partir de uma sensibilidade e especificidade acima de 0 (zero):</p>
 <div class="cell">
+<details class="code-fold">
+<summary>Mostrar código-fonte</summary>
 <div class="sourceCode cell-code" id="cb44"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb44-1"><a href="#cb44-1" aria-hidden="true" tabindex="-1"></a>coordenadas <span class="ot">&lt;-</span> testes <span class="sc">|&gt;</span> <span class="fu">roc</span>(doenca, teste3) <span class="sc">|&gt;</span> <span class="fu">coords</span> (<span class="at">transpose =</span> F)</span>
 <span id="cb44-2"><a href="#cb44-2" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(coordenadas, <span class="dv">10</span>)</span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
 <div class="cell-output cell-output-stdout">
 <pre><code>   threshold specificity sensitivity
 1        Inf  0.00000000           1
@@ -1049,17 +1127,23 @@ Figura&nbsp;21.7: Melhor ponto de corte
 <p>A <em>estatística J de Youden</em> <span class="citation" data-cites="youden1950index">(<a href="#ref-youden1950index" role="doc-biblioref">17</a>)</span> é calculada deduzindo 1 a partir da soma de sensibilidade e especificidade do teste e não é expressa como porcentagem, mas como parte de um número inteiro: <span class="math inline">\(\left (sensibilidade + especificidade\right) - 1\)</span>. A estatística J de Youden no melhor ponto de corte do Teste 3 é igual a <span class="math inline">\(\left (0,845+ 0,854\right) - 1 = 0,699\)</span>.</p>
 <p>Este é o maior valor de todos os valores das coordenadas (91 valores) usadas.</p>
 <div class="cell">
+<details class="code-fold">
+<summary>Mostrar código-fonte</summary>
 <div class="sourceCode cell-code" id="cb46"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb46-1"><a href="#cb46-1" aria-hidden="true" tabindex="-1"></a>youden <span class="ot">&lt;-</span> <span class="fu">max</span>(coordenadas<span class="sc">$</span>sensitivity <span class="sc">+</span> coordenadas<span class="sc">$</span>specificity) <span class="sc">-</span> <span class="dv">1</span></span>
 <span id="cb46-2"><a href="#cb46-2" aria-hidden="true" tabindex="-1"></a>youden</span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] 0.6995275</code></pre>
 </div>
 </div>
 <p>A <a href="#fig-roc3" class="quarto-xref">Figura&nbsp;<span>21.7</span></a> mostra o ponto de corte ideal. Ele também pode ser obtido com a função <code>coords()</code> do pacote <code>pRoc</code>:</p>
 <div class="cell">
+<details class="code-fold">
+<summary>Mostrar código-fonte</summary>
 <div class="sourceCode cell-code" id="cb48"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb48-1"><a href="#cb48-1" aria-hidden="true" tabindex="-1"></a>roc3 <span class="ot">&lt;-</span> testes <span class="sc">|&gt;</span> <span class="fu">roc</span>(doenca, teste3)</span>
 <span id="cb48-2"><a href="#cb48-2" aria-hidden="true" tabindex="-1"></a><span class="fu">coords</span>(roc3, <span class="at">x =</span> <span class="st">"best"</span>, <span class="at">ret=</span><span class="st">"threshold"</span>, <span class="at">transpose =</span> <span class="cn">FALSE</span>, </span>
 <span id="cb48-3"><a href="#cb48-3" aria-hidden="true" tabindex="-1"></a>       <span class="at">best.method=</span><span class="st">"youden"</span>)</span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
 <div class="cell-output cell-output-stdout">
 <pre><code>  threshold
 1      24.8</code></pre>
@@ -1085,7 +1169,7 @@ Tabela&nbsp;21.2: Valor Kappa e nível de concordância
 </figcaption>
 <div aria-describedby="tbl-kappa-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell-output-display">
-<div class="tabwid"><style>.cl-b4da1808{}.cl-b4ce118e{font-family:'Arial';font-size:11pt;font-weight:bold;font-style:normal;text-decoration:none;color:rgba(0, 0, 0, 1.00);background-color:transparent;}.cl-b4ce11a2{font-family:'Arial';font-size:11pt;font-weight:normal;font-style:normal;text-decoration:none;color:rgba(0, 0, 0, 1.00);background-color:transparent;}.cl-b4d26c7a{margin:0;text-align:left;border-bottom: 0 solid rgba(0, 0, 0, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);padding-bottom:5pt;padding-top:5pt;padding-left:5pt;padding-right:5pt;line-height: 1;background-color:transparent;}.cl-b4d26c84{margin:0;text-align:center;border-bottom: 0 solid rgba(0, 0, 0, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);padding-bottom:5pt;padding-top:5pt;padding-left:5pt;padding-right:5pt;line-height: 1;background-color:transparent;}.cl-b4d2bd2e{width:1.101in;background-color:transparent;vertical-align: middle;border-bottom: 1.5pt solid rgba(102, 102, 102, 1.00);border-top: 1.5pt solid rgba(102, 102, 102, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-b4d2bd42{width:1.253in;background-color:transparent;vertical-align: middle;border-bottom: 1.5pt solid rgba(102, 102, 102, 1.00);border-top: 1.5pt solid rgba(102, 102, 102, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-b4d2bd4c{width:1.101in;background-color:transparent;vertical-align: middle;border-bottom: 0 solid rgba(0, 0, 0, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-b4d2bd56{width:1.253in;background-color:transparent;vertical-align: middle;border-bottom: 0 solid rgba(0, 0, 0, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-b4d2bd57{width:1.101in;background-color:transparent;vertical-align: middle;border-bottom: 1.5pt solid rgba(102, 102, 102, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-b4d2bd60{width:1.253in;background-color:transparent;vertical-align: middle;border-bottom: 1.5pt solid rgba(102, 102, 102, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}</style><table data-quarto-disable-processing="true" class="cl-b4da1808"><thead><tr style="overflow-wrap:break-word;"><th class="cl-b4d2bd2e"><p class="cl-b4d26c7a"><span class="cl-b4ce118e">Valor kappa</span></p></th><th class="cl-b4d2bd42"><p class="cl-b4d26c7a"><span class="cl-b4ce118e">Concordância</span></p></th></tr></thead><tbody><tr style="overflow-wrap:break-word;"><td class="cl-b4d2bd4c"><p class="cl-b4d26c84"><span class="cl-b4ce11a2">&lt;0,00</span></p></td><td class="cl-b4d2bd56"><p class="cl-b4d26c7a"><span class="cl-b4ce11a2">pobre</span></p></td></tr><tr style="overflow-wrap:break-word;"><td class="cl-b4d2bd4c"><p class="cl-b4d26c84"><span class="cl-b4ce11a2">0,00 - 0,20</span></p></td><td class="cl-b4d2bd56"><p class="cl-b4d26c7a"><span class="cl-b4ce11a2">leve</span></p></td></tr><tr style="overflow-wrap:break-word;"><td class="cl-b4d2bd4c"><p class="cl-b4d26c84"><span class="cl-b4ce11a2">0,21 - 0,40</span></p></td><td class="cl-b4d2bd56"><p class="cl-b4d26c7a"><span class="cl-b4ce11a2">razoável</span></p></td></tr><tr style="overflow-wrap:break-word;"><td class="cl-b4d2bd4c"><p class="cl-b4d26c84"><span class="cl-b4ce11a2">0,41 - 0,60</span></p></td><td class="cl-b4d2bd56"><p class="cl-b4d26c7a"><span class="cl-b4ce11a2">moderada</span></p></td></tr><tr style="overflow-wrap:break-word;"><td class="cl-b4d2bd4c"><p class="cl-b4d26c84"><span class="cl-b4ce11a2">0,61 - 0,80</span></p></td><td class="cl-b4d2bd56"><p class="cl-b4d26c7a"><span class="cl-b4ce11a2">substancial</span></p></td></tr><tr style="overflow-wrap:break-word;"><td class="cl-b4d2bd57"><p class="cl-b4d26c84"><span class="cl-b4ce11a2">0,81 - 1,00</span></p></td><td class="cl-b4d2bd60"><p class="cl-b4d26c7a"><span class="cl-b4ce11a2">quase perfeita</span></p></td></tr></tbody></table></div>
+<div class="tabwid"><style>.cl-3ec1535a{}.cl-3eb6c87c{font-family:'Arial';font-size:11pt;font-weight:bold;font-style:normal;text-decoration:none;color:rgba(0, 0, 0, 1.00);background-color:transparent;}.cl-3eb6c890{font-family:'Arial';font-size:11pt;font-weight:normal;font-style:normal;text-decoration:none;color:rgba(0, 0, 0, 1.00);background-color:transparent;}.cl-3ebaf8e8{margin:0;text-align:left;border-bottom: 0 solid rgba(0, 0, 0, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);padding-bottom:5pt;padding-top:5pt;padding-left:5pt;padding-right:5pt;line-height: 1;background-color:transparent;}.cl-3ebaf8f2{margin:0;text-align:center;border-bottom: 0 solid rgba(0, 0, 0, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);padding-bottom:5pt;padding-top:5pt;padding-left:5pt;padding-right:5pt;line-height: 1;background-color:transparent;}.cl-3ebb3678{width:1.101in;background-color:transparent;vertical-align: middle;border-bottom: 1.5pt solid rgba(102, 102, 102, 1.00);border-top: 1.5pt solid rgba(102, 102, 102, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-3ebb368c{width:1.253in;background-color:transparent;vertical-align: middle;border-bottom: 1.5pt solid rgba(102, 102, 102, 1.00);border-top: 1.5pt solid rgba(102, 102, 102, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-3ebb368d{width:1.101in;background-color:transparent;vertical-align: middle;border-bottom: 0 solid rgba(0, 0, 0, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-3ebb3696{width:1.253in;background-color:transparent;vertical-align: middle;border-bottom: 0 solid rgba(0, 0, 0, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-3ebb3697{width:1.101in;background-color:transparent;vertical-align: middle;border-bottom: 1.5pt solid rgba(102, 102, 102, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-3ebb36a0{width:1.253in;background-color:transparent;vertical-align: middle;border-bottom: 1.5pt solid rgba(102, 102, 102, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}</style><table data-quarto-disable-processing="true" class="cl-3ec1535a"><thead><tr style="overflow-wrap:break-word;"><th class="cl-3ebb3678"><p class="cl-3ebaf8e8"><span class="cl-3eb6c87c">Valor kappa</span></p></th><th class="cl-3ebb368c"><p class="cl-3ebaf8e8"><span class="cl-3eb6c87c">Concordância</span></p></th></tr></thead><tbody><tr style="overflow-wrap:break-word;"><td class="cl-3ebb368d"><p class="cl-3ebaf8f2"><span class="cl-3eb6c890">&lt;0,00</span></p></td><td class="cl-3ebb3696"><p class="cl-3ebaf8e8"><span class="cl-3eb6c890">pobre</span></p></td></tr><tr style="overflow-wrap:break-word;"><td class="cl-3ebb368d"><p class="cl-3ebaf8f2"><span class="cl-3eb6c890">0,00 - 0,20</span></p></td><td class="cl-3ebb3696"><p class="cl-3ebaf8e8"><span class="cl-3eb6c890">leve</span></p></td></tr><tr style="overflow-wrap:break-word;"><td class="cl-3ebb368d"><p class="cl-3ebaf8f2"><span class="cl-3eb6c890">0,21 - 0,40</span></p></td><td class="cl-3ebb3696"><p class="cl-3ebaf8e8"><span class="cl-3eb6c890">razoável</span></p></td></tr><tr style="overflow-wrap:break-word;"><td class="cl-3ebb368d"><p class="cl-3ebaf8f2"><span class="cl-3eb6c890">0,41 - 0,60</span></p></td><td class="cl-3ebb3696"><p class="cl-3ebaf8e8"><span class="cl-3eb6c890">moderada</span></p></td></tr><tr style="overflow-wrap:break-word;"><td class="cl-3ebb368d"><p class="cl-3ebaf8f2"><span class="cl-3eb6c890">0,61 - 0,80</span></p></td><td class="cl-3ebb3696"><p class="cl-3ebaf8e8"><span class="cl-3eb6c890">substancial</span></p></td></tr><tr style="overflow-wrap:break-word;"><td class="cl-3ebb3697"><p class="cl-3ebaf8f2"><span class="cl-3eb6c890">0,81 - 1,00</span></p></td><td class="cl-3ebb36a0"><p class="cl-3ebaf8e8"><span class="cl-3eb6c890">quase perfeita</span></p></td></tr></tbody></table></div>
 </div>
 </div>
 </figure>
@@ -1117,13 +1201,18 @@ Cenário
 <h4 data-number="21.7.1.1" class="anchored" data-anchor-id="leitura-e-exploração-dos-dados"><span class="header-section-number">21.7.1.1</span> Leitura e exploração dos dados</h4>
 <p>O conjunto de dados <code>dadosPneumonia.xlsx</code> pode ser obtido <a href="https://github.com/petronioliveira/Arquivos/blob/main/dadosPneumonia.xlsx"><strong>aqui</strong></a>. Após salvar o arquivo em seu diretório, ele pode ser carregado com a função <code>read_excel()</code> do pacote <code>readxl</code>:</p>
 <div class="cell">
+<details class="code-fold">
+<summary>Mostrar código-fonte</summary>
 <div class="sourceCode cell-code" id="cb50"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb50-1"><a href="#cb50-1" aria-hidden="true" tabindex="-1"></a>dados <span class="ot">&lt;-</span> readxl<span class="sc">::</span><span class="fu">read_excel</span>(<span class="st">"dados/dadosPneumonia.xlsx"</span>)</span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
 </div>
 </section>
 <section id="construção-da-tabela" class="level4" data-number="21.7.1.2">
 <h4 data-number="21.7.1.2" class="anchored" data-anchor-id="construção-da-tabela"><span class="header-section-number">21.7.1.2</span> Construção da tabela</h4>
 <p>O cálculo do <em>kappa</em> com a função <code>Kappa()</code> exige uma tabela, onde os dados dos dois radiologistas são cruzados. As variáveis a serem cruzadas são <code>rx1</code> e <code>rx2</code>:</p>
 <div class="cell">
+<details class="code-fold">
+<summary>Mostrar código-fonte</summary>
 <div class="sourceCode cell-code" id="cb51"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb51-1"><a href="#cb51-1" aria-hidden="true" tabindex="-1"></a>dados<span class="sc">$</span>rx1 <span class="ot">&lt;-</span> <span class="fu">factor</span>(dados<span class="sc">$</span>rx1,</span>
 <span id="cb51-2"><a href="#cb51-2" aria-hidden="true" tabindex="-1"></a>                        <span class="at">ordered=</span><span class="cn">TRUE</span>,</span>
 <span id="cb51-3"><a href="#cb51-3" aria-hidden="true" tabindex="-1"></a>                        <span class="at">levels =</span> <span class="fu">c</span>(<span class="st">"sim"</span>, <span class="st">"não"</span>))                           </span>
@@ -1133,6 +1222,7 @@ Cenário
 <span id="cb51-7"><a href="#cb51-7" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb51-8"><a href="#cb51-8" aria-hidden="true" tabindex="-1"></a>tabk <span class="ot">&lt;-</span> <span class="fu">with</span>(dados, <span class="fu">table</span>(rx1, rx2, <span class="at">dnn =</span> <span class="fu">c</span> (<span class="st">"Radiologista 1"</span>, <span class="st">"Radiologista 2"</span>)))</span>
 <span id="cb51-9"><a href="#cb51-9" aria-hidden="true" tabindex="-1"></a><span class="fu">addmargins</span>(tabk, <span class="at">FUN =</span> sum)</span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
 <div class="cell-output cell-output-stdout">
 <pre><code>Margins computed over dimensions
 in the following order:
@@ -1152,11 +1242,14 @@ Radiologista 1 sim não sum
 <h4 data-number="21.7.1.3" class="anchored" data-anchor-id="cálculo-do-kappa"><span class="header-section-number">21.7.1.3</span> Cálculo do <em>kappa</em></h4>
 <p>O <em>kappa</em> é dado pela execução da função:</p>
 <div class="cell">
+<details class="code-fold">
+<summary>Mostrar código-fonte</summary>
 <div class="sourceCode cell-code" id="cb54"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb54-1"><a href="#cb54-1" aria-hidden="true" tabindex="-1"></a>k <span class="ot">&lt;-</span> vcd<span class="sc">::</span><span class="fu">Kappa</span>(tabk)</span>
 <span id="cb54-2"><a href="#cb54-2" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span> (k, </span>
 <span id="cb54-3"><a href="#cb54-3" aria-hidden="true" tabindex="-1"></a>       <span class="at">digits=</span> <span class="dv">3</span>, </span>
 <span id="cb54-4"><a href="#cb54-4" aria-hidden="true" tabindex="-1"></a>       <span class="at">CI=</span><span class="cn">TRUE</span>, </span>
 <span id="cb54-5"><a href="#cb54-5" aria-hidden="true" tabindex="-1"></a>       <span class="at">level=</span><span class="fl">0.95</span>)</span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
 <div class="cell-output cell-output-stdout">
 <pre><code>           value   ASE    z Pr(&gt;|z|) lower upper
 Unweighted 0.667 0.107 6.21 5.42e-10 0.456 0.878

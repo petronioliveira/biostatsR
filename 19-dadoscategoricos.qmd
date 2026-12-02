@@ -230,7 +230,7 @@ Como exercício, serão usados outros dados que necessitam mais manipulação, c
 ::: callout-note
 ## Cenário
 
-A pergunta a ser respondida com os dados será
+A pergunta a ser respondida é se existe associação entre baixo peso ao nascer (\<2550 g) e o hábito de fumar materno.
 :::
 
 ##### Leitura e transformação dos dados

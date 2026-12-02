@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html xmlns="http://www.w3.org/1999/xhtml" lang="pt" xml:lang="pt"><head>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="pt-BR" xml:lang="pt-BR"><head>
 
 <meta charset="utf-8">
 <meta name="generator" content="quarto-1.7.33">
@@ -95,7 +95,7 @@ div.csl-indent {
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-ea385d0e468b0dd5ea5bf0780b1290d9.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-364982630eef5352dd1537128a8ed5cb.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-806c95bdecf85540f7beab145150c922.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -285,7 +285,7 @@ window.Quarto = {
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true">
- <span class="menu-text">Módulo IV: Probabilidades e Distribuições</span></a>
+ <span class="menu-text">Parte IV - Probabilidades e Distribuições</span></a>
           <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true" aria-label="Alternar seção">
             <i class="bi bi-chevron-right ms-2"></i>
           </a> 
@@ -314,7 +314,7 @@ window.Quarto = {
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true">
- <span class="menu-text">Módulo V: Inferência Estatística</span></a>
+ <span class="menu-text">Parte V - Inferência Estatística</span></a>
           <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true" aria-label="Alternar seção">
             <i class="bi bi-chevron-right ms-2"></i>
           </a> 
@@ -436,6 +436,12 @@ window.Quarto = {
  <span class="menu-text"><span class="chapter-number">23</span>&nbsp; <span class="chapter-title">Análise de Sobrevida</span></span></a>
   </div>
 </li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./24-reg_log_bin.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">24</span>&nbsp; <span class="chapter-title">Regressão Logística Binária</span></span></a>
+  </div>
+</li>
       </ul>
   </li>
     </ul>
@@ -470,7 +476,7 @@ window.Quarto = {
 
 <header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./06-medidasResumidoras.html">Parte III - Estatística Descritiva</a></li><li class="breadcrumb-item"><a href="./07-tabelas.html"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Tabelas</span></a></li></ol></nav>
 <div class="quarto-title">
-<div class="quarto-title-block"><div><h1 class="title"><span id="sec-tabelas" class="quarto-section-identifier"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Tabelas</span></span></h1><button type="button" class="btn code-tools-button" id="quarto-code-tools-source"><i class="bi"></i> Código</button></div></div>
+<div class="quarto-title-block"><div><h1 class="title"><span id="sec-tabelas" class="quarto-section-identifier"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Tabelas</span></span></h1><button type="button" class="btn code-tools-button dropdown-toggle" id="quarto-code-tools-menu" data-bs-toggle="dropdown" aria-expanded="false"><i class="bi"></i> Código</button><ul class="dropdown-menu dropdown-menu-end" aria-labelelledby="quarto-code-tools-menu"><li><a id="quarto-show-all-code" class="dropdown-item" href="javascript:void(0)" role="button">Mostrar o código</a></li><li><a id="quarto-hide-all-code" class="dropdown-item" href="javascript:void(0)" role="button">Esconder o código</a></li><li><hr class="dropdown-divider"></li><li><a id="quarto-view-source" class="dropdown-item" href="javascript:void(0)" role="button">Ver o código fonte</a></li></ul></div></div>
 </div>
 
 
@@ -1096,6 +1102,8 @@ Tabela&nbsp;7.1: Distribuição de frequência de drogadição em gestantes
 <p>Para os exemplos, o dataframe <code>dadosMater.xlsx</code> será acionado para fornecer dados, semelhante ao realizado na <a href="06-medidasResumidoras.html#sec-dados-cap6" class="quarto-xref"><span>Seção 6.3</span></a>.</p>
 <p>Após carregar o dataframe, serão selecionadas as variáveis necessárias. As variáveis <code>uti_neo</code> e <code>sexo</code> serão convertidas em fatores; a variável <code>idade_mae</code> será categorizada em três níveis (&lt;20 anos, 20-35 anos, &gt;35 anos), criando uma nova variável <code>categIdade</code>. Além disso, será criada a variável <code>imc</code> que também será categorizada em uma nova variável <code>estato_nutri</code> em quatro níveis (Baixo Peso, Peso adequado, Sobrepeso, Obesidade). Por último, será extraída uma amostra de n = 200 e atribuída a um objeto <code>dados</code>:</p>
 <div class="cell">
+<details class="code-fold">
+<summary>Mostrar código-fonte</summary>
 <div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(dplyr)</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(readxl)</span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a></span>
@@ -1126,6 +1134,7 @@ Tabela&nbsp;7.1: Distribuição de frequência de drogadição em gestantes
 <span id="cb1-28"><a href="#cb1-28" aria-hidden="true" tabindex="-1"></a>  <span class="fu">slice_sample</span>(<span class="at">n=</span><span class="dv">200</span>) </span>
 <span id="cb1-29"><a href="#cb1-29" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb1-30"><a href="#cb1-30" aria-hidden="true" tabindex="-1"></a><span class="fu">str</span>(dados)</span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
 <div class="cell-output cell-output-stdout">
 <pre><code>tibble [200 × 11] (S3: tbl_df/tbl/data.frame)
  $ idade_mae   : num [1:200] 16 19 27 18 29 38 15 26 27 22 ...
@@ -1147,8 +1156,11 @@ Tabela&nbsp;7.1: Distribuição de frequência de drogadição em gestantes
 <p><u>Função <code>table()</code> e função <code>prop.table()</code></u></p>
 <p>O R básico possui uma função incorporada, <code>table()</code> que permite a verificação da frequência absoluta de variáveis categóricas de uma maneira bem simples. A função <code>table()</code> é a base para criar tabelas de frequência. Ela conta o número de ocorrências de cada valor em um vetor (ou coluna de um dataframe). Por exemplo, a frequência absoluta (<code>f</code>) em cada uma das categorias da variável <code>categIdade</code>: (idade das parturientes dividida em classes):</p>
 <div class="cell">
+<details class="code-fold">
+<summary>Mostrar código-fonte</summary>
 <div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>f  <span class="ot">&lt;-</span> <span class="fu">table</span> (dados<span class="sc">$</span>categIdade)</span>
 <span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span> (f)</span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
 <div class="cell-output cell-output-stdout">
 <pre><code>
    &lt; 20 anos 20 a 35 anos    &gt; 35 anos 
@@ -1157,8 +1169,11 @@ Tabela&nbsp;7.1: Distribuição de frequência de drogadição em gestantes
 </div>
 <p>A função <code>prop.table()</code> é usada para calcular as frequências relativas a partir de uma tabela de frequência absoluta. Em outras palavras, ela transforma as contagens em proporções ou porcentagens. A função <code>round()</code> recebe a função <code>prop.table()</code> para arredondar para três dígitos a frequência relativa (<code>fr</code>):</p>
 <div class="cell">
+<details class="code-fold">
+<summary>Mostrar código-fonte</summary>
 <div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>fr  <span class="ot">&lt;-</span> <span class="fu">round</span>(<span class="fu">prop.table</span>(f), <span class="dv">3</span>)</span>
 <span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>(fr)</span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
 <div class="cell-output cell-output-stdout">
 <pre><code>
    &lt; 20 anos 20 a 35 anos    &gt; 35 anos 
@@ -1167,8 +1182,11 @@ Tabela&nbsp;7.1: Distribuição de frequência de drogadição em gestantes
 </div>
 <p>Multiplicando por 100 a <code>fr</code>, tem-se a frequência relativa em porcentagem – <code>frp</code> ou <code>fr(%)</code>. A operação será colocada dentro da função <code>round()</code>, como feito com a <code>fr</code>, arredondando o resultado para dois dígitos.</p>
 <div class="cell">
+<details class="code-fold">
+<summary>Mostrar código-fonte</summary>
 <div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>frp <span class="ot">&lt;-</span> <span class="fu">round</span>(fr<span class="sc">*</span><span class="dv">100</span>, <span class="dv">2</span>)</span>
 <span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>(frp)</span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
 <div class="cell-output cell-output-stdout">
 <pre><code>
    &lt; 20 anos 20 a 35 anos    &gt; 35 anos 
@@ -1180,12 +1198,15 @@ Tabela&nbsp;7.1: Distribuição de frequência de drogadição em gestantes
 <p><strong>Passo 1</strong>:Usar as funções <code>table()</code> e <code>prop.table()</code> juntas como feito acima, para construir as frequências absoluta e relativa.</p>
 <p><strong>Passo 2</strong>: Criar um dataframe combinando as funções para uma melhor visualização:</p>
 <div class="cell">
+<details class="code-fold">
+<summary>Mostrar código-fonte</summary>
 <div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>tab_completa <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
 <span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>     <span class="at">f =</span> <span class="fu">as.vector</span>(f),</span>
 <span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>     <span class="at">fr =</span> <span class="fu">as.factor</span>(fr),</span>
 <span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a>    <span class="at">frp =</span> <span class="fu">as.vector</span>(frp))</span>
 <span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>(tab_completa)</span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
 <div class="cell-output cell-output-stdout">
 <pre><code>               f    fr  frp
 &lt; 20 anos     33 0.165 16.5
@@ -1219,8 +1240,11 @@ Tabela&nbsp;7.2: Numero de classes, baseado em Sturges
 </div>
 <p>Para a variável <code>dados$peso_rn</code>, como existem 200 observações, pode-se, de acordo com a <a href="#tbl-sturges" class="quarto-xref">Tabela&nbsp;<span>7.2</span></a>, usar ao redor de 9 classes. O R tem uma função <code>nclass.Sturges ()</code>, que também pode ser usada:</p>
 <div class="cell">
+<details class="code-fold">
+<summary>Mostrar código-fonte</summary>
 <div class="sourceCode cell-code" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>k <span class="ot">&lt;-</span> <span class="fu">nclass.Sturges</span>(dados<span class="sc">$</span>peso_rn)</span>
 <span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>(k)</span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] 9</code></pre>
 </div>
@@ -1229,16 +1253,22 @@ Tabela&nbsp;7.2: Numero de classes, baseado em Sturges
 <p><strong>Passo 2</strong>: <u>Amplitude e limites das classes</u></p>
 <p>A classe possui um <strong>limite inferior</strong> e um <strong>limite superior</strong>. O importante é que os limites dos intervalos sejam mutuamente exclusivos, isto é, cada valor deve ser representado em um único intervalo. Além disso, os intervalos devem ser exaustivos, isto é, devem conter todos os valores possíveis entre o valor mínimo e o máximo. O recomendado é que as classes sejam homogêneas, ou seja, tenham a mesma amplitude<a href="#fn2" class="footnote-ref" id="fnref2" role="doc-noteref"><sup>2</sup></a>. A amplitude dos valores pode ser obtida com a função <code>range()</code>:</p>
 <div class="no-row-height column-margin column-container"><div id="fn2"><p><sup>2</sup>&nbsp;Quando já existe um critério, como mostrado acima, ou o pesquisador tem um determinado interesse, as classes podem ter amplitudes diferentes.</p></div></div><div class="cell">
+<details class="code-fold">
+<summary>Mostrar código-fonte</summary>
 <div class="sourceCode cell-code" id="cb13"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a>amplitude <span class="ot">&lt;-</span> <span class="fu">range</span>(dados<span class="sc">$</span>peso_rn) </span>
 <span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a>amplitude</span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1]  810 4670</code></pre>
 </div>
 </div>
 <p>Usando esta amplitude dos dados, é possível ter a largura das classes (<em>h</em>):</p>
 <div class="cell">
+<details class="code-fold">
+<summary>Mostrar código-fonte</summary>
 <div class="sourceCode cell-code" id="cb15"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a>h <span class="ot">&lt;-</span> <span class="fu">round</span>(<span class="fu">diff</span>(amplitude)<span class="sc">/</span>k, <span class="dv">0</span>)</span>
 <span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a>h</span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] 429</code></pre>
 </div>
@@ -1270,12 +1300,15 @@ Sintaxe função seq()
 </ol>
 <p>Como os pontos de cortes precisam ser números inteiros, usa-se a função <code>round()</code> com 0 (zero) dígitos:</p>
 <div class="cell">
+<details class="code-fold">
+<summary>Mostrar código-fonte</summary>
 <div class="sourceCode cell-code" id="cb17"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a>valor_min <span class="ot">&lt;-</span> <span class="fu">min</span>(dados<span class="sc">$</span>peso_rn)    <span class="co"># valor inicial</span></span>
 <span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a>valor_max <span class="ot">&lt;-</span> <span class="fu">max</span>(dados<span class="sc">$</span>peso_rn)    <span class="co"># valor final</span></span>
 <span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a>length.out <span class="ot">=</span> k <span class="sc">+</span> <span class="dv">1</span>                <span class="co"># 10 valores para obter 9 classes</span></span>
 <span id="cb17-4"><a href="#cb17-4" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb17-5"><a href="#cb17-5" aria-hidden="true" tabindex="-1"></a>cortes <span class="ot">&lt;-</span> <span class="fu">round</span>(<span class="fu">seq</span>(valor_min, valor_max, <span class="at">length.out =</span> k <span class="sc">+</span> <span class="dv">1</span>), <span class="dv">0</span>) </span>
 <span id="cb17-6"><a href="#cb17-6" aria-hidden="true" tabindex="-1"></a>cortes</span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
 <div class="cell-output cell-output-stdout">
 <pre><code> [1]  810 1239 1668 2097 2526 2954 3383 3812 4241 4670</code></pre>
 </div>
@@ -1284,6 +1317,8 @@ Sintaxe função seq()
 <li>Tendo os pontos de corte estabelecidos, basta agora criar a variável <code>pesoCateg</code>, ou seja a variável <code>peso_rn</code> numérica classificada em 9 classes:</li>
 </ol>
 <div class="cell">
+<details class="code-fold">
+<summary>Mostrar código-fonte</summary>
 <div class="sourceCode cell-code" id="cb19"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Criando rótulos personalizados com os valores exatos de 'cortes'</span></span>
 <span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a>rotulos <span class="ot">&lt;-</span> <span class="fu">paste0</span>(<span class="st">"["</span>, cortes[<span class="sc">-</span><span class="fu">length</span>(cortes)], <span class="st">", "</span>, cortes[<span class="sc">-</span><span class="dv">1</span>], <span class="st">")"</span>)</span>
 <span id="cb19-3"><a href="#cb19-3" aria-hidden="true" tabindex="-1"></a></span>
@@ -1297,6 +1332,7 @@ Sintaxe função seq()
 <span id="cb19-11"><a href="#cb19-11" aria-hidden="true" tabindex="-1"></a>    <span class="at">ordered_result =</span> <span class="cn">TRUE</span>,</span>
 <span id="cb19-12"><a href="#cb19-12" aria-hidden="true" tabindex="-1"></a>    <span class="at">labels =</span> rotulos</span>
 <span id="cb19-13"><a href="#cb19-13" aria-hidden="true" tabindex="-1"></a>  ))</span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
 </div>
 <div class="callout callout-style-default callout-note callout-titled">
 <div class="callout-header d-flex align-content-center">
@@ -1332,9 +1368,12 @@ Nota
 <p><strong>Passo 4</strong>: <u>Construção da tabela de frequência</u></p>
 <p>Com os dados agrupados em classes, agora, pode-se usar as funções <code>table()</code> e <code>prop.table()</code> para construir a tabela de frequência absoluta e relativa, como realizado anteriormente.</p>
 <div class="cell">
+<details class="code-fold">
+<summary>Mostrar código-fonte</summary>
 <div class="sourceCode cell-code" id="cb20"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Frequência Absoluta</span></span>
 <span id="cb20-2"><a href="#cb20-2" aria-hidden="true" tabindex="-1"></a>f <span class="ot">&lt;-</span> <span class="fu">table</span>(dados<span class="sc">$</span>pesoCateg)</span>
 <span id="cb20-3"><a href="#cb20-3" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>(f)</span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
 <div class="cell-output cell-output-stdout">
 <pre><code>
  [810, 1239) [1239, 1668) [1668, 2097) [2097, 2526) [2526, 2954) [2954, 3383) 
@@ -1342,9 +1381,12 @@ Nota
 [3383, 3812) [3812, 4241) [4241, 4670) 
           42           12            4 </code></pre>
 </div>
+<details class="code-fold">
+<summary>Mostrar código-fonte</summary>
 <div class="sourceCode cell-code" id="cb22"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Frequência Relativa Percentual</span></span>
 <span id="cb22-2"><a href="#cb22-2" aria-hidden="true" tabindex="-1"></a>frp <span class="ot">&lt;-</span> <span class="fu">prop.table</span>(f) <span class="sc">*</span> <span class="dv">100</span></span>
 <span id="cb22-3"><a href="#cb22-3" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>(frp)</span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
 <div class="cell-output cell-output-stdout">
 <pre><code>
  [810, 1239) [1239, 1668) [1668, 2097) [2097, 2526) [2526, 2954) [2954, 3383) 
@@ -1356,6 +1398,8 @@ Nota
 <p><u>Tabela de Frequência Completa</u></p>
 <p>Para uma apresentação mais clara, combinar tudo em um dataframe, adicionando as colunas de frequência acumulada.</p>
 <div class="cell">
+<details class="code-fold">
+<summary>Mostrar código-fonte</summary>
 <div class="sourceCode cell-code" id="cb24"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Dataframe com as f e fr como vetores</span></span>
 <span id="cb24-2"><a href="#cb24-2" aria-hidden="true" tabindex="-1"></a>tab_frequencia <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(<span class="at">f =</span> <span class="fu">as.vector</span>(f),</span>
 <span id="cb24-3"><a href="#cb24-3" aria-hidden="true" tabindex="-1"></a>                             <span class="at">frp =</span> <span class="fu">as.vector</span>(frp))</span>
@@ -1373,6 +1417,7 @@ Nota
 <span id="cb24-15"><a href="#cb24-15" aria-hidden="true" tabindex="-1"></a>tab_frequencia <span class="ot">&lt;-</span> tab_frequencia[<span class="fu">c</span>(<span class="dv">5</span>, <span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">3</span>, <span class="dv">4</span>)]</span>
 <span id="cb24-16"><a href="#cb24-16" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb24-17"><a href="#cb24-17" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>(tab_frequencia)</span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
 <div class="cell-output cell-output-stdout">
 <pre><code>       Classes  f  frp   F   Frp
 1  [810, 1239)  4  2.0   4   2.0
@@ -1423,6 +1468,8 @@ Classificação dos recém-nascidos de acordo com o peso (OMS)
 </div>
 </div>
 <div class="cell">
+<details class="code-fold">
+<summary>Mostrar código-fonte</summary>
 <div class="sourceCode cell-code" id="cb26"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Classificação dos RNs pelo critério da OMS -- classePeso</span></span>
 <span id="cb26-2"><a href="#cb26-2" aria-hidden="true" tabindex="-1"></a>dados <span class="ot">&lt;-</span> dados <span class="sc">|&gt;</span>  </span>
 <span id="cb26-3"><a href="#cb26-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">classePeso =</span> <span class="fu">case_when</span>(</span>
@@ -1439,14 +1486,18 @@ Classificação dos recém-nascidos de acordo com o peso (OMS)
 <span id="cb26-14"><a href="#cb26-14" aria-hidden="true" tabindex="-1"></a><span class="co"># Tabela de frequência absoluta</span></span>
 <span id="cb26-15"><a href="#cb26-15" aria-hidden="true" tabindex="-1"></a>f <span class="ot">&lt;-</span> <span class="fu">table</span>(dados<span class="sc">$</span>classePeso)</span>
 <span id="cb26-16"><a href="#cb26-16" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>(f)</span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
 <div class="cell-output cell-output-stdout">
 <pre><code>
      BP Extremo        Muito BP      Baixo Peso     Peso Normal Excesso de Peso 
               2               5              23             163               7 </code></pre>
 </div>
+<details class="code-fold">
+<summary>Mostrar código-fonte</summary>
 <div class="sourceCode cell-code" id="cb28"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb28-1"><a href="#cb28-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Tabela de frequência relativa (em porcentagem)</span></span>
 <span id="cb28-2"><a href="#cb28-2" aria-hidden="true" tabindex="-1"></a>frp <span class="ot">&lt;-</span> <span class="fu">round</span>(<span class="fu">prop.table</span>(f) <span class="sc">*</span> <span class="dv">100</span>, <span class="dv">1</span>)</span>
 <span id="cb28-3"><a href="#cb28-3" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>(frp)</span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
 <div class="cell-output cell-output-stdout">
 <pre><code>
      BP Extremo        Muito BP      Baixo Peso     Peso Normal Excesso de Peso 
@@ -1455,33 +1506,48 @@ Classificação dos recém-nascidos de acordo com o peso (OMS)
 </div>
 <p><strong>Passo 2</strong>: Combinar as frequências em um dataframe</p>
 <div class="cell">
+<details class="code-fold">
+<summary>Mostrar código-fonte</summary>
 <div class="sourceCode cell-code" id="cb30"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb30-1"><a href="#cb30-1" aria-hidden="true" tabindex="-1"></a>tab_full <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
 <span id="cb30-2"><a href="#cb30-2" aria-hidden="true" tabindex="-1"></a>  <span class="at">f =</span> <span class="fu">as.vector</span>(f),</span>
 <span id="cb30-3"><a href="#cb30-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">frp =</span> <span class="fu">as.vector</span>(frp))</span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
 </div>
 <p><strong>Passo 3</strong>: Adicionar a frequência absoluta e a frequência relativa (em %) acumuladas</p>
 <div class="cell">
+<details class="code-fold">
+<summary>Mostrar código-fonte</summary>
 <div class="sourceCode cell-code" id="cb31"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb31-1"><a href="#cb31-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Frequência Absoluta Acumulada</span></span>
 <span id="cb31-2"><a href="#cb31-2" aria-hidden="true" tabindex="-1"></a>tab_full<span class="sc">$</span>F <span class="ot">&lt;-</span> <span class="fu">cumsum</span>(tab_full<span class="sc">$</span>f)</span>
 <span id="cb31-3"><a href="#cb31-3" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb31-4"><a href="#cb31-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Frequência Relativa Acumulada (%)</span></span>
 <span id="cb31-5"><a href="#cb31-5" aria-hidden="true" tabindex="-1"></a>tab_full<span class="sc">$</span>Frp <span class="ot">&lt;-</span> <span class="fu">cumsum</span>(tab_full<span class="sc">$</span>frp)</span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
 </div>
 <p><strong>Passo 4</strong>: Adicionar os nomes das categorias como uma coluna</p>
 <div class="cell">
+<details class="code-fold">
+<summary>Mostrar código-fonte</summary>
 <div class="sourceCode cell-code" id="cb32"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb32-1"><a href="#cb32-1" aria-hidden="true" tabindex="-1"></a>tab_full<span class="sc">$</span>classePeso <span class="ot">&lt;-</span> <span class="fu">rownames</span> (f)</span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
 </div>
 <p><strong>Passo 5</strong>: Renomeie a coluna <code>classePeso</code> como “Classificação”</p>
 <div class="cell">
+<details class="code-fold">
+<summary>Mostrar código-fonte</summary>
 <div class="sourceCode cell-code" id="cb33"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb33-1"><a href="#cb33-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(dplyr)</span>
 <span id="cb33-2"><a href="#cb33-2" aria-hidden="true" tabindex="-1"></a>tab_full <span class="ot">&lt;-</span> tab_full <span class="sc">|&gt;</span></span>
 <span id="cb33-3"><a href="#cb33-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">rename</span>(<span class="st">"Classificação"</span> <span class="ot">=</span> classePeso)</span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
 </div>
 <p><strong>Passo 6</strong>: Reorganizar as colunas e exibir a tabela</p>
 <div class="cell">
+<details class="code-fold">
+<summary>Mostrar código-fonte</summary>
 <div class="sourceCode cell-code" id="cb34"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb34-1"><a href="#cb34-1" aria-hidden="true" tabindex="-1"></a>tab_full <span class="ot">&lt;-</span> tab_full[<span class="fu">c</span>(<span class="st">"Classificação"</span>, <span class="st">"f"</span>, <span class="st">"frp"</span>, <span class="st">"F"</span>, <span class="st">"Frp"</span>)]</span>
 <span id="cb34-2"><a href="#cb34-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb34-3"><a href="#cb34-3" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>(tab_full)</span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
 <div class="cell-output cell-output-stdout">
 <pre><code>    Classificação   f  frp   F   Frp
 1      BP Extremo   2  1.0   2   1.0
@@ -1505,16 +1571,22 @@ Classificação dos recém-nascidos de acordo com o peso (OMS)
 <h4 data-number="7.3.1.1" class="anchored" data-anchor-id="passos-para-criar-uma-tabela-com-o-pacote-gt"><span class="header-section-number">7.3.1.1</span> Passos para criar uma tabela com o pacote gt</h4>
 <p><strong>Passo 1</strong>: Criar uma tabela base (dataframe ou tibble), como a tabela recém criada (<code>tab_full</code>) com os dados dos recém-nascidos. Verificar se os dados são realmente um dataframe ou tibble:</p>
 <div class="cell">
+<details class="code-fold">
+<summary>Mostrar código-fonte</summary>
 <div class="sourceCode cell-code" id="cb36"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb36-1"><a href="#cb36-1" aria-hidden="true" tabindex="-1"></a><span class="fu">class</span>(tab_full)</span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] "data.frame"</code></pre>
 </div>
 </div>
 <p>A seguir, transformar o dataframe em uma tabela <code>gt</code> com a função <code>gt()</code>:</p>
 <div class="cell">
+<details class="code-fold">
+<summary>Mostrar código-fonte</summary>
 <div class="sourceCode cell-code" id="cb38"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb38-1"><a href="#cb38-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(gt)</span>
 <span id="cb38-2"><a href="#cb38-2" aria-hidden="true" tabindex="-1"></a>tab_gt <span class="ot">&lt;-</span> <span class="fu">gt</span>(<span class="at">data =</span> tab_full)</span>
 <span id="cb38-3"><a href="#cb38-3" aria-hidden="true" tabindex="-1"></a>tab_gt</span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
 <div id="tbl-tabgt1" class="cell quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-tabgt1-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -2038,6 +2110,8 @@ As partes que constituem a tabela <code>gt</code> são nomeadas de forma semelha
 • E outras funções específicas, como <code>cells_row_groups()</code>.</p>
 <p>Para maiores detalhes consulte <a href="https://gt.rstudio.com/">Create beautiful tables with gt</a> ou <a href="https://gt.rstudio.com/articles/gt.html">Introduction to Creating gt Tables</a>.</p>
 <div class="cell">
+<details class="code-fold">
+<summary>Mostrar código-fonte</summary>
 <div class="sourceCode cell-code" id="cb39"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb39-1"><a href="#cb39-1" aria-hidden="true" tabindex="-1"></a>tab_gt <span class="ot">&lt;-</span> tab_gt <span class="sc">|&gt;</span></span>
 <span id="cb39-2"><a href="#cb39-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">tab_header</span>(</span>
 <span id="cb39-3"><a href="#cb39-3" aria-hidden="true" tabindex="-1"></a>    <span class="at">title =</span> <span class="st">"Classificação dos Pesos ao Nascer, de acordo com a OMS"</span>,</span>
@@ -2069,6 +2143,7 @@ As partes que constituem a tabela <code>gt</code> são nomeadas de forma semelha
 <span id="cb39-29"><a href="#cb39-29" aria-hidden="true" tabindex="-1"></a>  )</span>
 <span id="cb39-30"><a href="#cb39-30" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb39-31"><a href="#cb39-31" aria-hidden="true" tabindex="-1"></a>tab_gt</span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
 <div id="tbl-tabgt2" class="cell quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-tabgt2-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -2633,11 +2708,14 @@ Tabela&nbsp;7.4: Tabela com o pacote gt personalizada
 <h4 data-number="7.3.2.1" class="anchored" data-anchor-id="passos-para-criar-uma-tabela-com-o-pacote-flextable"><span class="header-section-number">7.3.2.1</span> Passos para criar uma tabela com o pacote flextable</h4>
 <p><strong>Passo 1</strong>: Da mesma forma como nas tabelas criadas pelo pacote <code>gt</code>, o <code>flextable</code> também necessita de tabela base (dataframe ou tibble) <span class="citation" data-cites="navarro2024flextable">(<a href="#ref-navarro2024flextable" role="doc-biblioref">8</a>)</span>. Será usada a mesma tabela (<code>tab_full</code>). Uma tabela simples (<a href="#tbl-ft1" class="quarto-xref">Tabela&nbsp;<span>7.5</span></a>) pode ser facilmente gerada:</p>
 <div class="cell">
+<details class="code-fold">
+<summary>Mostrar código-fonte</summary>
 <div class="sourceCode cell-code" id="cb40"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb40-1"><a href="#cb40-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(flextable)</span>
 <span id="cb40-2"><a href="#cb40-2" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(dplyr)</span>
 <span id="cb40-3"><a href="#cb40-3" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb40-4"><a href="#cb40-4" aria-hidden="true" tabindex="-1"></a>ft <span class="ot">&lt;-</span> <span class="fu">flextable</span>(<span class="at">data =</span> tab_full)</span>
 <span id="cb40-5"><a href="#cb40-5" aria-hidden="true" tabindex="-1"></a>ft</span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
 <div id="tbl-ft1" class="cell quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-ft1-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -2653,8 +2731,11 @@ Tabela&nbsp;7.5: Tabela simples com o pacote flextable
 </div>
 <p><strong>Passo 2</strong>: As colunas podem ter sua largura ajustadas de forma manual, passando para o argumento <code>width()</code> um vetor com as larguras em polegadas.</p>
 <div class="cell">
+<details class="code-fold">
+<summary>Mostrar código-fonte</summary>
 <div class="sourceCode cell-code" id="cb41"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb41-1"><a href="#cb41-1" aria-hidden="true" tabindex="-1"></a>ft <span class="ot">&lt;-</span> ft <span class="sc">|&gt;</span> <span class="fu">width</span>(<span class="at">width =</span> <span class="fu">c</span>(<span class="dv">2</span>, <span class="fl">1.5</span>, <span class="fl">1.5</span>, <span class="fl">1.5</span>, <span class="fl">1.5</span>))</span>
 <span id="cb41-2"><a href="#cb41-2" aria-hidden="true" tabindex="-1"></a>ft</span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
 <div id="tbl-ft2" class="cell quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-ft2-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -2670,8 +2751,11 @@ Tabela&nbsp;7.6: Ajuste das colunas
 </div>
 <p>O controle manual pode ser útil e fácil. A <a href="#tbl-ft2" class="quarto-xref">Tabela&nbsp;<span>7.6</span></a> melhorou o aspecto da <a href="#tbl-ft1" class="quarto-xref">Tabela&nbsp;<span>7.5</span></a>, mas as colunas ficaram muito largas. O processo de tentativa e erro para encontrar as larguras ideais torna-se tedioso, irritante. Felizmente, o <code>flextable</code> permite que se ignore esse procedimento com a função <code>autofit()</code>, que tenta selecionar larguras de coluna adequadas automaticamente.</p>
 <div class="cell">
+<details class="code-fold">
+<summary>Mostrar código-fonte</summary>
 <div class="sourceCode cell-code" id="cb42"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb42-1"><a href="#cb42-1" aria-hidden="true" tabindex="-1"></a>ft <span class="ot">&lt;-</span> ft <span class="sc">|&gt;</span> <span class="fu">autofit</span>()</span>
 <span id="cb42-2"><a href="#cb42-2" aria-hidden="true" tabindex="-1"></a>ft</span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
 <div id="tbl-ft3" class="cell quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-ft3-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -2688,6 +2772,8 @@ Tabela&nbsp;7.7: Ajuste automático das colunas
 <p>Agora, a <a href="#tbl-ft3" class="quarto-xref">Tabela&nbsp;<span>7.7</span></a> já apresenta um layout bem mais bonito e , dependendo, do contexto, quase pronta para publicação.</p>
 <p><strong>Passo 3</strong>: Ajuste do cabeçalho e rótulos das colunas. Dependendo da necessidade os rótulos do cabeçalho podem ser facilmente modificados com a função <code>set_header_labels ()</code>:</p>
 <div class="cell">
+<details class="code-fold">
+<summary>Mostrar código-fonte</summary>
 <div class="sourceCode cell-code" id="cb43"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb43-1"><a href="#cb43-1" aria-hidden="true" tabindex="-1"></a>ft <span class="ot">&lt;-</span> ft <span class="sc">|&gt;</span> </span>
 <span id="cb43-2"><a href="#cb43-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">autofit</span>() <span class="sc">|&gt;</span> </span>
 <span id="cb43-3"><a href="#cb43-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">set_header_labels</span>(</span>
@@ -2695,6 +2781,7 @@ Tabela&nbsp;7.7: Ajuste automático das colunas
 <span id="cb43-5"><a href="#cb43-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">Frp =</span> <span class="st">"Fr (%)"</span></span>
 <span id="cb43-6"><a href="#cb43-6" aria-hidden="true" tabindex="-1"></a>  )</span>
 <span id="cb43-7"><a href="#cb43-7" aria-hidden="true" tabindex="-1"></a>ft</span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
 <div id="tbl-ft4" class="cell quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-ft4-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -2711,6 +2798,8 @@ Tabela&nbsp;7.8: Ajuste do cabeçalho
 <p>A <a href="#tbl-ft4" class="quarto-xref">Tabela&nbsp;<span>7.8</span></a> mudou pouca coisa, está mais ajustada.</p>
 <p><strong>Passo 4</strong>: O <code>flextable</code> possui vários temas (<code>theme</code>) que possibilitam customizar o estilo da tabela. Esses temas oferecem diferentes aparências para as tabelas. É possível combinar esses temas com outros comandos de formatação, para criar um visual personalizado!</p>
 <div class="cell">
+<details class="code-fold">
+<summary>Mostrar código-fonte</summary>
 <div class="sourceCode cell-code" id="cb44"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb44-1"><a href="#cb44-1" aria-hidden="true" tabindex="-1"></a>ft <span class="ot">&lt;-</span> ft <span class="sc">|&gt;</span> </span>
 <span id="cb44-2"><a href="#cb44-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">autofit</span>() <span class="sc">|&gt;</span> </span>
 <span id="cb44-3"><a href="#cb44-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">set_header_labels</span>(</span>
@@ -2719,6 +2808,7 @@ Tabela&nbsp;7.8: Ajuste do cabeçalho
 <span id="cb44-6"><a href="#cb44-6" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">|&gt;</span> </span>
 <span id="cb44-7"><a href="#cb44-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_vanilla</span>()</span>
 <span id="cb44-8"><a href="#cb44-8" aria-hidden="true" tabindex="-1"></a>ft</span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
 <div id="tbl-ft5" class="cell quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-ft5-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -2748,6 +2838,8 @@ Exercício
 </div>
 <p><strong>Passo 5</strong>: Uma nota de rodapé pode ser adicionada, usando-se uma função específica, a<code>dd_footer_lines()</code> junto com as funções que determinam o tamanho da fonte:</p>
 <div class="cell">
+<details class="code-fold">
+<summary>Mostrar código-fonte</summary>
 <div class="sourceCode cell-code" id="cb45"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb45-1"><a href="#cb45-1" aria-hidden="true" tabindex="-1"></a>ft1 <span class="ot">&lt;-</span> ft <span class="sc">|&gt;</span> </span>
 <span id="cb45-2"><a href="#cb45-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">autofit</span>() <span class="sc">|&gt;</span> </span>
 <span id="cb45-3"><a href="#cb45-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">set_header_labels</span>(</span>
@@ -2759,6 +2851,7 @@ Exercício
 <span id="cb45-9"><a href="#cb45-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">fontsize</span>(<span class="at">size =</span> <span class="dv">9</span>, <span class="at">part =</span> <span class="st">"footer"</span>) </span>
 <span id="cb45-10"><a href="#cb45-10" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb45-11"><a href="#cb45-11" aria-hidden="true" tabindex="-1"></a>ft1</span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
 <div id="tbl-ft6" class="cell quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-ft6-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -2775,6 +2868,8 @@ Tabela&nbsp;7.10: Tabela com nota de rodapé
 <p>A <a href="#tbl-ft6" class="quarto-xref">Tabela&nbsp;<span>7.10</span></a> é igual a <a href="#tbl-ft5" class="quarto-xref">Tabela&nbsp;<span>7.9</span></a> adicionada de um rodapé.</p>
 <p><strong>Passo 6</strong>: Muitas vezes, é útil definir regras de formatação que se aplicam apenas a um subconjunto da tabela. Por exemplo, algumas linhas ou colunas devam aparecer em uma cor diferente por um motivo ou outro. Todas as tabelas flexíveis são compostas por três partes: cabeçalho (<strong>header</strong>) na parte superior, uma grade de células no corpo (<strong>body</strong>) da tabela e um conjunto de linhas de rodapé (<strong>footer</strong>) na parte inferior. Muitas funções na tabela flexível têm um argumento que se pode usar para selecionar uma (ou todas) essas três partes. Por exemplo, a função <code>bg()</code> é usada para definir a cor de fundo. Pode-se adicionar um conteúdo extra ao cabeçalho, <code>add_header_lines()</code> e colorir o fundo:</p>
 <div class="cell">
+<details class="code-fold">
+<summary>Mostrar código-fonte</summary>
 <div class="sourceCode cell-code" id="cb46"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb46-1"><a href="#cb46-1" aria-hidden="true" tabindex="-1"></a>ft2 <span class="ot">&lt;-</span> ft <span class="sc">|&gt;</span> </span>
 <span id="cb46-2"><a href="#cb46-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">autofit</span>() <span class="sc">|&gt;</span> </span>
 <span id="cb46-3"><a href="#cb46-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">set_header_labels</span>(</span>
@@ -2789,6 +2884,7 @@ Tabela&nbsp;7.10: Tabela com nota de rodapé
 <span id="cb46-12"><a href="#cb46-12" aria-hidden="true" tabindex="-1"></a>  <span class="fu">color</span>(<span class="at">part =</span> <span class="st">"header"</span>, <span class="at">color =</span> <span class="st">"ghostwhite"</span>)</span>
 <span id="cb46-13"><a href="#cb46-13" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb46-14"><a href="#cb46-14" aria-hidden="true" tabindex="-1"></a>ft2</span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
 <div id="tbl-ft7" class="cell quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-ft7-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -2806,6 +2902,8 @@ Tabela&nbsp;7.11: Tabela com nota de rodapé
 <p><strong>Passo 7</strong>: Se for especificado uma seleção de linha e uma seleção de coluna, a regra de formatação será aplicada às células que satisfizerem ambos os critérios. Por exemplo, será selecionada a coluna 5 (frequência relativa acumulada ) e as linhas 1 a 3 coloridas em um gradiente de azul para representar todos os recém-nascidos abaixo de 2500 g (baixo peso).</p>
 <p>Antes cria-se uma função geradora de cores numéricas, criada com a função <code>col_numeric()</code> do pacote <code>scales</code> que cria um mapeamento de cores para valores numéricos. A paleta define um gradiente de cores que vai do transparente para o azul. O intervalo de valores é definido pelo argumento <code>domain = c(0,50)</code>. Isto significa que qualquer número é convertido em uma cor proporcional dentro do gradiente. Os valores mais baixos serão transparentes (próximo a 0) e os valores mais altos (próximos a 50) serão azuis (<a href="#tbl-ft8" class="quarto-xref">Tabela&nbsp;<span>7.12</span></a>).</p>
 <div class="cell">
+<details class="code-fold">
+<summary>Mostrar código-fonte</summary>
 <div class="sourceCode cell-code" id="cb47"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb47-1"><a href="#cb47-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(scales)</span>
 <span id="cb47-2"><a href="#cb47-2" aria-hidden="true" tabindex="-1"></a>cores <span class="ot">&lt;-</span> scales<span class="sc">::</span><span class="fu">col_numeric</span>(</span>
 <span id="cb47-3"><a href="#cb47-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">palette =</span> <span class="fu">c</span>(<span class="st">"transparent"</span>, <span class="st">"deepskyblue4"</span>),</span>
@@ -2824,6 +2922,7 @@ Tabela&nbsp;7.11: Tabela com nota de rodapé
 <span id="cb47-16"><a href="#cb47-16" aria-hidden="true" tabindex="-1"></a>  <span class="fu">bg</span>(<span class="at">i =</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">3</span>, <span class="at">j =</span> <span class="dv">5</span>, <span class="at">bg =</span> cores)</span>
 <span id="cb47-17"><a href="#cb47-17" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb47-18"><a href="#cb47-18" aria-hidden="true" tabindex="-1"></a>ft3</span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
 <div id="tbl-ft8" class="cell quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-ft8-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -2844,7 +2943,10 @@ Tabela&nbsp;7.12: Tabela com seleção especial de células
 <h3 data-number="7.3.3" class="anchored" data-anchor-id="sec-gtsummary"><span class="header-section-number">7.3.3</span> Pacote gtsummary</h3>
 <p>O pacote <code>gtsummary</code> foi criado <span class="citation" data-cites="daniel2021gtsummary">(<a href="#ref-daniel2021gtsummary" role="doc-biblioref">9</a>)</span> como complemento do pacote <code>gt</code>. Para usar o pacote , ele deve estar instalado e carregado:</p>
 <div class="cell">
+<details class="code-fold">
+<summary>Mostrar código-fonte</summary>
 <div class="sourceCode cell-code" id="cb48"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb48-1"><a href="#cb48-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(gtsummary)</span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
 </div>
 <p>O pacote <code>gtsummary</code> possui uma função <code>tbl_summary()</code> que permite sumarizar um dataframe.<br>
 Ela calcula e apresenta automaticamente estatísticas resumidas para variáveis contínuas, categóricas e dicotômicas dentro de uma estrutura de dados, formatadas para tabelas prontas para publicação. Detecta automaticamente os tipos de variáveis e aplica estatísticas resumidas padrão apropriadas (por exemplo, mediana e intervalo interquartil, média e desvio padrão para variáveis contínuas, contagens e porcentagens para variáveis categóricas).<br>
@@ -2853,6 +2955,8 @@ Para maiores detalhes consulte a <a href="https://www.danieldsjoberg.com/gtsumma
 <h4 data-number="7.3.3.1" class="anchored" data-anchor-id="dados-para-o-exemplo"><span class="header-section-number">7.3.3.1</span> Dados para o exemplo</h4>
 <p>Como exemplo, será usado um dataframe originário do conjunto de dados <code>dadosMater.xlsx</code> (veja <a href="#sec-dados-cap7" class="quarto-xref"><span>Seção 7.2.3.1</span></a>), contento uma amostra de 200 observações com as seguintes variáveis relacionadas aos recém-nascidos:</p>
 <div class="cell">
+<details class="code-fold">
+<summary>Mostrar código-fonte</summary>
 <div class="sourceCode cell-code" id="cb49"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb49-1"><a href="#cb49-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(dplyr)</span>
 <span id="cb49-2"><a href="#cb49-2" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(readxl)</span>
 <span id="cb49-3"><a href="#cb49-3" aria-hidden="true" tabindex="-1"></a></span>
@@ -2888,11 +2992,14 @@ Para maiores detalhes consulte a <a href="https://www.danieldsjoberg.com/gtsumma
 <span id="cb49-33"><a href="#cb49-33" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">|&gt;</span> </span>
 <span id="cb49-34"><a href="#cb49-34" aria-hidden="true" tabindex="-1"></a>  dplyr<span class="sc">::</span><span class="fu">select</span>(baixo_peso, categIdade, estado_civil, anos_est, renda, fumo, tipo_parto, sexo, apgar1, uti_neo) <span class="sc">|&gt;</span> </span>
 <span id="cb49-35"><a href="#cb49-35" aria-hidden="true" tabindex="-1"></a>  <span class="fu">slice_sample</span>(<span class="at">n=</span><span class="dv">200</span>)</span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
 </div>
 </section>
 <section id="construção-da-tabela" class="level4" data-number="7.3.3.2">
 <h4 data-number="7.3.3.2" class="anchored" data-anchor-id="construção-da-tabela"><span class="header-section-number">7.3.3.2</span> Construção da tabela</h4>
 <div class="cell">
+<details class="code-fold">
+<summary>Mostrar código-fonte</summary>
 <div class="sourceCode cell-code" id="cb50"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb50-1"><a href="#cb50-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(forcats)</span>
 <span id="cb50-2"><a href="#cb50-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb50-3"><a href="#cb50-3" aria-hidden="true" tabindex="-1"></a>dados<span class="sc">$</span>baixo_peso <span class="ot">&lt;-</span> <span class="fu">fct_rev</span>(dados<span class="sc">$</span>baixo_peso)</span>
@@ -2916,6 +3023,7 @@ Para maiores detalhes consulte a <a href="https://www.danieldsjoberg.com/gtsumma
 <span id="cb50-21"><a href="#cb50-21" aria-hidden="true" tabindex="-1"></a>  <span class="fu">modify_header</span>(<span class="at">label =</span> <span class="st">"**Variáveis**"</span>) <span class="sc">|&gt;</span> </span>
 <span id="cb50-22"><a href="#cb50-22" aria-hidden="true" tabindex="-1"></a>  <span class="fu">modify_spanning_header</span>(<span class="fu">c</span>(stat_1, stat_2) <span class="sc">~</span> <span class="st">"**Baixo Peso ao Nascer**"</span>) <span class="sc">|&gt;</span></span>
 <span id="cb50-23"><a href="#cb50-23" aria-hidden="true" tabindex="-1"></a>  <span class="fu">bold_labels</span>()</span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
 <div id="tbl-baixopeso" class="cell quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-baixopeso-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">

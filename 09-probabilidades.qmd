@@ -1007,7 +1007,7 @@ Na distribuição de Poisson, a **média** e a **variância** são exatamente ig
 Assim como na Binomial, o R fornece quatro funções padrão alterando o prefixo antes de `pois`:
 
 | Função | O que faz? | Exemplo de uso |   |
-|------------------------|------------------------|------------------------|------------------------|
+|------------------|------------------|------------------|------------------|
 | **dpois(x, lambda)** | **P(X = x):** Probabilidade exata | Probabilidade de ocorrer **exatamente 3 casos de sarampo** em 2 dias |  |
 | **ppois(q, lambda)** | **P(X ≤ q):** Probabilidade acumulada | Probabilidade de ocorrer **no máximo 3 casos de sarampo** nos próximos 2 dias |  |
 | **qpois(p, lambda)** | Quantil inverso (valor que cobre p%) | **Quantos casos** ficam abaixo de **95%** da distribuição. |  |

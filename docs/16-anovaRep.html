@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html xmlns="http://www.w3.org/1999/xhtml" lang="pt" xml:lang="pt"><head>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="pt-BR" xml:lang="pt-BR"><head>
 
 <meta charset="utf-8">
 <meta name="generator" content="quarto-1.7.33">
@@ -95,7 +95,7 @@ div.csl-indent {
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-ea385d0e468b0dd5ea5bf0780b1290d9.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-364982630eef5352dd1537128a8ed5cb.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-806c95bdecf85540f7beab145150c922.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -285,7 +285,7 @@ window.Quarto = {
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true">
- <span class="menu-text">Módulo IV: Probabilidades e Distribuições</span></a>
+ <span class="menu-text">Parte IV - Probabilidades e Distribuições</span></a>
           <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true" aria-label="Alternar seção">
             <i class="bi bi-chevron-right ms-2"></i>
           </a> 
@@ -314,7 +314,7 @@ window.Quarto = {
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true">
- <span class="menu-text">Módulo V: Inferência Estatística</span></a>
+ <span class="menu-text">Parte V - Inferência Estatística</span></a>
           <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true" aria-label="Alternar seção">
             <i class="bi bi-chevron-right ms-2"></i>
           </a> 
@@ -436,6 +436,12 @@ window.Quarto = {
  <span class="menu-text"><span class="chapter-number">23</span>&nbsp; <span class="chapter-title">Análise de Sobrevida</span></span></a>
   </div>
 </li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./24-reg_log_bin.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">24</span>&nbsp; <span class="chapter-title">Regressão Logística Binária</span></span></a>
+  </div>
+</li>
       </ul>
   </li>
     </ul>
@@ -479,7 +485,7 @@ window.Quarto = {
 
 <header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./14-teste-t.html">Parte VI - Testes Paramétricos</a></li><li class="breadcrumb-item"><a href="./16-anovaRep.html"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Anova de Medidas Repetidas</span></a></li></ol></nav>
 <div class="quarto-title">
-<div class="quarto-title-block"><div><h1 class="title"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Anova de Medidas Repetidas</span></h1><button type="button" class="btn code-tools-button" id="quarto-code-tools-source"><i class="bi"></i> Código</button></div></div>
+<div class="quarto-title-block"><div><h1 class="title"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Anova de Medidas Repetidas</span></h1><button type="button" class="btn code-tools-button dropdown-toggle" id="quarto-code-tools-menu" data-bs-toggle="dropdown" aria-expanded="false"><i class="bi"></i> Código</button><ul class="dropdown-menu dropdown-menu-end" aria-labelelledby="quarto-code-tools-menu"><li><a id="quarto-show-all-code" class="dropdown-item" href="javascript:void(0)" role="button">Mostrar o código</a></li><li><a id="quarto-hide-all-code" class="dropdown-item" href="javascript:void(0)" role="button">Esconder o código</a></li><li><hr class="dropdown-divider"></li><li><a id="quarto-view-source" class="dropdown-item" href="javascript:void(0)" role="button">Ver o código fonte</a></li></ul></div></div>
 </div>
 
 
@@ -499,6 +505,8 @@ window.Quarto = {
 <section id="pacotes-usados-neste-capítulo" class="level2" data-number="16.1">
 <h2 data-number="16.1" class="anchored" data-anchor-id="pacotes-usados-neste-capítulo"><span class="header-section-number">16.1</span> Pacotes usados neste capítulo</h2>
 <div class="cell">
+<details class="code-fold">
+<summary>Mostrar código-fonte</summary>
 <div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>pacman<span class="sc">::</span><span class="fu">p_load</span>(afex, </span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>               effectsize,</span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>               emmeans,</span>
@@ -510,6 +518,7 @@ window.Quarto = {
 <span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>               readxl, </span>
 <span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>               rstatix, </span>
 <span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>               tidyverse)</span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
 </div>
 </section>
 <section id="anova-de-medidas-repetidas-com-um-fator" class="level2 page-columns page-full" data-number="16.2">
@@ -555,11 +564,14 @@ Cenário do exemplo
 </div>
 <p>Os dados podem ser obtidos <a href="https://github.com/petronioliveira/Arquivos/blob/main/dadosAsma.xlsx">aqui</a>. Baixe no seu diretório de trabalho e carregue com a função <code>read_excel()</code> do pacote <code>readxl</code>. Na ANOVA de medidas repetidas de um fator, será usado apenas o grupo, denominado de <code>caso</code>, que usou o medicamento testado.</p>
 <div class="cell">
+<details class="code-fold">
+<summary>Mostrar código-fonte</summary>
 <div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>dados_uni <span class="ot">&lt;-</span> readxl<span class="sc">::</span><span class="fu">read_excel</span>(<span class="st">"dados/dadosAsma.xlsx"</span>)  <span class="sc">|&gt;</span>  </span>
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>  dplyr<span class="sc">::</span><span class="fu">filter</span>(grupo <span class="sc">==</span> <span class="st">"caso"</span>) <span class="sc">|&gt;</span> </span>
 <span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>  dplyr<span class="sc">::</span><span class="fu">select</span>(id, t0, t1, t2)</span>
 <span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a><span class="fu">str</span>(dados_uni)</span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
 <div class="cell-output cell-output-stdout">
 <pre><code>tibble [41 × 4] (S3: tbl_df/tbl/data.frame)
  $ id: num [1:41] 1 2 3 4 5 6 7 8 9 10 ...
@@ -573,6 +585,8 @@ Cenário do exemplo
 <p>Observando a saída da função <code>str()</code>, verifica-se os dados se encontram no formato amplo (a variável tempo está colocada em três colunas, t<sub>0</sub>, t<sub>1</sub>, t<sub>2</sub>) e a ANOVA de medidas repetidas necessita de que os dados estejam no formato longo. Isso significa que, ao invés de ter cada medida repetida em uma coluna separada, haverá uma coluna para o identificador (<code>id</code>) do indivíduo, uma coluna para o <code>tempo/condição</code> (fator de medidas repetidas), e uma coluna para o valor da variável dependente (<code>VD = escores</code>).</p>
 <p>Para fazer esta transformação será realizada pela função <code>pivot_longer()</code><a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a>do pacote <code>tidyr</code> <span class="citation" data-cites="wickham2022tidyr">(<a href="#ref-wickham2022tidyr" role="doc-biblioref">2</a>)</span>. Nesta função, no argumento <code>data</code>, coloca-se o nome do conjunto de dados; em <code>cols</code>, há necessidade informar as colunas do formato amplo que serão reunidas. No argumento <code>names_to</code>, nomear a coluna que conterá as colunas unificadas e em <code>values_to</code>, especificar o nome da variável no formato longo que conterá os valores. A variável <code>id</code> e a nova variável <code>tempo</code> devem ser convertida para fatores e o novo conjunto de dados será atribuído a um objeto nomeado <code>dadosL_uni</code>:</p>
 <div class="no-row-height column-margin column-container"><div id="fn1"><p><sup>1</sup>&nbsp;Veja a <a href="14-teste-t.html#sec-pivot" class="quarto-xref"><span>Seção 14.3.1.1</span></a> para mais detalhes da função</p></div></div><div class="cell">
+<details class="code-fold">
+<summary>Mostrar código-fonte</summary>
 <div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>dadosL_uni <span class="ot">&lt;-</span> dados_uni  <span class="sc">|&gt;</span> </span>
 <span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>  tidyr<span class="sc">::</span><span class="fu">pivot_longer</span>(<span class="at">cols =</span> <span class="fu">c</span>(t0, t1, t2),</span>
 <span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>                      <span class="at">names_to =</span> <span class="st">"tempo"</span>,</span>
@@ -580,6 +594,7 @@ Cenário do exemplo
 <span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">convert_as_factor</span>(id, tempo)</span>
 <span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a><span class="fu">str</span>(dadosL_uni)</span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
 <div class="cell-output cell-output-stdout">
 <pre><code>tibble [123 × 3] (S3: tbl_df/tbl/data.frame)
  $ id     : Factor w/ 41 levels "1","2","3","4",..: 1 1 1 2 2 2 3 3 3 4 ...
@@ -592,12 +607,15 @@ Cenário do exemplo
 <h4 data-number="16.2.2.2" class="anchored" data-anchor-id="sumarização-dos-dados"><span class="header-section-number">16.2.2.2</span> Sumarização dos dados</h4>
 <p>Estatísticas descritivas dos escores espirométricos por grupos (<code>tempo</code>) podem ser obtidas com as funções <code>group_by()</code> e <code>summarise()</code> do pacote <code>dplyr</code>:</p>
 <div class="cell">
+<details class="code-fold">
+<summary>Mostrar código-fonte</summary>
 <div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>resumo <span class="ot">&lt;-</span> dadosL_uni  <span class="sc">|&gt;</span> </span>
 <span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>  dplyr<span class="sc">::</span><span class="fu">group_by</span>(tempo) <span class="sc">|&gt;</span> </span>
 <span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>  dplyr<span class="sc">::</span><span class="fu">summarise</span>(<span class="at">n =</span> <span class="fu">n</span>(),</span>
 <span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>                   média <span class="ot">=</span> <span class="fu">mean</span>(escores, <span class="at">na.rm =</span><span class="cn">TRUE</span>),</span>
 <span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a>                   <span class="at">dp =</span> <span class="fu">sd</span>(escores, <span class="at">na.rm =</span> <span class="cn">TRUE</span>))</span>
 <span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a>resumo</span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
 <div class="cell-output cell-output-stdout">
 <pre><code># A tibble: 3 × 4
   tempo     n média    dp
@@ -613,6 +631,8 @@ Cenário do exemplo
 <h4 data-number="16.2.2.3" class="anchored" data-anchor-id="visualização-dos-dados"><span class="header-section-number">16.2.2.3</span> Visualização dos dados</h4>
 <p>Graficamente, pode-se observar os dados através de um conjunto de boxplots (<a href="#fig-bxppfe" class="quarto-xref">Figura&nbsp;<span>16.1</span></a>), usando o pacote <code>ggpubr</code> com a função <code>ggboxplot()</code>. Este gráfico permite visualizar a variação dos escores com o tempo e a variabilidade em cada um dos momentos.</p>
 <div class="cell" data-layout-align="center">
+<details class="code-fold">
+<summary>Mostrar código-fonte</summary>
 <div class="sourceCode cell-code" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>ggpubr<span class="sc">::</span><span class="fu">ggboxplot</span> (dadosL_uni,</span>
 <span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>                   <span class="at">bxp.errorbar =</span> <span class="cn">TRUE</span>,</span>
 <span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>                   <span class="at">bxp.errorbar.width =</span> <span class="fl">0.1</span>, </span>
@@ -632,6 +652,7 @@ Cenário do exemplo
 <span id="cb8-17"><a href="#cb8-17" aria-hidden="true" tabindex="-1"></a>    <span class="at">color =</span> <span class="st">"darkblue"</span></span>
 <span id="cb8-18"><a href="#cb8-18" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">+</span></span>
 <span id="cb8-19"><a href="#cb8-19" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme</span> (<span class="at">text =</span> <span class="fu">element_text</span> (<span class="at">size =</span> <span class="dv">12</span>))</span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
 <div class="cell-output-display">
 <div id="fig-bxppfe" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center">
 <figure class="quarto-float quarto-float-fig figure">
@@ -647,6 +668,8 @@ Figura&nbsp;16.1: Boxplots mostrando o impacto de uma medicação através do te
 </div>
 <p>Outra maneira de obter praticamente as mesmas informações visuais é através de um gráfico de linha (<a href="#fig-linepfe" class="quarto-xref">Figura&nbsp;<span>16.2</span></a>), usando a função <code>geom_beeswarm</code> do pacote <code>ggbeeswarm</code> que mostra bem o comportamento dos escores com o tempo e em cada momento:</p>
 <div class="cell" data-layout-align="center">
+<details class="code-fold">
+<summary>Mostrar código-fonte</summary>
 <div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(dadosL_uni, <span class="fu">aes</span>(<span class="at">x =</span> tempo, <span class="at">y =</span> escores, <span class="at">group =</span> <span class="dv">1</span>)) <span class="sc">+</span></span>
 <span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>  ggbeeswarm<span class="sc">::</span><span class="fu">geom_beeswarm</span>(<span class="at">method =</span> <span class="st">"swarm"</span>, <span class="at">color =</span> <span class="st">"cadetblue"</span>,<span class="at">cex =</span> <span class="dv">2</span>,</span>
 <span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>                            <span class="at">alpha =</span> <span class="fl">0.5</span>, <span class="at">size =</span> <span class="dv">2</span>) <span class="sc">+</span></span>
@@ -656,6 +679,7 @@ Figura&nbsp;16.1: Boxplots mostrando o impacto de uma medicação através do te
 <span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">y =</span> <span class="st">"Pico de Fluxo Expiratório (l/min)"</span>,</span>
 <span id="cb9-8"><a href="#cb9-8" aria-hidden="true" tabindex="-1"></a>       <span class="at">x=</span> <span class="st">"Tempo"</span>) <span class="sc">+</span></span>
 <span id="cb9-9"><a href="#cb9-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_classic</span>()</span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
 <div class="cell-output-display">
 <div id="fig-linepfe" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center">
 <figure class="quarto-float quarto-float-fig figure">
@@ -686,6 +710,8 @@ Sintaxe do modelo aov_ez
 </div>
 <div class="callout-body-container callout-body">
 <div class="cell">
+<details class="code-fold">
+<summary>Mostrar código-fonte</summary>
 <div class="sourceCode cell-code" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="fu">aov_ez</span>(</span>
 <span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>  <span class="at">id       =</span> <span class="st">"sujeito"</span>,</span>
 <span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">dv       =</span> <span class="st">"resposta"</span>,</span>
@@ -693,21 +719,28 @@ Sintaxe do modelo aov_ez
 <span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">between  =</span> <span class="st">"grupo"</span>,</span>
 <span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a>  <span class="at">within   =</span> <span class="st">"tempo"</span></span>
 <span id="cb10-7"><a href="#cb10-7" aria-hidden="true" tabindex="-1"></a>)</span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
 </div>
 </div>
 </div>
 <p>Portanto, no exemplo em estudo, a sintaxe para o ajuste do modelo é:</p>
 <div class="cell">
+<details class="code-fold">
+<summary>Mostrar código-fonte</summary>
 <div class="sourceCode cell-code" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>modelo_ez <span class="ot">&lt;-</span> afex<span class="sc">::</span><span class="fu">aov_ez</span>(</span>
 <span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>  <span class="at">id =</span> <span class="st">"id"</span>,</span>
 <span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">dv =</span> <span class="st">"escores"</span>,</span>
 <span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">data =</span> dadosL_uni,</span>
 <span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">within =</span> <span class="st">"tempo"</span></span>
 <span id="cb11-6"><a href="#cb11-6" aria-hidden="true" tabindex="-1"></a>)</span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
 </div>
 <p>Esse comando cria um objeto <code>modelo_ez</code> <a href="#fn2" class="footnote-ref" id="fnref2" role="doc-noteref"><sup>2</sup></a> que contém os resultados da ANOVA de medidas repetidas (tabela da ANOVA do tipo III) e outras informações, como o teste de Mauchly. Para ver a partição da variância e o teste F, usa-se a função <code>summary()</code>:</p>
 <div class="no-row-height column-margin column-container"><div id="fn2"><p><sup>2</sup>&nbsp;Objeto da classe “afex_aov”.</p></div></div><div class="cell">
+<details class="code-fold">
+<summary>Mostrar código-fonte</summary>
 <div class="sourceCode cell-code" id="cb12"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(modelo_ez)</span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
 <div class="cell-output cell-output-stdout">
 <pre><code>
 Univariate Type III Repeated-Measures ANOVA Assuming Sphericity
@@ -756,7 +789,10 @@ tempo 1.025029 1.047466e-12</code></pre>
 <p><strong>Existe uma diferença estatisticamente significativa</strong> nas medições de <em>Peak Flow Meter</em> das crianças asmáticas ao longo dos três momentos distintos (0, 45 e 90 dias). Isto apenas indica que <em>pelo menos dois</em> momentos são diferentes, haverá necessidade de realizar testes <em>post hoc</em>.</p>
 <p>Uma outra maneira de obter os resultados do modelo_ez é utilizando o objeto <code>modelo_ez</code> que au ser executado retorna a Tabela da ANOVA, incluindo o tamanho do efeito generalizado (<code>ges</code>):</p>
 <div class="cell">
+<details class="code-fold">
+<summary>Mostrar código-fonte</summary>
 <div class="sourceCode cell-code" id="cb14"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a>modelo_ez</span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
 <div class="cell-output cell-output-stdout">
 <pre><code>Anova Table (Type 3 tests)
 
@@ -776,8 +812,11 @@ Sphericity correction method: GG </code></pre>
 <h4 data-number="16.2.4.1" class="anchored" data-anchor-id="obtenção-dos-resíduos"><span class="header-section-number">16.2.4.1</span> Obtenção dos resíduos</h4>
 <p>No <code>afex</code>, o <code>$lm</code> é um modelo multivariado: os resíduos são uma matriz com uma coluna por tempo. Para verificar os pressupostos do modelo, é necessário analisar esses resíduos.</p>
 <div class="cell">
+<details class="code-fold">
+<summary>Mostrar código-fonte</summary>
 <div class="sourceCode cell-code" id="cb16"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a>residuos <span class="ot">&lt;-</span> <span class="fu">residuals</span>(modelo_ez<span class="sc">$</span>lm)</span>
 <span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(residuos)</span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
 <div class="cell-output cell-output-stdout">
 <pre><code>          t0         t1         t2
 1  -4.390244 -24.585366   -9.02439
@@ -790,6 +829,8 @@ Sphericity correction method: GG </code></pre>
 </div>
 <p>Os resíduos estão em formato largo (matriz 41×3). É preciso pivotá-los para longo e depois fazer um <code>left_join</code> pelo <code>id</code> e <code>tempo</code>:</p>
 <div class="cell">
+<details class="code-fold">
+<summary>Mostrar código-fonte</summary>
 <div class="sourceCode cell-code" id="cb18"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a>residuos_long <span class="ot">&lt;-</span> <span class="fu">as.data.frame</span>(residuos) <span class="sc">|&gt;</span></span>
 <span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a>  tibble<span class="sc">::</span><span class="fu">rownames_to_column</span>(<span class="st">"id"</span>) <span class="sc">|&gt;</span></span>
 <span id="cb18-3"><a href="#cb18-3" aria-hidden="true" tabindex="-1"></a>  tidyr<span class="sc">::</span><span class="fu">pivot_longer</span>(<span class="at">cols =</span> <span class="fu">c</span>(t0, t1, t2),</span>
@@ -800,6 +841,7 @@ Sphericity correction method: GG </code></pre>
 <span id="cb18-8"><a href="#cb18-8" aria-hidden="true" tabindex="-1"></a>dadosL_uni <span class="ot">&lt;-</span> dplyr<span class="sc">::</span><span class="fu">left_join</span>(dadosL_uni, residuos_long, <span class="at">by =</span> <span class="fu">c</span>(<span class="st">"id"</span>, <span class="st">"tempo"</span>))</span>
 <span id="cb18-9"><a href="#cb18-9" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb18-10"><a href="#cb18-10" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(dadosL_uni)</span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
 <div class="cell-output cell-output-stdout">
 <pre><code># A tibble: 6 × 4
   id    tempo escores residuos
@@ -814,10 +856,13 @@ Sphericity correction method: GG </code></pre>
 </div>
 <p>A coluna tempo perdeu a classe fator ao juntar os dadosL_uni com residuos_long e, portanto, precisa ser convertida de volta para fator.</p>
 <div class="cell">
+<details class="code-fold">
+<summary>Mostrar código-fonte</summary>
 <div class="sourceCode cell-code" id="cb20"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a>dadosL_uni <span class="ot">&lt;-</span> dadosL_uni <span class="sc">|&gt;</span> </span>
 <span id="cb20-2"><a href="#cb20-2" aria-hidden="true" tabindex="-1"></a>  dplyr<span class="sc">::</span><span class="fu">mutate</span>(<span class="at">tempo =</span> <span class="fu">factor</span>(tempo))</span>
 <span id="cb20-3"><a href="#cb20-3" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb20-4"><a href="#cb20-4" aria-hidden="true" tabindex="-1"></a><span class="fu">str</span>(dadosL_uni)</span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
 <div class="cell-output cell-output-stdout">
 <pre><code>tibble [123 × 4] (S3: tbl_df/tbl/data.frame)
  $ id      : Factor w/ 41 levels "1","2","3","4",..: 1 1 1 2 2 2 3 3 3 4 ...
@@ -833,6 +878,8 @@ Sphericity correction method: GG </code></pre>
 <p>A suposição de normalidade dos resíduos é fundamental para a validade dos testes estatísticos em modelos lineares. Em modelos com medidas repetidas, essa suposição pode variar ao longo dos diferentes momentos de avaliação. Para verificar essa condição, será aplicado o teste de Shapiro-Wilk, usando a função <code>shapiro_test()</code> do pacote <code>rstatix</code> e gerados gráficos QQ dos resíduos por tempo (t<sub>0</sub>, t<sub>1</sub>, t<sub>2</sub>), com o <code>ggplot2</code>.</p>
 <p>Como um exercício pedagógico, teste de Shapiro-Wilk será aplicado aos resíduos do modelo e nos dados brutos:</p>
 <div class="cell">
+<details class="code-fold">
+<summary>Mostrar código-fonte</summary>
 <div class="sourceCode cell-code" id="cb22"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a>sw_brutos <span class="ot">&lt;-</span> dadosL_uni <span class="sc">|&gt;</span></span>
 <span id="cb22-2"><a href="#cb22-2" aria-hidden="true" tabindex="-1"></a>  dplyr<span class="sc">::</span><span class="fu">group_by</span>(tempo) <span class="sc">|&gt;</span></span>
 <span id="cb22-3"><a href="#cb22-3" aria-hidden="true" tabindex="-1"></a>  rstatix<span class="sc">::</span><span class="fu">shapiro_test</span>(escores) <span class="sc">|&gt;</span></span>
@@ -846,6 +893,7 @@ Sphericity correction method: GG </code></pre>
 <span id="cb22-11"><a href="#cb22-11" aria-hidden="true" tabindex="-1"></a>dplyr<span class="sc">::</span><span class="fu">bind_rows</span>(sw_brutos, sw_residuos) <span class="sc">|&gt;</span></span>
 <span id="cb22-12"><a href="#cb22-12" aria-hidden="true" tabindex="-1"></a>  dplyr<span class="sc">::</span><span class="fu">select</span>(fonte, tempo, statistic, p) <span class="sc">|&gt;</span></span>
 <span id="cb22-13"><a href="#cb22-13" aria-hidden="true" tabindex="-1"></a>  dplyr<span class="sc">::</span><span class="fu">arrange</span>(tempo, fonte)</span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
 <div class="cell-output cell-output-stdout">
 <pre><code># A tibble: 6 × 4
   fonte        tempo statistic      p
@@ -865,6 +913,8 @@ A diferença entre as duas abordagens só apareceria em modelos mais complexos, 
 <p>Todos os três momentos não violam normalidade (todos p &gt; 0.05), com t<sub>1</sub> sendo o mais próximo do limiar (p = 0.073).</p>
 <p>Pode-se observar isso, gerando o <code>QQ plot</code> dos resíduos com o <code>ggplot2</code>, usando o <code>stat_qq()</code> e <code>stat_qq_line()</code>, separado por <code>tempo</code> com <code>facet_wrap()</code>:</p>
 <div class="cell" data-layout-align="center">
+<details class="code-fold">
+<summary>Mostrar código-fonte</summary>
 <div class="sourceCode cell-code" id="cb24"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(dadosL_uni, </span>
 <span id="cb24-2"><a href="#cb24-2" aria-hidden="true" tabindex="-1"></a>       <span class="fu">aes</span>(<span class="at">sample =</span> residuos, </span>
 <span id="cb24-3"><a href="#cb24-3" aria-hidden="true" tabindex="-1"></a>           <span class="at">color =</span> tempo)) <span class="sc">+</span></span>
@@ -878,6 +928,7 @@ A diferença entre as duas abordagens só apareceria em modelos mais complexos, 
 <span id="cb24-11"><a href="#cb24-11" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">+</span></span>
 <span id="cb24-12"><a href="#cb24-12" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_bw</span>() <span class="sc">+</span></span>
 <span id="cb24-13"><a href="#cb24-13" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">"none"</span>) </span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
 <div class="cell-output-display">
 <div id="fig-qqpef" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center">
 <figure class="quarto-float quarto-float-fig figure">
@@ -898,9 +949,12 @@ Figura&nbsp;16.3: Gráfico QQ para verificar a normalidade por momento
 <h4 data-number="16.2.4.3" class="anchored" data-anchor-id="identificação-de-valores-atípicos"><span class="header-section-number">16.2.4.3</span> Identificação de valores atípicos</h4>
 <p>Não deve haver valores atípicos extremos nos resíduos. Pode-se verificar a presença de valores atípicos, usando a função <code>identify_outliers()</code> do pacote <code>rstatix</code>.</p>
 <div class="cell">
+<details class="code-fold">
+<summary>Mostrar código-fonte</summary>
 <div class="sourceCode cell-code" id="cb25"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a>dadosL_uni <span class="sc">|&gt;</span></span>
 <span id="cb25-2"><a href="#cb25-2" aria-hidden="true" tabindex="-1"></a>  dplyr<span class="sc">::</span><span class="fu">group_by</span>(tempo) <span class="sc">|&gt;</span></span>
 <span id="cb25-3"><a href="#cb25-3" aria-hidden="true" tabindex="-1"></a>  rstatix<span class="sc">::</span><span class="fu">identify_outliers</span>(residuos)</span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] tempo      id         escores    residuos   is.outlier is.extreme
 &lt;0 linhas&gt; (ou row.names de comprimento 0)</code></pre>
@@ -914,7 +968,10 @@ Figura&nbsp;16.3: Gráfico QQ para verificar a normalidade por momento
 <h4 data-number="16.2.4.4" class="anchored" data-anchor-id="sec-esphericity"><span class="header-section-number">16.2.4.4</span> Teste de esfericidade</h4>
 <p>A esfericidade é a versão da homocedasticidade para medidas repetidas, é avaliada como foi visto (<a href="#sec-anova1model" class="quarto-xref"><span>Seção 16.2.3</span></a>) pelo teste de Mauchly. O teste de Mauchly é uma avaliação da matriz de covariância das diferenças entre os níveis do fator. A matriz de covariância é a ferramenta que avalia se a variação nas mudanças ao longo do tempo é consistente. O teste de Mauchly podes ser obtido ajustando o modelo unifatorial de medidas repetidas (tempo), usando a função <code>aov_ez()</code> do pacote <code>afex</code>.</p>
 <div class="cell">
+<details class="code-fold">
+<summary>Mostrar código-fonte</summary>
 <div class="sourceCode cell-code" id="cb27"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(modelo_ez)<span class="sc">$</span>sphericity.tests</span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
 <div class="cell-output cell-output-stdout">
 <pre><code>      Test statistic p-value
 tempo        0.97503  0.6107</code></pre>
@@ -966,8 +1023,11 @@ Lógica do teste de Mauchly
 <section id="médias-marginais-estimadas-por-tempo" class="level4" data-number="16.2.5.1">
 <h4 data-number="16.2.5.1" class="anchored" data-anchor-id="médias-marginais-estimadas-por-tempo"><span class="header-section-number">16.2.5.1</span> Médias marginais estimadas por <code>tempo</code></h4>
 <div class="cell">
+<details class="code-fold">
+<summary>Mostrar código-fonte</summary>
 <div class="sourceCode cell-code" id="cb29"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb29-1"><a href="#cb29-1" aria-hidden="true" tabindex="-1"></a>emm <span class="ot">&lt;-</span> <span class="fu">emmeans</span>(modelo_ez, <span class="sc">~</span> tempo)</span>
 <span id="cb29-2"><a href="#cb29-2" aria-hidden="true" tabindex="-1"></a>emm</span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
 <div class="cell-output cell-output-stdout">
 <pre><code> tempo emmean   SE df lower.CL upper.CL
  t0       174 6.69 40      161      188
@@ -982,7 +1042,10 @@ Confidence level used: 0.95 </code></pre>
 <h4 data-number="16.2.5.2" class="anchored" data-anchor-id="comparações-pareadas-com-correção-de-bonferroni"><span class="header-section-number">16.2.5.2</span> Comparações pareadas com correção de Bonferroni</h4>
 <p>Optou-se pelo método de Bonferroni por ser mais conservador e reduzir o risco de falsos positivos, mesmo que sacrifique o poder estatístico. Em contextos com muitos grupos, métodos como Holm ou Benjamini-Hochberg (BH) podem ser preferidos por sua maior sensibilidade.</p>
 <div class="cell">
+<details class="code-fold">
+<summary>Mostrar código-fonte</summary>
 <div class="sourceCode cell-code" id="cb31"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb31-1"><a href="#cb31-1" aria-hidden="true" tabindex="-1"></a><span class="fu">pairs</span>(emm, <span class="at">adjust =</span> <span class="st">"bonferroni"</span>)</span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
 <div class="cell-output cell-output-stdout">
 <pre><code> contrast estimate   SE df t.ratio p.value
  t0 - t1     -30.2 5.84 40  -5.168 &lt;0.0001
@@ -994,6 +1057,8 @@ P value adjustment: bonferroni method for 3 tests </code></pre>
 </div>
 <p>Todos os três pares diferem significativamente após correção de Bonferroni:</p>
 <div class="cell">
+<details class="code-fold">
+<summary>Mostrar código-fonte</summary>
 <div class="sourceCode cell-code" id="cb33"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb33-1"><a href="#cb33-1" aria-hidden="true" tabindex="-1"></a><span class="fu">pairs</span>(emm, <span class="at">adjust =</span> <span class="st">"bonferroni"</span>) <span class="sc">|&gt;</span></span>
 <span id="cb33-2"><a href="#cb33-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">as.data.frame</span>() <span class="sc">|&gt;</span></span>
 <span id="cb33-3"><a href="#cb33-3" aria-hidden="true" tabindex="-1"></a>  dplyr<span class="sc">::</span><span class="fu">mutate</span>(</span>
@@ -1023,6 +1088,7 @@ P value adjustment: bonferroni method for 3 tests </code></pre>
 <span id="cb33-27"><a href="#cb33-27" aria-hidden="true" tabindex="-1"></a>  <span class="fu">width</span>(<span class="at">j =</span> <span class="dv">1</span>, <span class="at">width =</span> <span class="dv">2</span>) <span class="sc">|&gt;</span></span>
 <span id="cb33-28"><a href="#cb33-28" aria-hidden="true" tabindex="-1"></a>  <span class="fu">width</span>(<span class="at">j =</span> <span class="dv">2</span><span class="sc">:</span><span class="dv">6</span>, <span class="at">width =</span> <span class="fl">1.2</span>) <span class="sc">|&gt;</span></span>
 <span id="cb33-29"><a href="#cb33-29" aria-hidden="true" tabindex="-1"></a>  <span class="fu">add_footer_lines</span>(<span class="st">"Correção de Bonferroni; EP = erro padrão; gl = graus de liberdade."</span>)</span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
 <div id="tbl-posthoc" class="cell quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-posthoc-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -1043,8 +1109,11 @@ Tabela&nbsp;16.2: Comparações pareadas post-hoc (correção de Bonferroni)
 <h3 data-number="16.2.6" class="anchored" data-anchor-id="tamanho-do-efeito-padronizado"><span class="header-section-number">16.2.6</span> Tamanho do Efeito Padronizado</h3>
 <p>O tamanho do efeito é uma medida da magnitude da diferença entre grupos, independente do tamanho da amostra. O tamanho do efeito na ANOVA pode ser obtido usando o parâmetro <span class="math inline">\(\eta^2\)</span> (eta ao quadrado), parcial ou generalizado, que está disponível no pacote <code>afex</code>, usado para ajustar o modelo (<a href="#sec-anova1model" class="quarto-xref"><span>Seção 16.2.3</span></a>). Na ANOVA de medidas repetidas, é calculado o eta ao quadrado generalizado, pois o parcial pode superestimar o efeito. O eta ao quadrado generalizado mede a proporção da variância explicada por um fator em relação a variância total. Usando o <code>modelo_ez</code>, o tamanho do efeito pode ser obtido da seguinte forma usando a função <code>eta_squared()</code> do pacote <code>effectsize</code>:</p>
 <div class="cell">
+<details class="code-fold">
+<summary>Mostrar código-fonte</summary>
 <div class="sourceCode cell-code" id="cb34"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb34-1"><a href="#cb34-1" aria-hidden="true" tabindex="-1"></a>eta_g <span class="ot">&lt;-</span> effectsize<span class="sc">::</span><span class="fu">eta_squared</span> (modelo_ez, <span class="at">generalized =</span> <span class="cn">TRUE</span>)</span>
 <span id="cb34-2"><a href="#cb34-2" aria-hidden="true" tabindex="-1"></a>effectsize<span class="sc">::</span><span class="fu">interpret_eta_squared</span>(eta_g)</span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
 <div class="cell-output cell-output-stdout">
 <pre><code># Effect Size for ANOVA (Type III)
 
@@ -1059,11 +1128,16 @@ tempo     |               0.16 | [0.05, 1.00] |          large
 </div>
 <p><span class="math inline">\(\eta^2_{G} = 0,16\)</span>, considerado efeito grande pelos critérios de Cohen (pequeno ≥ 0,01; médio ≥ 0,06; grande ≥ 0,14). Esse valor coincide com o <code>ges</code> já reportado na tabela do <code>afex</code>, mas agora com a incerteza quantificada.</p>
 <div class="cell">
+<details class="code-fold">
+<summary>Mostrar código-fonte</summary>
 <div class="sourceCode cell-code" id="cb36"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb36-1"><a href="#cb36-1" aria-hidden="true" tabindex="-1"></a>eta_g <span class="sc">|&gt;</span> <span class="fu">as.data.frame</span>()</span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
 <div class="cell-output cell-output-stdout">
 <pre><code>  Parameter Eta2_generalized   CI     CI_low CI_high
 1     tempo        0.1642203 0.95 0.04985749       1</code></pre>
 </div>
+<details class="code-fold">
+<summary>Mostrar código-fonte</summary>
 <div class="sourceCode cell-code" id="cb38"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb38-1"><a href="#cb38-1" aria-hidden="true" tabindex="-1"></a><span class="fu">anova</span>(modelo_ez) <span class="sc">|&gt;</span></span>
 <span id="cb38-2"><a href="#cb38-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">as.data.frame</span>() <span class="sc">|&gt;</span></span>
 <span id="cb38-3"><a href="#cb38-3" aria-hidden="true" tabindex="-1"></a>  tibble<span class="sc">::</span><span class="fu">rownames_to_column</span>(<span class="st">"Efeito"</span>) <span class="sc">|&gt;</span></span>
@@ -1094,6 +1168,7 @@ tempo     |               0.16 | [0.05, 1.00] |          large
 <span id="cb38-28"><a href="#cb38-28" aria-hidden="true" tabindex="-1"></a>  <span class="fu">width</span>(<span class="at">j =</span> <span class="dv">2</span>, <span class="at">width =</span> <span class="fl">1.8</span>) <span class="sc">|&gt;</span></span>
 <span id="cb38-29"><a href="#cb38-29" aria-hidden="true" tabindex="-1"></a>  <span class="fu">width</span>(<span class="at">j =</span> <span class="dv">3</span><span class="sc">:</span><span class="dv">7</span>, <span class="at">width =</span> <span class="fl">1.1</span>) <span class="sc">|&gt;</span></span>
 <span id="cb38-30"><a href="#cb38-30" aria-hidden="true" tabindex="-1"></a>  <span class="fu">add_footer_lines</span>(<span class="st">"QME = quadrado médio do erro; η²G = eta quadrado generalizado; IC = intervalo de confiança."</span>)</span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
 <div id="tbl-anova" class="cell quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-anova-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -1112,6 +1187,8 @@ Tabela&nbsp;16.3: ANOVA de medidas repetidas — efeito do tempo sobre o PFE
 <h3 data-number="16.2.7" class="anchored" data-anchor-id="resultado-final"><span class="header-section-number">16.2.7</span> Resultado Final</h3>
 <p>A <a href="#tbl-resultados" class="quarto-xref">Tabela&nbsp;<span>16.4</span></a> mostra os resultados finais da Anova de Medidas Repetidas:</p>
 <div class="cell">
+<details class="code-fold">
+<summary>Mostrar código-fonte</summary>
 <div class="sourceCode cell-code" id="cb39"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb39-1"><a href="#cb39-1" aria-hidden="true" tabindex="-1"></a><span class="co"># --- ANOVA  ---</span></span>
 <span id="cb39-2"><a href="#cb39-2" aria-hidden="true" tabindex="-1"></a>anova_row <span class="ot">&lt;-</span> <span class="fu">anova</span>(modelo_ez) <span class="sc">|&gt;</span></span>
 <span id="cb39-3"><a href="#cb39-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">as.data.frame</span>() <span class="sc">|&gt;</span></span>
@@ -1182,6 +1259,7 @@ Tabela&nbsp;16.3: ANOVA de medidas repetidas — efeito do tempo sobre o PFE
 <span id="cb39-68"><a href="#cb39-68" aria-hidden="true" tabindex="-1"></a>  <span class="fu">width</span>(<span class="at">j =</span> <span class="dv">1</span>, <span class="at">width =</span> <span class="fl">2.2</span>) <span class="sc">|&gt;</span></span>
 <span id="cb39-69"><a href="#cb39-69" aria-hidden="true" tabindex="-1"></a>  <span class="fu">width</span>(<span class="at">j =</span> <span class="dv">2</span><span class="sc">:</span><span class="dv">7</span>, <span class="at">width =</span> <span class="fl">1.1</span>) <span class="sc">|&gt;</span></span>
 <span id="cb39-70"><a href="#cb39-70" aria-hidden="true" tabindex="-1"></a>  <span class="fu">add_footer_lines</span>(<span class="st">"gl = graus de liberdade com correção de Greenhouse-Geisser (ANOVA) ou graus de liberdade do denominador (post-hoc); QME = quadrado médio do erro; EP = erro padrão; η²G = eta quadrado generalizado; d_rm = Cohen's d para medidas repetidas; IC = intervalo de confiança de 95%."</span>)</span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
 <div id="tbl-resultados" class="cell quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-resultados-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -1199,6 +1277,8 @@ Tabela&nbsp;16.4: ANOVA de medidas repetidas e comparações post-hoc para o PFE
 <section id="gráfico-final" class="level3" data-number="16.2.8">
 <h3 data-number="16.2.8" class="anchored" data-anchor-id="gráfico-final"><span class="header-section-number">16.2.8</span> Gráfico final</h3>
 <div class="cell" data-layout-align="center">
+<details class="code-fold">
+<summary>Mostrar código-fonte</summary>
 <div class="sourceCode cell-code" id="cb40"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb40-1"><a href="#cb40-1" aria-hidden="true" tabindex="-1"></a>emm_df <span class="ot">&lt;-</span> <span class="fu">as.data.frame</span>(emm)</span>
 <span id="cb40-2"><a href="#cb40-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb40-3"><a href="#cb40-3" aria-hidden="true" tabindex="-1"></a>pval_df <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
@@ -1225,6 +1305,7 @@ Tabela&nbsp;16.4: ANOVA de medidas repetidas e comparações post-hoc para o PFE
 <span id="cb40-24"><a href="#cb40-24" aria-hidden="true" tabindex="-1"></a>       <span class="at">y     =</span> <span class="st">"Pico de Fluxo Expiratório (l/min)"</span>,</span>
 <span id="cb40-25"><a href="#cb40-25" aria-hidden="true" tabindex="-1"></a>       <span class="at">caption =</span> <span class="st">"Médias marginais estimadas com IC 95%; correção de Bonferroni: ** p &lt; 0,01; *** p &lt; 0,001"</span>) <span class="sc">+</span></span>
 <span id="cb40-26"><a href="#cb40-26" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_classic</span>(<span class="at">base_size =</span> <span class="dv">13</span>)</span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
 <div class="cell-output-display">
 <div id="fig-end" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center">
 <figure class="quarto-float quarto-float-fig figure">
@@ -1263,8 +1344,11 @@ Figura&nbsp;16.5: Ensaio Clínico
 </figure>
 </div>
 <div class="cell">
+<details class="code-fold">
+<summary>Mostrar código-fonte</summary>
 <div class="sourceCode cell-code" id="cb41"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb41-1"><a href="#cb41-1" aria-hidden="true" tabindex="-1"></a>dados_mista <span class="ot">&lt;-</span> readxl<span class="sc">::</span><span class="fu">read_excel</span>(<span class="st">"dados/dadosAsma.xlsx"</span>)</span>
 <span id="cb41-2"><a href="#cb41-2" aria-hidden="true" tabindex="-1"></a><span class="fu">str</span>(dados_mista)</span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
 <div class="cell-output cell-output-stdout">
 <pre><code>tibble [82 × 5] (S3: tbl_df/tbl/data.frame)
  $ id   : num [1:82] 1 2 3 4 5 6 7 8 9 10 ...
@@ -1276,6 +1360,8 @@ Figura&nbsp;16.5: Ensaio Clínico
 </div>
 <p>Assim, como realizado com a ANOVA de medidas repetidas de um fator, os dados serão transformados para o formato longo e atribuídos a um objeto denominado <code>dadosL_mista</code>:</p>
 <div class="cell">
+<details class="code-fold">
+<summary>Mostrar código-fonte</summary>
 <div class="sourceCode cell-code" id="cb43"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb43-1"><a href="#cb43-1" aria-hidden="true" tabindex="-1"></a>dadosL_mista <span class="ot">&lt;-</span> dados_mista <span class="sc">|&gt;</span></span>
 <span id="cb43-2"><a href="#cb43-2" aria-hidden="true" tabindex="-1"></a>  tidyr<span class="sc">::</span><span class="fu">pivot_longer</span>(<span class="at">cols =</span> <span class="fu">c</span>(t0, t1, t2),</span>
 <span id="cb43-3"><a href="#cb43-3" aria-hidden="true" tabindex="-1"></a>                      <span class="at">names_to =</span> <span class="st">"tempo"</span>,</span>
@@ -1283,6 +1369,7 @@ Figura&nbsp;16.5: Ensaio Clínico
 <span id="cb43-5"><a href="#cb43-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">convert_as_factor</span>(id, grupo, tempo)</span>
 <span id="cb43-6"><a href="#cb43-6" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb43-7"><a href="#cb43-7" aria-hidden="true" tabindex="-1"></a>dadosL_mista <span class="sc">|&gt;</span> <span class="fu">sample_n_by</span>(grupo, tempo, <span class="at">size =</span> <span class="dv">1</span>)</span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
 <div class="cell-output cell-output-stdout">
 <pre><code># A tibble: 6 × 4
   id    grupo    tempo escores
@@ -1299,9 +1386,12 @@ Figura&nbsp;16.5: Ensaio Clínico
 <h4 data-number="16.3.1.1" class="anchored" data-anchor-id="sumarização-dos-dados-1"><span class="header-section-number">16.3.1.1</span> Sumarização dos dados</h4>
 <p>Os dados serão sumarizados por grupo e tempo e, em seguida, serão calculadas algumas estatísticas resumidas da variável de escore: média e sd (desvio padrão). Isso será realizado através das funções <code>group_by()</code> e <code>get_summary_stats()</code> do pacote <code>rstatix</code>.</p>
 <div class="cell">
+<details class="code-fold">
+<summary>Mostrar código-fonte</summary>
 <div class="sourceCode cell-code" id="cb45"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb45-1"><a href="#cb45-1" aria-hidden="true" tabindex="-1"></a>dadosL_mista <span class="sc">|&gt;</span></span>
 <span id="cb45-2"><a href="#cb45-2" aria-hidden="true" tabindex="-1"></a>  rstatix<span class="sc">::</span><span class="fu">group_by</span>(grupo, tempo) <span class="sc">|&gt;</span> </span>
 <span id="cb45-3"><a href="#cb45-3" aria-hidden="true" tabindex="-1"></a>  rstatix<span class="sc">::</span><span class="fu">get_summary_stats</span>(escores, <span class="at">type =</span> <span class="st">"mean_sd"</span>)</span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
 <div class="cell-output cell-output-stdout">
 <pre><code># A tibble: 6 × 6
   grupo    tempo variable     n  mean    sd
@@ -1319,6 +1409,8 @@ Figura&nbsp;16.5: Ensaio Clínico
 <h4 data-number="16.3.1.2" class="anchored" data-anchor-id="visualização-dos-dados-1"><span class="header-section-number">16.3.1.2</span> Visualização dos dados</h4>
 <p>Pode-se observar os dados de diversas maneiras. Para ANOVA medidas repetidas de dois fatores, o gráfico de linha com barra de erro é bastante útil, pois além de permitir a visualização dos dados através do tempo, pode-se ver a existência ou não de interação entre os fatores. Para criar a (<a href="#fig-pfe2" class="quarto-xref">Figura&nbsp;<span>16.6</span></a>) serão usadas as funções <code>ggline()</code> do pacote <code>ggpubr</code>.</p>
 <div class="cell" data-layout-align="center">
+<details class="code-fold">
+<summary>Mostrar código-fonte</summary>
 <div class="sourceCode cell-code" id="cb47"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb47-1"><a href="#cb47-1" aria-hidden="true" tabindex="-1"></a>ggpubr<span class="sc">::</span><span class="fu">ggline</span>(dadosL_mista, </span>
 <span id="cb47-2"><a href="#cb47-2" aria-hidden="true" tabindex="-1"></a>               <span class="at">x =</span> <span class="st">"tempo"</span>,</span>
 <span id="cb47-3"><a href="#cb47-3" aria-hidden="true" tabindex="-1"></a>               <span class="at">y =</span> <span class="st">"escores"</span>,</span>
@@ -1337,6 +1429,7 @@ Figura&nbsp;16.5: Ensaio Clínico
 <span id="cb47-16"><a href="#cb47-16" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_x_discrete</span>(<span class="at">limits =</span> <span class="fu">c</span>(<span class="st">"t0"</span>, <span class="st">"t1"</span>, <span class="st">"t2"</span>),</span>
 <span id="cb47-17"><a href="#cb47-17" aria-hidden="true" tabindex="-1"></a>                   <span class="at">labels =</span> <span class="fu">c</span>(<span class="st">"Basal"</span>, <span class="st">"45 dias"</span>, <span class="st">"90 dias"</span>)) <span class="sc">+</span></span>
 <span id="cb47-18"><a href="#cb47-18" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">color =</span> <span class="cn">NULL</span>)</span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
 <div class="cell-output-display">
 <div id="fig-pfe2" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center">
 <figure class="quarto-float quarto-float-fig figure">
@@ -1358,6 +1451,8 @@ Figura&nbsp;16.6: Efeito do novo corticoide inalatório nos escores de Pico de F
 <p>Este modelo permite testar se há diferença no tempo, independentemente do <code>grupo</code>; testar se há diferença entre os grupos, independentemente do <code>tempo</code> e verificar se há interação entre <code>tempo</code> e <code>grupo</code>, ou seja, se a mudança ao longo do tempo difere entre os grupos (por ex., se o tratamento teve efeito). Usando o formato longo, pode-se fazer o ajuste do modelo com a função <code>aov_ez()</code> do pacote <code>afex</code>. Essa função também é apropriada para delineamentos com mais de um fatores: um fator intra-sujeitos (<code>tempo</code>); um fator entre sujeitos (<code>grupo</code>) e, principalmente, se houver interação, desbalanceamento e se deseja realizar uma ANOVA tipo III. Além disso, a <code>aov_ez</code> já calcula automaticamente o teste de esfericidade de Mauchly e as correções (Greenhouse-Geisser e Huynh-Feldt).</p>
 <p>Veja a sintaxe da função em <a href="#sec-anova1model" class="quarto-xref"><span>Seção 16.2.3</span></a>.</p>
 <div class="cell">
+<details class="code-fold">
+<summary>Mostrar código-fonte</summary>
 <div class="sourceCode cell-code" id="cb48"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb48-1"><a href="#cb48-1" aria-hidden="true" tabindex="-1"></a>modelo_ez2 <span class="ot">&lt;-</span> afex<span class="sc">::</span><span class="fu">aov_ez</span>(<span class="at">id =</span> <span class="st">"id"</span>,</span>
 <span id="cb48-2"><a href="#cb48-2" aria-hidden="true" tabindex="-1"></a>                           <span class="at">data =</span> dadosL_mista,</span>
 <span id="cb48-3"><a href="#cb48-3" aria-hidden="true" tabindex="-1"></a>                           <span class="at">dv =</span> <span class="st">"escores"</span>,</span>
@@ -1365,6 +1460,7 @@ Figura&nbsp;16.6: Efeito do novo corticoide inalatório nos escores de Pico de F
 <span id="cb48-5"><a href="#cb48-5" aria-hidden="true" tabindex="-1"></a>                           <span class="at">within =</span> <span class="st">"tempo"</span>)</span>
 <span id="cb48-6"><a href="#cb48-6" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb48-7"><a href="#cb48-7" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(modelo_ez2)</span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
 <div class="cell-output cell-output-stdout">
 <pre><code>
 Univariate Type III Repeated-Measures ANOVA Assuming Sphericity
@@ -1412,7 +1508,10 @@ grupo:tempo 0.984147 3.867194e-04</code></pre>
 <p>O Teste de Mauchly, obtido junto com o modelo, mostrou que tanto o <code>tempo</code> como a interação <code>grupo:tempo</code> têm valores <em>p</em> &gt; 0,05. Não houve violação da esfericidade. Como visto, as correções de GG e HF são semelhantes, mas elas são desnecessárias quando não há violação da esfericidade.</p>
 <p>Da mesma maneira que na ANOVA de Medidas Repetidas de uma via, pode também obter o teste de Mauchly com o seguinte código:</p>
 <div class="cell">
+<details class="code-fold">
+<summary>Mostrar código-fonte</summary>
 <div class="sourceCode cell-code" id="cb50"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb50-1"><a href="#cb50-1" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(modelo_ez2)<span class="sc">$</span>sphericity.tests</span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
 <div class="cell-output cell-output-stdout">
 <pre><code>            Test statistic p-value
 tempo              0.95941 0.19459
@@ -1424,7 +1523,10 @@ grupo:tempo        0.95941 0.19459</code></pre>
 <h4 data-number="16.3.3.2" class="anchored" data-anchor-id="obtenção-dos-resíduos-1"><span class="header-section-number">16.3.3.2</span> Obtenção dos resíduos</h4>
 <p>Os resíduos podem ser obtidos da seguinte maneira, utilizando o modelo_ez :</p>
 <div class="cell">
+<details class="code-fold">
+<summary>Mostrar código-fonte</summary>
 <div class="sourceCode cell-code" id="cb52"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb52-1"><a href="#cb52-1" aria-hidden="true" tabindex="-1"></a>dadosL_mista<span class="sc">$</span>residuos <span class="ot">&lt;-</span> <span class="fu">residuals</span>(modelo_ez2)</span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
 </div>
 <p>Isto cria uma coluna denominada <code>residuos</code> (diferença entre os valores observados e os ajustados) e que deve ser usada na análise dos pressupostos.</p>
 </section>
@@ -1433,9 +1535,12 @@ grupo:tempo        0.95941 0.19459</code></pre>
 <p>A verificação recomendada é por <code>grupo</code> e <code>tempo</code>, pois o pressuposto de normalidade na ANOVA diz respeito à distribuição dos erros dentro de cada célula do delineamento — ou seja, dentro de cada combinação de <code>grupo</code> × <code>tempo</code>. Verificar os resíduos totais agrega células diferentes numa distribuição única, o que pode mascarar violações localizadas (ex.: não-normalidade só no grupo caso no momento t<sub>1</sub>). Agregar todos os resíduos numa única distribuição confunde a variação sistemática entre células com a variação aleatória intra-célula, podendo tanto mascarar violações reais quanto criar falsos alarmes <span class="citation" data-cites="field2012mixed">(<a href="#ref-field2012mixed" role="doc-biblioref">7</a>)</span>; <span class="citation" data-cites="tabachnick2013normalidade">(<a href="#ref-tabachnick2013normalidade" role="doc-biblioref">8</a>)</span>].</p>
 <p>Uma consideração prática importante: com <em>n</em> = 41 por célula, o <strong>Teorema Central do Limite</strong> já oferece proteção considerável — mesmo que Shapiro indique algum desvio leve da normalidade, a ANOVA tende a ser robusta <span class="citation" data-cites="field2012mixed">(<a href="#ref-field2012mixed" role="doc-biblioref">7</a>)</span>; <span class="citation" data-cites="howell2013repeated">(<a href="#ref-howell2013repeated" role="doc-biblioref">9</a>)</span>]. O que realmente importa é identificar violações graves (ex.: distribuição fortemente assimétrica ou com <em>outliers</em> extremos) em alguma célula específica.</p>
 <div class="cell">
+<details class="code-fold">
+<summary>Mostrar código-fonte</summary>
 <div class="sourceCode cell-code" id="cb53"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb53-1"><a href="#cb53-1" aria-hidden="true" tabindex="-1"></a>dadosL_mista <span class="sc">|&gt;</span></span>
 <span id="cb53-2"><a href="#cb53-2" aria-hidden="true" tabindex="-1"></a>  dplyr<span class="sc">::</span><span class="fu">group_by</span>(grupo, tempo) <span class="sc">|&gt;</span></span>
 <span id="cb53-3"><a href="#cb53-3" aria-hidden="true" tabindex="-1"></a>  rstatix<span class="sc">::</span><span class="fu">shapiro_test</span>(residuos)</span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
 <div class="cell-output cell-output-stdout">
 <pre><code># A tibble: 6 × 5
   grupo    tempo variable statistic      p
@@ -1456,6 +1561,8 @@ grupo:tempo        0.95941 0.19459</code></pre>
 </ul>
 <p>Recomenda-se complementar com QQ plots para inspecionar visualmente:</p>
 <div class="cell" data-layout-align="center">
+<details class="code-fold">
+<summary>Mostrar código-fonte</summary>
 <div class="sourceCode cell-code" id="cb55"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb55-1"><a href="#cb55-1" aria-hidden="true" tabindex="-1"></a>dadosL_mista <span class="sc">|&gt;</span></span>
 <span id="cb55-2"><a href="#cb55-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">sample =</span> residuos,</span>
 <span id="cb55-3"><a href="#cb55-3" aria-hidden="true" tabindex="-1"></a>             <span class="at">color =</span> tempo)) <span class="sc">+</span></span>
@@ -1466,6 +1573,7 @@ grupo:tempo        0.95941 0.19459</code></pre>
 <span id="cb55-8"><a href="#cb55-8" aria-hidden="true" tabindex="-1"></a>  <span class="at">y =</span> <span class="st">"Quantis observados"</span>) <span class="sc">+</span></span>
 <span id="cb55-9"><a href="#cb55-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_bw</span>() <span class="sc">+</span></span>
 <span id="cb55-10"><a href="#cb55-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">"none"</span>) </span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
 <div class="cell-output-display">
 <div id="fig-qqplots" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center">
 <figure class="quarto-float quarto-float-fig figure">
@@ -1499,9 +1607,12 @@ Tabela&nbsp;16.5: Interpretação dos padrões no Q-Q plot de normalidade
 <h4 data-number="16.3.3.4" class="anchored" data-anchor-id="pesquisa-de-outliers-nos-residuos"><span class="header-section-number">16.3.3.4</span> Pesquisa de outliers nos residuos</h4>
 <p>A presença de <em>outliers</em> serão analisados, usando função <code>identify_outliers()</code> do pacote <code>rstatix</code>.</p>
 <div class="cell">
+<details class="code-fold">
+<summary>Mostrar código-fonte</summary>
 <div class="sourceCode cell-code" id="cb56"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb56-1"><a href="#cb56-1" aria-hidden="true" tabindex="-1"></a>dadosL_mista <span class="sc">|&gt;</span></span>
 <span id="cb56-2"><a href="#cb56-2" aria-hidden="true" tabindex="-1"></a>  dplyr<span class="sc">::</span><span class="fu">group_by</span>(grupo, tempo) <span class="sc">|&gt;</span></span>
 <span id="cb56-3"><a href="#cb56-3" aria-hidden="true" tabindex="-1"></a>  rstatix<span class="sc">::</span><span class="fu">identify_outliers</span>(residuos)</span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
 <div class="cell-output cell-output-stdout">
 <pre><code># A tibble: 1 × 7
   grupo    tempo id    escores residuos is.outlier is.extreme
@@ -1517,9 +1628,12 @@ Tabela&nbsp;16.5: Interpretação dos padrões no Q-Q plot de normalidade
 <h4 data-number="16.3.3.5" class="anchored" data-anchor-id="homogeneidade-de-variâncias-fator-entre-sujeitos"><span class="header-section-number">16.3.3.5</span> Homogeneidade de variâncias (fator entre-sujeitos)</h4>
 <p>Como o fator <code>grupo</code> é entre-sujeitos, o modelo assume que a variância dos escores é igual entre os grupos em cada momento. Verifica-se com o teste de Levene:</p>
 <div class="cell">
+<details class="code-fold">
+<summary>Mostrar código-fonte</summary>
 <div class="sourceCode cell-code" id="cb58"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb58-1"><a href="#cb58-1" aria-hidden="true" tabindex="-1"></a>dadosL_mista <span class="sc">|&gt;</span></span>
 <span id="cb58-2"><a href="#cb58-2" aria-hidden="true" tabindex="-1"></a>  dplyr<span class="sc">::</span><span class="fu">group_by</span>(tempo) <span class="sc">|&gt;</span></span>
 <span id="cb58-3"><a href="#cb58-3" aria-hidden="true" tabindex="-1"></a>  rstatix<span class="sc">::</span><span class="fu">levene_test</span>(escores <span class="sc">~</span> grupo)</span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
 <div class="cell-output cell-output-stdout">
 <pre><code># A tibble: 3 × 5
   tempo   df1   df2 statistic      p
@@ -1531,12 +1645,15 @@ Tabela&nbsp;16.5: Interpretação dos padrões no Q-Q plot de normalidade
 </div>
 <p>Será realizada uma verificação da razão das variâncias entre grupos por tempo:</p>
 <div class="cell">
+<details class="code-fold">
+<summary>Mostrar código-fonte</summary>
 <div class="sourceCode cell-code" id="cb60"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb60-1"><a href="#cb60-1" aria-hidden="true" tabindex="-1"></a>dadosL_mista <span class="sc">|&gt;</span></span>
 <span id="cb60-2"><a href="#cb60-2" aria-hidden="true" tabindex="-1"></a>  dplyr<span class="sc">::</span><span class="fu">group_by</span>(grupo, tempo) <span class="sc">|&gt;</span></span>
 <span id="cb60-3"><a href="#cb60-3" aria-hidden="true" tabindex="-1"></a>  dplyr<span class="sc">::</span><span class="fu">summarise</span>(<span class="at">variancia =</span> <span class="fu">round</span>(<span class="fu">var</span>(escores), <span class="dv">1</span>), </span>
 <span id="cb60-4"><a href="#cb60-4" aria-hidden="true" tabindex="-1"></a>                   <span class="at">.groups =</span> <span class="st">"drop"</span>) <span class="sc">|&gt;</span></span>
 <span id="cb60-5"><a href="#cb60-5" aria-hidden="true" tabindex="-1"></a>  tidyr<span class="sc">::</span><span class="fu">pivot_wider</span>(<span class="at">names_from =</span> grupo, <span class="at">values_from =</span> variancia) <span class="sc">|&gt;</span></span>
 <span id="cb60-6"><a href="#cb60-6" aria-hidden="true" tabindex="-1"></a>  dplyr<span class="sc">::</span><span class="fu">mutate</span>(<span class="at">razao =</span> <span class="fu">round</span>(caso <span class="sc">/</span> controle, <span class="dv">2</span>))</span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
 <div class="cell-output cell-output-stdout">
 <pre><code># A tibble: 3 × 4
   tempo  caso controle razao
@@ -1557,8 +1674,11 @@ Tabela&nbsp;16.5: Interpretação dos padrões no Q-Q plot de normalidade
 <h3 data-number="16.3.4" class="anchored" data-anchor-id="testes-post-hoc"><span class="header-section-number">16.3.4</span> Testes <em>post hoc</em></h3>
 <p><u>Efeitos simples de tempo dentro de cada grupo</u></p>
 <div class="cell">
+<details class="code-fold">
+<summary>Mostrar código-fonte</summary>
 <div class="sourceCode cell-code" id="cb62"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb62-1"><a href="#cb62-1" aria-hidden="true" tabindex="-1"></a>emm_tempo <span class="ot">&lt;-</span> <span class="fu">emmeans</span>(modelo_ez2, <span class="sc">~</span> tempo <span class="sc">|</span> grupo)</span>
 <span id="cb62-2"><a href="#cb62-2" aria-hidden="true" tabindex="-1"></a><span class="fu">pairs</span>(emm_tempo, <span class="at">adjust =</span> <span class="st">"bonferroni"</span>)</span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
 <div class="cell-output cell-output-stdout">
 <pre><code>grupo = caso:
  contrast estimate   SE df t.ratio p.value
@@ -1577,8 +1697,11 @@ P value adjustment: bonferroni method for 3 tests </code></pre>
 </div>
 <p><u>Efeitos simples de grupo em cada momento</u></p>
 <div class="cell">
+<details class="code-fold">
+<summary>Mostrar código-fonte</summary>
 <div class="sourceCode cell-code" id="cb64"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb64-1"><a href="#cb64-1" aria-hidden="true" tabindex="-1"></a>emm_grupo <span class="ot">&lt;-</span> <span class="fu">emmeans</span>(modelo_ez2, <span class="sc">~</span> grupo <span class="sc">|</span> tempo)</span>
 <span id="cb64-2"><a href="#cb64-2" aria-hidden="true" tabindex="-1"></a><span class="fu">pairs</span>(emm_grupo, <span class="at">adjust =</span> <span class="st">"bonferroni"</span>)</span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
 <div class="cell-output cell-output-stdout">
 <pre><code>tempo = t0:
  contrast        estimate    SE df t.ratio p.value
@@ -1609,8 +1732,11 @@ tempo = t2:
 <p>O TEP extraído será o eta quadrado generalizado (GES) que é o mais recomendado para a ANOVA Mista. Para executar essa ação, será utilizada a função <code>eta_squared()</code> do pacote <code>effectsize</code> <span class="citation" data-cites="ben2020effectsize">(<a href="#ref-ben2020effectsize" role="doc-biblioref">11</a>)</span>. Essa função pode retornar o <span class="math inline">\(eta^{2}\)</span> , <span class="math inline">\(eta^{2}\)</span> parcial e o <span class="math inline">\(eta^{2}\)</span> generalizado. O padrão é o <span class="math inline">\(eta^{2}\)</span> parcial , portanto deve-se especificar com o argumento o tipo de <span class="math inline">\(eta^{2}\)</span> desejado.</p>
 <p><strong>Eta quadrado</strong> <strong>generalizado dos efeitos principais e da interação</strong></p>
 <div class="cell">
+<details class="code-fold">
+<summary>Mostrar código-fonte</summary>
 <div class="sourceCode cell-code" id="cb66"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb66-1"><a href="#cb66-1" aria-hidden="true" tabindex="-1"></a>eta_g <span class="ot">&lt;-</span> effectsize<span class="sc">::</span><span class="fu">eta_squared</span>(modelo_ez2, <span class="at">generalized =</span> <span class="cn">TRUE</span>)</span>
 <span id="cb66-2"><a href="#cb66-2" aria-hidden="true" tabindex="-1"></a>effectsize<span class="sc">::</span><span class="fu">interpret_eta_squared</span>(eta_g)</span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
 <div class="cell-output cell-output-stdout">
 <pre><code># Effect Size for ANOVA (Type III)
 
@@ -1648,6 +1774,8 @@ Tabela&nbsp;16.6: Eta quadrado generalizado dos efeitos da ANOVA mista
 <p>Por outro lado, a análise dentro dos grupos mostrou um padrão claro: o <strong>novo corticoide</strong> promoveu uma melhora acentuada e progressiva, com diferenças significativas entre todos os momentos avaliados, enquanto o <strong>corticoide padrão</strong> apresentou melhora mais lenta, sem alteração significativa entre t0 e t1. O tamanho do efeito generalizado (GES) reforça essa interpretação: o efeito do tempo foi <strong>moderado a forte</strong> (ges = 0.120), enquanto a interação grupo × tempo apresentou <strong>efeito pequeno, porém significativo</strong> (ges = 0.016), compatível com diferenças na trajetória de evolução, mas não necessariamente nas comparações pontuais.</p>
 <p>Em síntese, os resultados indicam que o novo corticoide proporciona <strong>melhora clínica mais rápida e mais pronunciada</strong> na função pulmonar, ainda que as diferenças entre grupos em cada tempo isolado não tenham alcançado significância estatística (<a href="#fig-pfe3" class="quarto-xref">Figura&nbsp;<span>16.8</span></a>). A combinação dos achados — significância da interação, padrão dos post hocs e magnitude dos tamanhos de efeito — sugere que o novo tratamento apresenta <strong>vantagem terapêutica relevante</strong>, especialmente no ritmo e intensidade da recuperação do Peak Flow.</p>
 <div class="cell" data-layout-align="center">
+<details class="code-fold">
+<summary>Mostrar código-fonte</summary>
 <div class="sourceCode cell-code" id="cb68"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb68-1"><a href="#cb68-1" aria-hidden="true" tabindex="-1"></a>modelo <span class="ot">&lt;-</span> dadosL_mista  <span class="sc">|&gt;</span>  </span>
 <span id="cb68-2"><a href="#cb68-2" aria-hidden="true" tabindex="-1"></a>  rstatix<span class="sc">::</span><span class="fu">anova_test</span>(<span class="at">dv =</span> escores, </span>
 <span id="cb68-3"><a href="#cb68-3" aria-hidden="true" tabindex="-1"></a>             <span class="at">wid =</span> id, </span>
@@ -1694,6 +1822,7 @@ Tabela&nbsp;16.6: Eta quadrado generalizado dos efeitos da ANOVA mista
 <span id="cb68-44"><a href="#cb68-44" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">subtitle =</span> <span class="fu">get_test_label</span>(modelo, <span class="at">detailed =</span> <span class="cn">TRUE</span>),</span>
 <span id="cb68-45"><a href="#cb68-45" aria-hidden="true" tabindex="-1"></a>       <span class="at">caption =</span> <span class="fu">get_pwc_label</span>(pwc),</span>
 <span id="cb68-46"><a href="#cb68-46" aria-hidden="true" tabindex="-1"></a>       <span class="at">color =</span> <span class="cn">NULL</span>)</span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
 <div class="cell-output-display">
 <div id="fig-pfe3" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center">
 <figure class="quarto-float quarto-float-fig figure">
@@ -1738,13 +1867,13 @@ Figura&nbsp;16.8: Efeito do novo corticoide inalatório nos escores de Pico de F
 <div class="csl-left-margin">7. </div><div class="csl-right-inline">Field A, Miles J, Field Z. Discovering Statistics Using <span>R</span>. London: SAGE Publications; 2012. </div>
 </div>
 <div id="ref-tabachnick2013normalidade" class="csl-entry" role="listitem">
-<div class="csl-left-margin">8. </div><div class="csl-right-inline">Tabachnick BG, Fidell LS. Using Multivariate Statistics. 6.ª ed. Boston: Pearson; 2013. </div>
+<div class="csl-left-margin">8. </div><div class="csl-right-inline">Tabachnick BG, Fidell LS. Using Multivariate Statistics. 6º ed. Boston: Pearson; 2013. </div>
 </div>
 <div id="ref-howell2013repeated" class="csl-entry" role="listitem">
-<div class="csl-left-margin">9. </div><div class="csl-right-inline">Howell DC. Statistical Methods for Psychology. 8.ª ed. Belmont, CA: Cengage Learning; 2013. </div>
+<div class="csl-left-margin">9. </div><div class="csl-right-inline">Howell DC. Statistical Methods for Psychology. 8º ed. Belmont, CA: Cengage Learning; 2013. </div>
 </div>
 <div id="ref-maxwell2004assumptions" class="csl-entry" role="listitem">
-<div class="csl-left-margin">10. </div><div class="csl-right-inline">Maxwell SE, Delaney HD. Designing Experiments and Analyzing Data: A Model Comparison Perspective. 2.ª ed. Mahwah, NJ: Lawrence Erlbaum Associates; 2004. </div>
+<div class="csl-left-margin">10. </div><div class="csl-right-inline">Maxwell SE, Delaney HD. Designing Experiments and Analyzing Data: A Model Comparison Perspective. 2º ed. Mahwah, NJ: Lawrence Erlbaum Associates; 2004. </div>
 </div>
 <div id="ref-ben2020effectsize" class="csl-entry" role="listitem">
 <div class="csl-left-margin">11. </div><div class="csl-right-inline">Ben-Shachar MS, Lüdecke D, Makowski D. effectsize: Estimation of effect size indices and standardized parameters. Journal of Open Source Software. 2020;5(56):2815. </div>

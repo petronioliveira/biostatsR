@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html xmlns="http://www.w3.org/1999/xhtml" lang="pt" xml:lang="pt"><head>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="pt-BR" xml:lang="pt-BR"><head>
 
 <meta charset="utf-8">
 <meta name="generator" content="quarto-1.7.33">
@@ -95,7 +95,7 @@ div.csl-indent {
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-ea385d0e468b0dd5ea5bf0780b1290d9.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-364982630eef5352dd1537128a8ed5cb.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-806c95bdecf85540f7beab145150c922.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -285,7 +285,7 @@ window.Quarto = {
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true">
- <span class="menu-text">Módulo IV: Probabilidades e Distribuições</span></a>
+ <span class="menu-text">Parte IV - Probabilidades e Distribuições</span></a>
           <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true" aria-label="Alternar seção">
             <i class="bi bi-chevron-right ms-2"></i>
           </a> 
@@ -314,7 +314,7 @@ window.Quarto = {
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true">
- <span class="menu-text">Módulo V: Inferência Estatística</span></a>
+ <span class="menu-text">Parte V - Inferência Estatística</span></a>
           <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true" aria-label="Alternar seção">
             <i class="bi bi-chevron-right ms-2"></i>
           </a> 
@@ -436,6 +436,12 @@ window.Quarto = {
  <span class="menu-text"><span class="chapter-number">23</span>&nbsp; <span class="chapter-title">Análise de Sobrevida</span></span></a>
   </div>
 </li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./24-reg_log_bin.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">24</span>&nbsp; <span class="chapter-title">Regressão Logística Binária</span></span></a>
+  </div>
+</li>
       </ul>
   </li>
     </ul>
@@ -471,7 +477,7 @@ window.Quarto = {
 
 <header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./17-correlacao.html">Parte VII - Relações entre Variáveis</a></li><li class="breadcrumb-item"><a href="./18-regressao.html"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Regressão Linear Simples</span></a></li></ol></nav>
 <div class="quarto-title">
-<div class="quarto-title-block"><div><h1 class="title"><span id="sec-rls" class="quarto-section-identifier"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Regressão Linear Simples</span></span></h1><button type="button" class="btn code-tools-button" id="quarto-code-tools-source"><i class="bi"></i> Código</button></div></div>
+<div class="quarto-title-block"><div><h1 class="title"><span id="sec-rls" class="quarto-section-identifier"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Regressão Linear Simples</span></span></h1><button type="button" class="btn code-tools-button dropdown-toggle" id="quarto-code-tools-menu" data-bs-toggle="dropdown" aria-expanded="false"><i class="bi"></i> Código</button><ul class="dropdown-menu dropdown-menu-end" aria-labelelledby="quarto-code-tools-menu"><li><a id="quarto-show-all-code" class="dropdown-item" href="javascript:void(0)" role="button">Mostrar o código</a></li><li><a id="quarto-hide-all-code" class="dropdown-item" href="javascript:void(0)" role="button">Esconder o código</a></li><li><hr class="dropdown-divider"></li><li><a id="quarto-view-source" class="dropdown-item" href="javascript:void(0)" role="button">Ver o código fonte</a></li></ul></div></div>
 </div>
 
 
@@ -491,6 +497,8 @@ window.Quarto = {
 <section id="pacotes-usados-neste-capítulo" class="level2" data-number="18.1">
 <h2 data-number="18.1" class="anchored" data-anchor-id="pacotes-usados-neste-capítulo"><span class="header-section-number">18.1</span> Pacotes usados neste capítulo</h2>
 <div class="cell">
+<details class="code-fold">
+<summary>Mostrar código-fonte</summary>
 <div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>pacman<span class="sc">::</span><span class="fu">p_load</span>(car,</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>               flextable,</span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>               ggpubr,</span>
@@ -499,6 +507,7 @@ window.Quarto = {
 <span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>               readxl,</span>
 <span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>               rstatix,</span>
 <span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>               tidyverse)</span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
 </div>
 </section>
 <section id="introdução" class="level2" data-number="18.2">
@@ -525,9 +534,12 @@ Figura&nbsp;18.1: Reta de regressão, coeficiente angular e coeficiente linear
 <h2 data-number="18.3" class="anchored" data-anchor-id="dados-usados-no-exemplo"><span class="header-section-number">18.3</span> Dados usados no exemplo</h2>
 <p>Serão usados os mesmos dados do exemplo da Correlação (<a href="17-correlacao.html#sec-execor" class="quarto-xref"><span>Seção 17.4</span></a>). A função <code>read_excel</code> do pacote <code>readxl</code> carregará o arquivo.</p>
 <div class="cell">
+<details class="code-fold">
+<summary>Mostrar código-fonte</summary>
 <div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>dados <span class="ot">&lt;-</span> <span class="fu">read_excel</span>(<span class="st">"dados/dadosReg.xlsx"</span>) <span class="sc">|&gt;</span> </span>
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(idade, comp)</span>
 <span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="fu">str</span>(dados)</span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
 <div class="cell-output cell-output-stdout">
 <pre><code>tibble [40 × 2] (S3: tbl_df/tbl/data.frame)
  $ idade: num [1:40] 18 18 19 19 20 20 21 21 22 22 ...
@@ -536,10 +548,13 @@ Figura&nbsp;18.1: Reta de regressão, coeficiente angular e coeficiente linear
 </div>
 <p>Para revisar as estatísticas descritivas do conjunto de dados, será executado o seguinte código:</p>
 <div class="cell">
+<details class="code-fold">
+<summary>Mostrar código-fonte</summary>
 <div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>dados <span class="sc">|&gt;</span> </span>
 <span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>  rstatix<span class="sc">::</span><span class="fu">get_summary_stats</span>(idade,</span>
 <span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>                             comp,</span>
 <span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>                             <span class="at">type =</span> <span class="st">"mean_sd"</span>)</span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
 <div class="cell-output cell-output-stdout">
 <pre><code># A tibble: 2 × 4
   variable     n  mean    sd
@@ -553,6 +568,8 @@ Figura&nbsp;18.1: Reta de regressão, coeficiente angular e coeficiente linear
 <h2 data-number="18.4" class="anchored" data-anchor-id="sec-residuos"><span class="header-section-number">18.4</span> Resíduos</h2>
 <p>No exemplo usado na correlação (<a href="17-correlacao.html#sec-execor" class="quarto-xref"><span>Seção 17.4</span></a>), verificou-se que existe uma correlação linear entre a idade e o comprimento de crianças, usando uma amostra de 40 crianças entre 18 e 36 meses. A correlação de Pearson foi muito forte (<em>r</em> = 0,96, <em>p</em> &lt; 0,00001). Esta relação linear pode ser descrita pela reta, mostrada na <a href="#fig-retareg1" class="quarto-xref">Figura&nbsp;<span>18.2</span></a>.</p>
 <div class="cell" data-layout-align="center">
+<details class="code-fold">
+<summary>Mostrar código-fonte</summary>
 <div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>ggplot2<span class="sc">::</span><span class="fu">ggplot</span>(dados, </span>
 <span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>                <span class="fu">aes</span>(<span class="at">x =</span> idade, </span>
 <span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>                    <span class="at">y =</span> comp,</span>
@@ -566,6 +583,7 @@ Figura&nbsp;18.1: Reta de regressão, coeficiente angular e coeficiente linear
 <span id="cb6-11"><a href="#cb6-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ylab</span>(<span class="st">"Comprimento (cm)"</span>) <span class="sc">+</span></span>
 <span id="cb6-12"><a href="#cb6-12" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme</span>(<span class="at">text =</span> <span class="fu">element_text</span>(<span class="at">size =</span> <span class="dv">12</span>)) <span class="sc">+</span></span>
 <span id="cb6-13"><a href="#cb6-13" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">"none"</span>)</span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
 <div class="cell-output-display">
 <div id="fig-retareg1" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center">
 <figure class="quarto-float quarto-float-fig figure">
@@ -583,11 +601,17 @@ Figura&nbsp;18.2: Reta de regressão
 <p>Os resíduos são a diferença entre o valor observado e o valor previsto pelo modelo de regressão linear, construído anteriormente (<code>mod_reg</code>). A técnica estatística para achar a melhor reta que ajusta um conjunto de dados é denominada de <strong>método dos mínimos quadrados</strong> (<em>Ordinary Least Square</em>). A melhor reta ajustada é aquela em que a soma dos quadrados da distância de cada ponto (<strong>soma dos quadrados residual</strong>) em relação à reta é minimizada.</p>
 <p>Para se obter os resíduos, ajusta-se um modelo de regressão, usando a função <code>lm()</code><a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a>, nativa do R:</p>
 <div class="no-row-height column-margin column-container"><div id="fn1"><p><sup>1</sup>&nbsp;lm = linear model</p></div></div><div class="cell">
+<details class="code-fold">
+<summary>Mostrar código-fonte</summary>
 <div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>mod_reg <span class="ot">&lt;-</span> <span class="fu">lm</span>(comp <span class="sc">~</span> idade, <span class="at">data =</span> dados)</span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
 </div>
 <p>O modelo fornece uma série de variáveis que podem ser visualizadas com:</p>
 <div class="cell">
+<details class="code-fold">
+<summary>Mostrar código-fonte</summary>
 <div class="sourceCode cell-code" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ls</span>(mod_reg)</span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
 <div class="cell-output cell-output-stdout">
 <pre><code> [1] "assign"        "call"          "coefficients"  "df.residual"  
  [5] "effects"       "fitted.values" "model"         "qr"           
@@ -596,12 +620,17 @@ Figura&nbsp;18.2: Reta de regressão
 </div>
 <p>Assim, as variáveis <code>residuos</code> e <code>preditos</code> podem ser criadas no dataframe <code>dados</code> da seguinte maneira:</p>
 <div class="cell">
+<details class="code-fold">
+<summary>Mostrar código-fonte</summary>
 <div class="sourceCode cell-code" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>dados<span class="sc">$</span>residuos <span class="ot">&lt;-</span> <span class="fu">residuals</span>(mod_reg)</span>
 <span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>dados<span class="sc">$</span>preditos <span class="ot">&lt;-</span> <span class="fu">predict</span>(mod_reg) </span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
 </div>
 <p>Usando essas variáveis, pode-se criar o gráfico da <a href="#fig-residuos" class="quarto-xref">Figura&nbsp;<span>18.3</span></a> que mostra os resíduos do modelo:</p>
 <div class="cell" data-layout-align="center">
+<details class="code-fold">
+<summary>Mostrar código-fonte</summary>
 <div class="sourceCode cell-code" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>ggplot2<span class="sc">::</span><span class="fu">ggplot</span>(dados, </span>
 <span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>                <span class="fu">aes</span>(<span class="at">x =</span> idade, </span>
 <span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a>                    <span class="at">y =</span> comp,</span>
@@ -623,6 +652,7 @@ Figura&nbsp;18.2: Reta de regressão
 <span id="cb11-19"><a href="#cb11-19" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ylab</span>(<span class="st">"Comprimento (cm)"</span>) <span class="sc">+</span></span>
 <span id="cb11-20"><a href="#cb11-20" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme</span>(<span class="at">text =</span> <span class="fu">element_text</span>(<span class="at">size =</span> <span class="dv">12</span>)) <span class="sc">+</span></span>
 <span id="cb11-21"><a href="#cb11-21" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">"none"</span>)</span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
 <div class="cell-output-display">
 <div id="fig-residuos" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center">
 <figure class="quarto-float quarto-float-fig figure">
@@ -639,12 +669,18 @@ Figura&nbsp;18.3: Resíduos do Modelo de Regressão Linear
 <p>Uma boa maneira de testar a qualidade do ajuste do modelo é observar os resíduos <span class="citation" data-cites="kim2019statistical">(<a href="#ref-kim2019statistical" role="doc-biblioref">2</a>)</span> ou as diferenças entre os valores reais (pontos vermelhos) e os valores previstos (pontos azuis). A reta de regressão, em azul no gráfico, representa os valores previstos. A linha vertical pontilhada da linha reta até o valor dos dados observados é o <strong>resíduo</strong>.</p>
 <p>A ideia aqui é que a soma dos resíduos seja aproximadamente zero ou o mais baixo possível. Na vida real, a maioria dos casos não seguirá uma linha perfeitamente reta, portanto, resíduos são esperados. Na saída do resumo da função <code>lm()</code> em (<code>mod_reg$residuals</code>) aparecem estatísticas descritivas sobre os resíduos do modelo (<em>residuals</em>), elas mostram como os resíduos são aproximadamente zero. Pode-se observar isso, usando a função <code>summary ()</code> e <code>sum()</code>:</p>
 <div class="cell">
+<details class="code-fold">
+<summary>Mostrar código-fonte</summary>
 <div class="sourceCode cell-code" id="cb12"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(mod_reg<span class="sc">$</span>residuals)</span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
 <div class="cell-output cell-output-stdout">
 <pre><code>    Min.  1st Qu.   Median     Mean  3rd Qu.     Max. 
 -3.20326 -1.20326  0.08994  0.00000  1.25849  3.49221 </code></pre>
 </div>
+<details class="code-fold">
+<summary>Mostrar código-fonte</summary>
 <div class="sourceCode cell-code" id="cb14"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="fu">sum</span>(mod_reg<span class="sc">$</span>residuals)</span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] -3.538836e-15</code></pre>
 </div>
@@ -659,8 +695,11 @@ Figura&nbsp;18.3: Resíduos do Modelo de Regressão Linear
 <p>O correto é avaliar os pressupostos sobre os resíduos do modelo como um todo. Estes resíduos encontram-se, como visto, na variável <code>resíduos</code> extraída do modelo de regressão (<code>mod_reg</code>).</p>
 <p>Dessa forma, a função <code>shapiro_test()</code> do pacote <code>rstatix</code>:</p>
 <div class="cell">
+<details class="code-fold">
+<summary>Mostrar código-fonte</summary>
 <div class="sourceCode cell-code" id="cb16"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a>dados <span class="sc">|&gt;</span> </span>
 <span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a>  rstatix<span class="sc">::</span><span class="fu">shapiro_test</span>(residuos)</span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
 <div class="cell-output cell-output-stdout">
 <pre><code># A tibble: 1 × 3
   variable statistic     p
@@ -670,12 +709,15 @@ Figura&nbsp;18.3: Resíduos do Modelo de Regressão Linear
 </div>
 <p>Pode-se observar isso, gerando o QQ plot dos resíduos com <code>ggpubr::ggqqplot()</code>:</p>
 <div class="cell" data-layout-align="center">
+<details class="code-fold">
+<summary>Mostrar código-fonte</summary>
 <div class="sourceCode cell-code" id="cb18"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a>ggpubr<span class="sc">::</span><span class="fu">ggqqplot</span>(<span class="at">data =</span> dados,</span>
 <span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a>                 <span class="at">x =</span> <span class="st">"residuos"</span>,</span>
 <span id="cb18-3"><a href="#cb18-3" aria-hidden="true" tabindex="-1"></a>                 <span class="at">color =</span> <span class="st">"steelblue4"</span>,</span>
 <span id="cb18-4"><a href="#cb18-4" aria-hidden="true" tabindex="-1"></a>                 <span class="at">xlab =</span> <span class="st">"Quantis normais"</span>, </span>
 <span id="cb18-5"><a href="#cb18-5" aria-hidden="true" tabindex="-1"></a>                 <span class="at">ylab =</span> <span class="st">"Residuos"</span>,</span>
 <span id="cb18-6"><a href="#cb18-6" aria-hidden="true" tabindex="-1"></a>                 <span class="at">ggtheme =</span> <span class="fu">theme_bw</span>())</span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
 <div class="cell-output-display">
 <div id="fig-rlnorm" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center">
 <figure class="quarto-float quarto-float-fig figure">
@@ -696,8 +738,11 @@ Figura&nbsp;18.4: Gráfico QQ para verificar a normalidade dos resíduos na RL
 <p>Uma maneira de avaliar os valores atípicos, é transformar os resíduos em resíduos padronizados e verificar a distribuição desses, sabendo que em uma amostra normalmente distribuída, ao redor de 95% dos valores estão entre –1,96 e +1,96 desvios padrão; 99% deve estar entre –2,58 e +2,58 e quase todos (99,9%) devem se situar entre –3,09 e +3,09 desvios padrão <a href="#fn2" class="footnote-ref" id="fnref2" role="doc-noteref"><sup>2</sup></a>.</p>
 <div class="no-row-height column-margin column-container"><div id="fn2"><p><sup>2</sup>&nbsp;<strong>Regra prática:</strong> Resíduos além de <span class="math inline">\(\pm 2\)</span> acendem um sinal amarelo (merecem atenção) e resíduos além de <span class="math inline">\(\pm 3\)</span> são formalmente classificados como <strong><em>outliers</em></strong>estatísticos (sinal vermelho).</p></div></div><p>Existe uma função denominada <code>rstandard()</code>, também nativa do R, que padroniza os resíduos do <code>mod_reg</code>. Assim, pode-se criar uma variável no conjunto <code>dados</code> com esses resíduos padronizados e fazer um sumário, usando a função <code>summary()</code>. Esta função exibirá a estatística dos 5 números mais a média para os resíduos padronizados:</p>
 <div class="cell">
+<details class="code-fold">
+<summary>Mostrar código-fonte</summary>
 <div class="sourceCode cell-code" id="cb19"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a>dados<span class="sc">$</span>residuos_p <span class="ot">&lt;-</span> <span class="fu">rstandard</span>(mod_reg)</span>
 <span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(dados<span class="sc">$</span>residuos_p)</span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
 <div class="cell-output cell-output-stdout">
 <pre><code>      Min.    1st Qu.     Median       Mean    3rd Qu.       Max. 
 -1.9327846 -0.7271178  0.0548028  0.0006059  0.7779208  2.1154118 </code></pre>
@@ -710,24 +755,32 @@ Figura&nbsp;18.4: Gráfico QQ para verificar a normalidade dos resíduos na RL
 Pontos com Distância de Cook maiores que 1 (ou maiores que <span class="math inline">\(4/n\)</span>, onde <span class="math inline">\(n\)</span> é o tamanho da amostra) são considerados pontos de alta influência. Mesmo que o resíduo padronizado não seja gigante, se ele altera a reta, ele é um <code>outlier</code> problemático.</p>
 <p>A distância de Cook pode ser obtida pela função <code>cooks.distance()</code> com o modelo de regressão:</p>
 <div class="cell">
+<details class="code-fold">
+<summary>Mostrar código-fonte</summary>
 <div class="sourceCode cell-code" id="cb21"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a>dados<span class="sc">$</span>d_cook <span class="ot">&lt;-</span> <span class="fu">cooks.distance</span>(mod_reg)</span>
 <span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb21-3"><a href="#cb21-3" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(dados<span class="sc">$</span>d_cook)</span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
 <div class="cell-output cell-output-stdout">
 <pre><code>     Min.   1st Qu.    Median      Mean   3rd Qu.      Max. 
 2.443e-05 1.511e-03 1.158e-02 1.992e-02 3.846e-02 7.545e-02 </code></pre>
 </div>
 </div>
 <div class="cell">
+<details class="code-fold">
+<summary>Mostrar código-fonte</summary>
 <div class="sourceCode cell-code" id="cb23"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a>n <span class="ot">=</span> <span class="fu">nrow</span>(dados)</span>
 <span id="cb23-2"><a href="#cb23-2" aria-hidden="true" tabindex="-1"></a>limite <span class="ot">&lt;-</span> <span class="dv">4</span><span class="sc">/</span>n</span>
 <span id="cb23-3"><a href="#cb23-3" aria-hidden="true" tabindex="-1"></a>limite</span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] 0.1</code></pre>
 </div>
 </div>
-<p>A saída do sumário mostra que não existem valores de distância de Cook superiores ao limite definido. Isso pode ser observado na <a href="#fig-cook" class="quarto-xref">Figura&nbsp;<span>18.5</span></a>.</p>
+<p>A saída do sumário mostra que não existem valores de distância de Cook superiores ao limite definido. Isso pode ser observado na <a href="24-reg_log_bin.html#fig-cook" class="quarto-xref">Figura&nbsp;<span>24.6</span></a>.</p>
 <div class="cell" data-layout-align="center">
+<details class="code-fold">
+<summary>Mostrar código-fonte</summary>
 <div class="sourceCode cell-code" id="cb25"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a>dados<span class="sc">$</span>alavancagem <span class="ot">&lt;-</span> <span class="fu">hatvalues</span>(mod_reg)</span>
 <span id="cb25-2"><a href="#cb25-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb25-3"><a href="#cb25-3" aria-hidden="true" tabindex="-1"></a><span class="co"># 1. Número de parâmetros(intercepto + inclinação)</span></span>
@@ -776,6 +829,7 @@ Pontos com Distância de Cook maiores que 1 (ou maiores que <span class="math in
 <span id="cb25-46"><a href="#cb25-46" aria-hidden="true" tabindex="-1"></a>  </span>
 <span id="cb25-47"><a href="#cb25-47" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"alavancagem"</span>, <span class="at">y =</span> <span class="st">"residuos_p"</span>) <span class="sc">+</span></span>
 <span id="cb25-48"><a href="#cb25-48" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_bw</span>()</span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
 <div class="cell-output-display">
 <div id="fig-cook" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center">
 <figure class="quarto-float quarto-float-fig figure">
@@ -792,7 +846,7 @@ Figura&nbsp;18.5: Gráfico Diagnóstico: Resíduos padronizados vs.&nbsp;Alavanc
 <p>Resumindo:</p>
 <ul>
 <li><p>Ausência de pontos influentes: A linha vermelha de Cook está lá no topo, isolada, e nenhum ponto sequer ameaça chegar perto dela.</p></li>
-<li><p>Linearidade bem resolvida: A linha azul na <a href="#fig-cook" class="quarto-xref">Figura&nbsp;<span>18.5</span></a> oscila muito timidamente bem próxima da linha vermelha tracejada do zero, mostrando que não há desvios sistemáticos.</p></li>
+<li><p>Linearidade bem resolvida: A linha azul na <a href="24-reg_log_bin.html#fig-cook" class="quarto-xref">Figura&nbsp;<span>24.6</span></a> oscila muito timidamente bem próxima da linha vermelha tracejada do zero, mostrando que não há desvios sistemáticos.</p></li>
 <li><p>Boa distribuição: A grande massa de dados tem resíduos padronizados confortavelmente situados entre -2 e 2.</p></li>
 </ul>
 </section>
@@ -803,6 +857,8 @@ Figura&nbsp;18.5: Gráfico Diagnóstico: Resíduos padronizados vs.&nbsp;Alavanc
 <p>Para fazer essa análise de forma robusta na prática, você deve combinar a análise visual (a mais importante e recomendada) com um teste estatístico formal.</p>
 <p>A melhor forma de diagnosticar a homocedasticidade é gerando os gráficos baseados nos resíduos do modelo. Plotar os <strong>Resíduos Padronizados</strong> versus <strong>Valores Ajustados</strong> (Fitted Values), variável <code>preditos</code> no conjunto <code>dados</code>.</p>
 <div class="cell" data-layout-align="center">
+<details class="code-fold">
+<summary>Mostrar código-fonte</summary>
 <div class="sourceCode cell-code" id="cb26"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a>dados <span class="sc">|&gt;</span> </span>
 <span id="cb26-2"><a href="#cb26-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x =</span> preditos, <span class="at">y =</span> residuos_p)) <span class="sc">+</span></span>
 <span id="cb26-3"><a href="#cb26-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>(<span class="at">size =</span> <span class="dv">3</span>) <span class="sc">+</span></span>
@@ -811,6 +867,7 @@ Figura&nbsp;18.5: Gráfico Diagnóstico: Resíduos padronizados vs.&nbsp;Alavanc
 <span id="cb26-6"><a href="#cb26-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Valores Preditos (Comprimento Estimado)"</span>, </span>
 <span id="cb26-7"><a href="#cb26-7" aria-hidden="true" tabindex="-1"></a>       <span class="at">y =</span> <span class="st">"Resíduos Padronizados"</span>) <span class="sc">+</span></span>
 <span id="cb26-8"><a href="#cb26-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_bw</span>()</span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
 <div class="cell-output-display">
 <div id="fig-homo" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center">
 <figure class="quarto-float quarto-float-fig figure">
@@ -837,7 +894,10 @@ Figura&nbsp;18.6: Gráfico Diagnóstico: Resíduos padronizados vs.&nbsp;Valores
 </ul>
 <p>Completando a avaliação visual, o teste estatístico mais amplamente utilizado para regressão linear é o <strong>Teste de Breusch-Pagan</strong>. Esse teste não é nativo do R, mas está presente no pacote <code>lmtest</code> <span class="citation" data-cites="hothorn2015lmtest">(<a href="#ref-hothorn2015lmtest" role="doc-biblioref">4</a>)</span>:</p>
 <div class="cell">
+<details class="code-fold">
+<summary>Mostrar código-fonte</summary>
 <div class="sourceCode cell-code" id="cb27"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a>lmtest<span class="sc">::</span><span class="fu">bptest</span>(mod_reg)</span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
 <div class="cell-output cell-output-stdout">
 <pre><code>
     studentized Breusch-Pagan test
@@ -852,7 +912,10 @@ BP = 0.049988, df = 1, p-value = 0.8231</code></pre>
 <h3 data-number="18.5.4" class="anchored" data-anchor-id="sec-dw"><span class="header-section-number">18.5.4</span> Independência dos resíduos</h3>
 <p>Os resíduos no modelo devem ser independentes, ou seja, não devem ser correlacionados entre si. Para verificar isso, pode-se executar o <em>teste Durbin-Watson</em> - <code>teste dw</code> <span class="citation" data-cites="durbin1950testing">(<a href="#ref-durbin1950testing" role="doc-biblioref">5</a>)</span>, utilizando a função <code>car::durbinWatsonTest()</code> do pacote <code>car</code>. O teste retorna um valor entre 0 e 4. Um valor maior que 2 indica uma correlação negativa entre resíduos adjacentes, enquanto um valor menor que 2 indica uma correlação positiva. Se o valor for dois, é provável que exista independência. Existe uma sugestão de que valores abaixo de 1 ou mais de 3 são um motivo definitivo de preocupação <span class="citation" data-cites="field2012regression">(<a href="#ref-field2012regression" role="doc-biblioref">3</a>)</span>. É importante mencionar que o teste tem como pressuposto a normalidade dos dados.</p>
 <div class="cell">
+<details class="code-fold">
+<summary>Mostrar código-fonte</summary>
 <div class="sourceCode cell-code" id="cb29"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb29-1"><a href="#cb29-1" aria-hidden="true" tabindex="-1"></a>car<span class="sc">::</span><span class="fu">durbinWatsonTest</span>(mod_reg)</span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
 <div class="cell-output cell-output-stdout">
 <pre><code> lag Autocorrelation D-W Statistic p-value
    1      -0.1044054      2.204843   0.664
@@ -886,8 +949,11 @@ Tabela&nbsp;18.1: Tamanho amostral para regressão de acordo com o r de Pearson 
 <h2 data-number="18.7" class="anchored" data-anchor-id="interpretação-do-modelo-de-regressão-linear-simples"><span class="header-section-number">18.7</span> Interpretação do modelo de regressão linear simples</h2>
 <p>O modelo linear já foi realizado (<a href="#sec-residuos" class="quarto-xref"><span>Seção 18.4</span></a>) e será repetido aqui para facilitar a visualização. A função <code>summary()</code> imprime o resumo do modelo:</p>
 <div class="cell">
+<details class="code-fold">
+<summary>Mostrar código-fonte</summary>
 <div class="sourceCode cell-code" id="cb31"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb31-1"><a href="#cb31-1" aria-hidden="true" tabindex="-1"></a>mod_reg <span class="ot">&lt;-</span> <span class="fu">lm</span> (comp <span class="sc">~</span> idade, dados)</span>
 <span id="cb31-2"><a href="#cb31-2" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span> (mod_reg)</span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
 <div class="cell-output cell-output-stdout">
 <pre><code>
 Call:
@@ -923,7 +989,10 @@ F-statistic: 459.9 on 1 and 38 DF,  p-value: &lt; 2.2e-16</code></pre>
 <p><span class="math display">\[\hat {y} = 61,44 + 1,1 x\]</span></p>
 <p>O erro padrão das estimativas são fornecidos. Esses dados permitem calcular o IC95%. Ou pode-se usar a função <code>confint()</code> do pacote <code>stats</code>, que será colocada dentro da função <code>round()</code> para arredondar os valores até um dígito.</p>
 <div class="cell">
+<details class="code-fold">
+<summary>Mostrar código-fonte</summary>
 <div class="sourceCode cell-code" id="cb33"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb33-1"><a href="#cb33-1" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span> (<span class="fu">confint</span> (mod_reg, <span class="at">level =</span> <span class="fl">0.95</span>), <span class="dv">1</span>)</span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
 <div class="cell-output cell-output-stdout">
 <pre><code>            2.5 % 97.5 %
 (Intercept)  58.7   64.2
@@ -932,16 +1001,22 @@ idade         1.0    1.2</code></pre>
 </div>
 <p>Dessa forma, é possível prever que uma criança de 30 meses, de acordo com o modelo, terá o seguinte comprimento:</p>
 <div class="cell">
+<details class="code-fold">
+<summary>Mostrar código-fonte</summary>
 <div class="sourceCode cell-code" id="cb35"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb35-1"><a href="#cb35-1" aria-hidden="true" tabindex="-1"></a>comp_30m <span class="ot">&lt;-</span> <span class="fl">61.4</span> <span class="sc">+</span> <span class="fl">1.1</span> <span class="sc">*</span> <span class="dv">30</span></span>
 <span id="cb35-2"><a href="#cb35-2" aria-hidden="true" tabindex="-1"></a>comp_30m</span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] 94.4</code></pre>
 </div>
 </div>
 <div class="cell">
+<details class="code-fold">
+<summary>Mostrar código-fonte</summary>
 <div class="sourceCode cell-code" id="cb37"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb37-1"><a href="#cb37-1" aria-hidden="true" tabindex="-1"></a>lim.sup <span class="ot">&lt;-</span> <span class="fl">64.2</span> <span class="sc">+</span> <span class="fl">1.2</span><span class="sc">*</span><span class="dv">30</span></span>
 <span id="cb37-2"><a href="#cb37-2" aria-hidden="true" tabindex="-1"></a>lim.inf <span class="ot">&lt;-</span> <span class="fl">58.7</span> <span class="sc">+</span> <span class="fl">1.0</span><span class="sc">*</span><span class="dv">30</span></span>
 <span id="cb37-3"><a href="#cb37-3" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span> (<span class="fu">c</span>(lim.inf, lim.sup))</span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1]  88.7 100.2</code></pre>
 </div>
@@ -952,6 +1027,8 @@ idade         1.0    1.2</code></pre>
 <h2 data-number="18.8" class="anchored" data-anchor-id="visualização-dos-resultados"><span class="header-section-number">18.8</span> Visualização dos resultados</h2>
 <p>Será obtido um gráfico de dispersão com a reta de regressão e seu intervalo de confiança de 95% (<a href="#fig-resreg" class="quarto-xref">Figura&nbsp;<span>18.7</span></a>). Além disso, adicionou-se a equação do modelo<a href="#fn3" class="footnote-ref" id="fnref3" role="doc-noteref"><sup>3</sup></a> de regressão (o R arredondou os valores), juntamente com o coeficiente de determinação <span class="math inline">\(R^{2}\)</span>.</p>
 <div class="no-row-height column-margin column-container"><div id="fn3"><p><sup>3</sup>&nbsp;Usou a função <code>stat_regline_equation()</code> do pacote <code>ggpubr</code>.</p></div></div><div class="cell" data-layout-align="center">
+<details class="code-fold">
+<summary>Mostrar código-fonte</summary>
 <div class="sourceCode cell-code" id="cb39"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb39-1"><a href="#cb39-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span> (dados, <span class="fu">aes</span> (<span class="at">x =</span> idade, <span class="at">y =</span> comp)) <span class="sc">+</span></span>
 <span id="cb39-2"><a href="#cb39-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span> (<span class="at">size =</span> <span class="dv">3</span>) <span class="sc">+</span></span>
 <span id="cb39-3"><a href="#cb39-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_smooth</span> (<span class="at">method =</span> <span class="st">"lm"</span>, <span class="at">se =</span> <span class="cn">TRUE</span>, <span class="at">color =</span> <span class="st">"tomato"</span>) <span class="sc">+</span></span>
@@ -961,6 +1038,7 @@ idade         1.0    1.2</code></pre>
 <span id="cb39-7"><a href="#cb39-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">xlab</span> (<span class="st">"Idade (meses)"</span>) <span class="sc">+</span></span>
 <span id="cb39-8"><a href="#cb39-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ylab</span> (<span class="st">"Comprimento(cm)"</span>) <span class="sc">+</span></span>
 <span id="cb39-9"><a href="#cb39-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme</span> (<span class="at">text =</span> <span class="fu">element_text</span> (<span class="at">size =</span> <span class="dv">12</span>))</span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
 <div class="cell-output-display">
 <div id="fig-resreg" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center">
 <figure class="quarto-float quarto-float-fig figure">
@@ -1000,7 +1078,7 @@ Figura&nbsp;18.7: Resultado da Regressão Linear
 <div class="csl-left-margin">3. </div><div class="csl-right-inline">Field A, Miles J, Field Z. Regression. Em: Discovering statistics using R. Sage Publications, Ltd; 2012. p. 266–76. </div>
 </div>
 <div id="ref-hothorn2015lmtest" class="csl-entry" role="listitem">
-<div class="csl-left-margin">4. </div><div class="csl-right-inline">Hothorn T, Zeileis A, Farebrother RW, et al. Package <span>«lmtest»</span>. Testing linear regression models https://cran r-project org/web/packages/lmtest/lmtest pdf Accessed. 2015;6. </div>
+<div class="csl-left-margin">4. </div><div class="csl-right-inline">Hothorn T, Zeileis A, Farebrother RW, et al. Package <span>“lmtest”</span>. Testing linear regression models https://cran r-project org/web/packages/lmtest/lmtest pdf Accessed. 2015;6. </div>
 </div>
 <div id="ref-durbin1950testing" class="csl-entry" role="listitem">
 <div class="csl-left-margin">5. </div><div class="csl-right-inline">Durbin J, Watson GS. Testing for serial correlation in least squares regression: I. Biometrika. 1950;37(3/4):409–28. </div>

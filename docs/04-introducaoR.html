@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html xmlns="http://www.w3.org/1999/xhtml" lang="pt" xml:lang="pt"><head>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="pt-BR" xml:lang="pt-BR"><head>
 
 <meta charset="utf-8">
 <meta name="generator" content="quarto-1.7.33">
@@ -95,7 +95,7 @@ div.csl-indent {
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-ea385d0e468b0dd5ea5bf0780b1290d9.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-364982630eef5352dd1537128a8ed5cb.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-806c95bdecf85540f7beab145150c922.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -281,7 +281,7 @@ window.Quarto = {
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true">
- <span class="menu-text">Módulo IV: Probabilidades e Distribuições</span></a>
+ <span class="menu-text">Parte IV - Probabilidades e Distribuições</span></a>
           <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true" aria-label="Alternar seção">
             <i class="bi bi-chevron-right ms-2"></i>
           </a> 
@@ -310,7 +310,7 @@ window.Quarto = {
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true">
- <span class="menu-text">Módulo V: Inferência Estatística</span></a>
+ <span class="menu-text">Parte V - Inferência Estatística</span></a>
           <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true" aria-label="Alternar seção">
             <i class="bi bi-chevron-right ms-2"></i>
           </a> 
@@ -432,6 +432,12 @@ window.Quarto = {
  <span class="menu-text"><span class="chapter-number">23</span>&nbsp; <span class="chapter-title">Análise de Sobrevida</span></span></a>
   </div>
 </li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./24-reg_log_bin.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">24</span>&nbsp; <span class="chapter-title">Regressão Logística Binária</span></span></a>
+  </div>
+</li>
       </ul>
   </li>
     </ul>
@@ -478,7 +484,7 @@ window.Quarto = {
 
 <header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./04-introducaoR.html">Parte II - Ambiente Computacional com R</a></li><li class="breadcrumb-item"><a href="./04-introducaoR.html"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Introdução ao uso do R</span></a></li></ol></nav>
 <div class="quarto-title">
-<div class="quarto-title-block"><div><h1 class="title"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Introdução ao uso do R</span></h1><button type="button" class="btn code-tools-button" id="quarto-code-tools-source"><i class="bi"></i> Código</button></div></div>
+<div class="quarto-title-block"><div><h1 class="title"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Introdução ao uso do R</span></h1><button type="button" class="btn code-tools-button dropdown-toggle" id="quarto-code-tools-menu" data-bs-toggle="dropdown" aria-expanded="false"><i class="bi"></i> Código</button><ul class="dropdown-menu dropdown-menu-end" aria-labelelledby="quarto-code-tools-menu"><li><a id="quarto-show-all-code" class="dropdown-item" href="javascript:void(0)" role="button">Mostrar o código</a></li><li><a id="quarto-hide-all-code" class="dropdown-item" href="javascript:void(0)" role="button">Esconder o código</a></li><li><hr class="dropdown-divider"></li><li><a id="quarto-view-source" class="dropdown-item" href="javascript:void(0)" role="button">Ver o código fonte</a></li></ul></div></div>
 </div>
 
 
@@ -642,8 +648,11 @@ Um <strong>pacote é um conjunto de funções, dados e documentação</strong> q
 <h4 data-number="4.2.2.2" class="anchored" data-anchor-id="instalação-de-um-novo-pacote"><span class="header-section-number">4.2.2.2</span> Instalação de um novo pacote</h4>
 <p>Instalar um pacote significa simplesmente baixar o código do pacote em um computador pessoal. Existem duas maneiras principais de instalar novos pacotes. O método mais comum é baixá-los do CRAN, usando a função <code>install.packages()</code>. Dentro dos parênteses, como argumento, coloca-se entre aspas (duplas ou simples) o nome do pacote. Como visto, deve-se, de preferência, digitar o comando no <em>R Script</em>. Por exemplo, para instalar o pacote <code>ggplot2</code>, usado para trabalhar gráficos, se procede da seguinte maneira:</p>
 <div class="cell">
+<details class="code-fold">
+<summary>Mostrar código-fonte</summary>
 <div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">install.packages</span>(<span class="st">"ggplot2"</span>)</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(ggplot2)</span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
 </div>
 <p>Para carregar o pacote, isto é, para fazer com que suas funções se tornem ativas para uso na sessão, deve-se usar a função <code>library()</code>, como mostrado no comando acima.<br>
 Se o <em>RStudio</em> for fechado e reaberto, o pacote deverá ser novamente ativado. Observe que a função <code>library()</code> não requer que o nome do pacote seja digitado entre aspas. Isto acontece porque antes de o pacote ser instalado o R não o reconhece, portanto, há necessidade de indicar o nome (caracteres), para que o R procure na internet o que deve baixar. Já, depois de instalado, o pacote é um objeto conhecido pelo R, logo as aspas não são mais necessárias.</p>
@@ -668,14 +677,20 @@ Figura&nbsp;4.8: Instalação do pacote ‘ggplot2’ usando a caixa de diálogo
 <p>Uma das funções, atualmente, mais usadas para executar essa ação é fornecida pelo pacote <code>pacman</code> <span class="citation" data-cites="tyler2018pacman">(<a href="#ref-tyler2018pacman" role="doc-biblioref">5</a>)</span>.</p>
 <p>É interessante configurar o <code>pacman</code> para que ele esteja sempre disponível assim que o R é aberto. Isso é feito editando o arquivo chamado <code>.Rprofile</code>, que é carregado automaticamente toda vez que você inicia uma sessão do R. Para configurar o <code>pacman</code> no <code>.Rprofile</code>, abra-o no <em>RStudio</em>:</p>
 <div class="cell">
+<details class="code-fold">
+<summary>Mostrar código-fonte</summary>
 <div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">file.edit</span>(<span class="st">"~/.Rprofile"</span>)</span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
 </div>
 <p>Adicione o seguinte código:</p>
 <div class="cell">
+<details class="code-fold">
+<summary>Mostrar código-fonte</summary>
 <div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> (<span class="sc">!</span><span class="fu">requireNamespace</span>(<span class="st">"pacman"</span>, <span class="at">quietly =</span> <span class="cn">TRUE</span>)) {</span>
 <span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">install.packages</span>(<span class="st">"pacman"</span>)</span>
 <span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>}</span>
 <span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(pacman)</span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
 </div>
 <p>Esse trecho garante que:</p>
 <ul>
@@ -686,7 +701,10 @@ Figura&nbsp;4.8: Instalação do pacote ‘ggplot2’ usando a caixa de diálogo
 <p>Após esse procedimento, salve o <code>.Rprofile</code> e feche o arquivo. Reinicie o R para que a configuração entre em vigor.</p>
 <p>O pacman instala e carrega um ou mais pacotes, através da sua função <code>p_load()</code> da seguinte maneira, não havendo necessidade de escrever o nome dos pacotes entre aspas:</p>
 <div class="cell">
+<details class="code-fold">
+<summary>Mostrar código-fonte</summary>
 <div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>pacman<span class="sc">::</span><span class="fu">p_load</span>(readxl, dplyr, ggplot2, car)</span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
 </div>
 <p>Além da função <code>p_load()</code>, o pacote <code>pacman</code> tem outras funções, entre elas a função <code>p_update()</code> que atualiza o pacote e, se usada sem especificar o pacote, atualiza todos. Para saber mais sobre o pacote <code>pacman</code>, use a ajuda.</p>
 </section>
@@ -694,7 +712,10 @@ Figura&nbsp;4.8: Instalação do pacote ‘ggplot2’ usando a caixa de diálogo
 <h4 data-number="4.2.2.5" class="anchored" data-anchor-id="citação-de-pacotes-em-publicações"><span class="header-section-number">4.2.2.5</span> Citação de pacotes em publicações</h4>
 <p>No R existe um comando que mostra como citar o R ou um de seus pacotes. Basta digitar a função <code>citation()</code> no <em>Console</em> ou no <em>R Script</em> e observar a saída. Para um pacote específico, basta colocar o nome do pacote entre aspas, na função.</p>
 <div class="cell">
+<details class="code-fold">
+<summary>Mostrar código-fonte</summary>
 <div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="fu">citation</span>()</span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
 <div class="cell-output cell-output-stdout">
 <pre><code>To cite R in publications use:
 
@@ -719,7 +740,10 @@ We have invested a lot of time and effort in creating R, please cite it
 when using it for data analysis. See also 'citation("pkgname")' for
 citing R packages.</code></pre>
 </div>
+<details class="code-fold">
+<summary>Mostrar código-fonte</summary>
 <div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="fu">citation</span> (<span class="st">"ggplot2"</span>)</span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
 <div class="cell-output cell-output-stdout">
 <pre><code>To cite ggplot2 in publications, please use
 
@@ -789,31 +813,52 @@ Na aba <em>Files</em>, aparecerão todos os arquivos contidos no projeto. Quando
 <p><u>Operadores aritméticos</u></p>
 <p>No R, você pode usar operadores aritméticos para realizar operações matemáticas comuns.</p>
 <div class="cell">
+<details class="code-fold">
+<summary>Mostrar código-fonte</summary>
 <div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a> <span class="dv">10</span> <span class="sc">+</span> <span class="dv">5</span>        <span class="co"># Adição</span></span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] 15</code></pre>
 </div>
+<details class="code-fold">
+<summary>Mostrar código-fonte</summary>
 <div class="sourceCode cell-code" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a> <span class="dv">10</span> <span class="sc">-</span> <span class="dv">5</span>        <span class="co"># Subtração</span></span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] 5</code></pre>
 </div>
+<details class="code-fold">
+<summary>Mostrar código-fonte</summary>
 <div class="sourceCode cell-code" id="cb13"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a> <span class="dv">10</span> <span class="sc">*</span> <span class="dv">5</span>        <span class="co"># Multiplicação</span></span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] 50</code></pre>
 </div>
+<details class="code-fold">
+<summary>Mostrar código-fonte</summary>
 <div class="sourceCode cell-code" id="cb15"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a> <span class="dv">10</span> <span class="sc">/</span> <span class="dv">5</span>        <span class="co"># Divisão</span></span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] 2</code></pre>
 </div>
+<details class="code-fold">
+<summary>Mostrar código-fonte</summary>
 <div class="sourceCode cell-code" id="cb17"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a> <span class="dv">10</span> <span class="sc">^</span> <span class="dv">5</span>        <span class="co"># Potência</span></span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] 1e+05</code></pre>
 </div>
+<details class="code-fold">
+<summary>Mostrar código-fonte</summary>
 <div class="sourceCode cell-code" id="cb19"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a> <span class="dv">10</span> <span class="sc">%%</span> <span class="dv">3</span>       <span class="co"># Divisão modular (divisão com resto)</span></span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] 1</code></pre>
 </div>
+<details class="code-fold">
+<summary>Mostrar código-fonte</summary>
 <div class="sourceCode cell-code" id="cb21"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a> <span class="dv">10</span> <span class="sc">%/%</span> <span class="dv">3</span>      <span class="co"># Divisão inteiro</span></span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] 3</code></pre>
 </div>
@@ -824,37 +869,58 @@ Na aba <em>Files</em>, aparecerão todos os arquivos contidos no projeto. Quando
 <p><u>Operadores de comparação</u></p>
 <p>São usados para comparar dois valores.</p>
 <div class="cell">
+<details class="code-fold">
+<summary>Mostrar código-fonte</summary>
 <div class="sourceCode cell-code" id="cb23"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Igualdade</span></span>
 <span id="cb23-2"><a href="#cb23-2" aria-hidden="true" tabindex="-1"></a><span class="dv">3</span> <span class="sc">==</span> <span class="dv">3</span></span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] TRUE</code></pre>
 </div>
+<details class="code-fold">
+<summary>Mostrar código-fonte</summary>
 <div class="sourceCode cell-code" id="cb25"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a><span class="dv">3</span> <span class="sc">==</span> <span class="dv">4</span></span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] FALSE</code></pre>
 </div>
+<details class="code-fold">
+<summary>Mostrar código-fonte</summary>
 <div class="sourceCode cell-code" id="cb27"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Não igual (diferente)</span></span>
 <span id="cb27-2"><a href="#cb27-2" aria-hidden="true" tabindex="-1"></a><span class="dv">3</span> <span class="sc">!=</span> <span class="dv">4</span></span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] TRUE</code></pre>
 </div>
+<details class="code-fold">
+<summary>Mostrar código-fonte</summary>
 <div class="sourceCode cell-code" id="cb29"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb29-1"><a href="#cb29-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Maior</span></span>
 <span id="cb29-2"><a href="#cb29-2" aria-hidden="true" tabindex="-1"></a><span class="dv">6</span> <span class="sc">&gt;</span> <span class="dv">3</span></span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] TRUE</code></pre>
 </div>
+<details class="code-fold">
+<summary>Mostrar código-fonte</summary>
 <div class="sourceCode cell-code" id="cb31"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb31-1"><a href="#cb31-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Menor</span></span>
 <span id="cb31-2"><a href="#cb31-2" aria-hidden="true" tabindex="-1"></a><span class="dv">3</span> <span class="sc">&lt;</span> <span class="dv">4</span></span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] TRUE</code></pre>
 </div>
+<details class="code-fold">
+<summary>Mostrar código-fonte</summary>
 <div class="sourceCode cell-code" id="cb33"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb33-1"><a href="#cb33-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Maior ou igual</span></span>
 <span id="cb33-2"><a href="#cb33-2" aria-hidden="true" tabindex="-1"></a><span class="dv">5</span> <span class="sc">&gt;=</span> <span class="dv">3</span></span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] TRUE</code></pre>
 </div>
+<details class="code-fold">
+<summary>Mostrar código-fonte</summary>
 <div class="sourceCode cell-code" id="cb35"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb35-1"><a href="#cb35-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Menor ou igual  </span></span>
 <span id="cb35-2"><a href="#cb35-2" aria-hidden="true" tabindex="-1"></a><span class="dv">3</span> <span class="sc">&lt;=</span> <span class="dv">4</span></span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] TRUE</code></pre>
 </div>
@@ -875,52 +941,79 @@ Atenção
 <p><u>Operadores lógicos</u></p>
 <p>Operadores lógicos são usados para combinar declarações condicionais:</p>
 <div class="cell">
+<details class="code-fold">
+<summary>Mostrar código-fonte</summary>
 <div class="sourceCode cell-code" id="cb37"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb37-1"><a href="#cb37-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Conjunção lógica E, retorna TRUE se ambos elementos são verdadeiros </span></span>
 <span id="cb37-2"><a href="#cb37-2" aria-hidden="true" tabindex="-1"></a><span class="dv">6</span> <span class="sc">==</span> <span class="dv">6</span> <span class="sc">&amp;</span> <span class="dv">7</span> <span class="sc">==</span> <span class="dv">8</span></span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] FALSE</code></pre>
 </div>
+<details class="code-fold">
+<summary>Mostrar código-fonte</summary>
 <div class="sourceCode cell-code" id="cb39"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb39-1"><a href="#cb39-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Conjunção lógica OU, retorna TRUE se um dos elementos é verdadeiro</span></span>
 <span id="cb39-2"><a href="#cb39-2" aria-hidden="true" tabindex="-1"></a><span class="dv">6</span> <span class="sc">==</span> <span class="dv">6</span> <span class="sc">|</span> <span class="dv">7</span> <span class="sc">==</span> <span class="dv">8</span> </span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] TRUE</code></pre>
 </div>
+<details class="code-fold">
+<summary>Mostrar código-fonte</summary>
 <div class="sourceCode cell-code" id="cb41"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb41-1"><a href="#cb41-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Conjunção lógica NÃO, retorna FALSE se o elemento é verdadeiro</span></span>
 <span id="cb41-2"><a href="#cb41-2" aria-hidden="true" tabindex="-1"></a><span class="sc">!</span><span class="dv">6</span><span class="sc">==</span><span class="dv">6</span></span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] FALSE</code></pre>
 </div>
+<details class="code-fold">
+<summary>Mostrar código-fonte</summary>
 <div class="sourceCode cell-code" id="cb43"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb43-1"><a href="#cb43-1" aria-hidden="true" tabindex="-1"></a><span class="sc">!</span><span class="dv">2</span><span class="sc">==</span><span class="dv">4</span></span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] TRUE</code></pre>
 </div>
+<details class="code-fold">
+<summary>Mostrar código-fonte</summary>
 <div class="sourceCode cell-code" id="cb45"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb45-1"><a href="#cb45-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Operador lógico que verifica se um elemento pertence a um conjunto (%in%)</span></span>
 <span id="cb45-2"><a href="#cb45-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb45-3"><a href="#cb45-3" aria-hidden="true" tabindex="-1"></a> pares <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">2</span>, <span class="dv">4</span>, <span class="dv">6</span>, <span class="dv">8</span>, <span class="dv">10</span>)</span>
 <span id="cb45-4"><a href="#cb45-4" aria-hidden="true" tabindex="-1"></a> <span class="dv">5</span> <span class="sc">%in%</span> pares</span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] FALSE</code></pre>
 </div>
 </div>
 <p><u>Outros operadores</u></p>
 <div class="cell">
+<details class="code-fold">
+<summary>Mostrar código-fonte</summary>
 <div class="sourceCode cell-code" id="cb47"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb47-1"><a href="#cb47-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Logarítmo natural (base e)</span></span>
 <span id="cb47-2"><a href="#cb47-2" aria-hidden="true" tabindex="-1"></a><span class="fu">log</span> (<span class="dv">10</span>) </span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] 2.302585</code></pre>
 </div>
+<details class="code-fold">
+<summary>Mostrar código-fonte</summary>
 <div class="sourceCode cell-code" id="cb49"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb49-1"><a href="#cb49-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Logarítmo base 10</span></span>
 <span id="cb49-2"><a href="#cb49-2" aria-hidden="true" tabindex="-1"></a><span class="fu">log10</span> (<span class="dv">10</span>)       </span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] 1</code></pre>
 </div>
+<details class="code-fold">
+<summary>Mostrar código-fonte</summary>
 <div class="sourceCode cell-code" id="cb51"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb51-1"><a href="#cb51-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Raiz quadrada</span></span>
 <span id="cb51-2"><a href="#cb51-2" aria-hidden="true" tabindex="-1"></a><span class="fu">sqrt</span> (<span class="dv">81</span>)</span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] 9</code></pre>
 </div>
+<details class="code-fold">
+<summary>Mostrar código-fonte</summary>
 <div class="sourceCode cell-code" id="cb53"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb53-1"><a href="#cb53-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Resultado absoluto</span></span>
 <span id="cb53-2"><a href="#cb53-2" aria-hidden="true" tabindex="-1"></a><span class="fu">abs</span> (<span class="dv">3</span> <span class="sc">-</span> <span class="dv">6</span>)</span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] 3</code></pre>
 </div>
@@ -936,8 +1029,11 @@ Atenção
 <p>Para exibir o conteúdo de um objeto, basta digitar seu nome no <em>R Script</em> ou no <em>Console</em> e executar. Em análises mais extensas, verificar se já há um objeto com o mesmo nome, pois seus valores serão substituídos ao executar o novo objeto. Para saber se já existe um objeto com o nome definido, digite as primeiras letras do objeto criado e o <em>R Studio</em> listará, usando a sua função de autocompletar, tudo que começar com essas letras no arquivo. Assim ficará fácil verificar se já existe um objeto com o nome desejado.</p>
 <p>No comando abaixo, é criado um objeto que receberá a soma de dez números, utilizando a função <code>sum()</code>. O objeto foi denominado de <code>soma</code>. Para exibir o valor contido no objeto <code>soma</code>, é necessário digitar <code>soma</code> no <em>R Script</em> ou <em>Console</em> e executar:</p>
 <div class="cell">
+<details class="code-fold">
+<summary>Mostrar código-fonte</summary>
 <div class="sourceCode cell-code" id="cb55"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb55-1"><a href="#cb55-1" aria-hidden="true" tabindex="-1"></a>soma <span class="ot">&lt;-</span> <span class="fu">sum</span> (<span class="dv">2</span>, <span class="dv">3</span>, <span class="dv">12</span>, <span class="dv">15</span>, <span class="dv">21</span>, <span class="dv">4</span>, <span class="dv">8</span>, <span class="dv">7</span>, <span class="dv">13</span>, <span class="dv">21</span>)</span>
 <span id="cb55-2"><a href="#cb55-2" aria-hidden="true" tabindex="-1"></a>soma</span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] 106</code></pre>
 </div>
@@ -954,13 +1050,19 @@ Atenção
 <p>No R, os textos são escritos entre aspas simples ou duplas. As aspas servem para diferenciar nomes (objetos, funções, pacotes) de textos (letras e palavras). Os textos são muito comuns em variáveis categóricas e são popularmente chamados de <em>strings</em> ou <em>character</em>. Além desta classe, o R tem outras classes básicas que são a <em>numeric</em> e a <em>logical</em>. Um objeto de qualquer uma dessas classes é chamado de <em>objeto atômico</em>. Esse nome se deve ao fato de essas classes não se misturarem <span class="citation" data-cites="cursor2015livro">(<a href="#ref-cursor2015livro" role="doc-biblioref">8</a>)</span>.</p>
 <p>Para saber qual o tipo de classe que um objeto pertence, basta usar a função <code>class()</code>.</p>
 <div class="cell">
+<details class="code-fold">
+<summary>Mostrar código-fonte</summary>
 <div class="sourceCode cell-code" id="cb57"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb57-1"><a href="#cb57-1" aria-hidden="true" tabindex="-1"></a>idade <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">3</span>, <span class="dv">5</span>, <span class="dv">7</span>, <span class="dv">9</span>, <span class="dv">6</span>, <span class="dv">7</span>)</span>
 <span id="cb57-2"><a href="#cb57-2" aria-hidden="true" tabindex="-1"></a><span class="fu">class</span> (idade)</span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] "numeric"</code></pre>
 </div>
+<details class="code-fold">
+<summary>Mostrar código-fonte</summary>
 <div class="sourceCode cell-code" id="cb59"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb59-1"><a href="#cb59-1" aria-hidden="true" tabindex="-1"></a>nome <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"Pedro"</span>, <span class="st">"Maria"</span>, <span class="st">"Margarida"</span>, <span class="st">"Alice"</span>, <span class="st">"João"</span>, <span class="st">"Luís"</span>)</span>
 <span id="cb59-2"><a href="#cb59-2" aria-hidden="true" tabindex="-1"></a><span class="fu">class</span>(nome)</span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] "character"</code></pre>
 </div>
@@ -973,9 +1075,12 @@ Atenção
 <p>A função é uma orientação ao R para que ele execute uma ação que é algum procedimento específico. Em decorrência, em geral, uma função tem um nome sugestivo da ação que ela realiza. Por exemplo, a função <code>mean ()</code> realiza a média aritmética de uma série de números. O resultado, como regra geral, deve ser colocado em um objeto que será armazenado na memória do computador.</p>
 <p>Esta série de números, concatenados na função <code>c()</code>, é armazenada por um objeto, nomeado <code>x</code>, e posteriormente, se usa a função <code>mean()</code>com este objeto <code>x</code>. O resultado da função <code>mean</code>, exibido no <em>Console</em>, será recebido por outro objeto <code>media_dados</code> e colocado na memória do computador.</p>
 <div class="cell">
+<details class="code-fold">
+<summary>Mostrar código-fonte</summary>
 <div class="sourceCode cell-code" id="cb61"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb61-1"><a href="#cb61-1" aria-hidden="true" tabindex="-1"></a>dados <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">2</span>, <span class="dv">3</span>, <span class="dv">5</span>, <span class="dv">7</span>, <span class="dv">9</span>, <span class="dv">10</span>, <span class="dv">12</span>, <span class="dv">15</span>, <span class="dv">20</span>, <span class="dv">23</span>)</span>
 <span id="cb61-2"><a href="#cb61-2" aria-hidden="true" tabindex="-1"></a>media_dados <span class="ot">&lt;-</span> <span class="fu">mean</span>(dados)</span>
 <span id="cb61-3"><a href="#cb61-3" aria-hidden="true" tabindex="-1"></a>media_dados</span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] 10.6</code></pre>
 </div>
@@ -983,7 +1088,10 @@ Atenção
 <p>De acordo com as necessidades pode-se criar funções pessoais, customizadas. Entretanto, na maioria das vezes, elas são encontradas prontas, fazendo parte de um pacote. Pacotes contêm muitas funções que para serem executadas necessitam que estes estejam instalados e carregados. As funções para exercerem a sua ação devem receber dentro delas (entre parênteses) os <em>argumentos</em> que elas exigem. Os argumentos de uma função são sempre separados por vírgulas.</p>
 <p>Para se saber quais argumentos necessários para uma determinada função basta consultar a ajuda, onde se encontrará a documentação da mesma. Para isso basta digitar no <em>Console</em>, no caso da função <code>mean()</code>, <code>help(mean)</code> ou <code>?mean</code>:</p>
 <div class="cell">
+<details class="code-fold">
+<summary>Mostrar código-fonte</summary>
 <div class="sourceCode cell-code" id="cb63"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb63-1"><a href="#cb63-1" aria-hidden="true" tabindex="-1"></a><span class="fu">help</span>(mean)</span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
 </div>
 <p>O resultado deste comando aparecerá na aba <em>Help</em>, na parte inferior, à direita (<a href="#fig-ajuda" class="quarto-xref">Figura&nbsp;<span>4.7</span></a>).</p>
 <p>Os principais argumentos da função <code>mean()</code> são:</p>
@@ -995,16 +1103,22 @@ Atenção
 <p>Este último argumento é muito importante quando, na sequência de valores existe algum não informado ou inexistente. No R, eles são denominados de valores ausentes (<em>missing values</em>) e denotados por <strong>NA</strong> (<em>Not Available</em>).</p>
 <p>Por exemplo, em uma coleta de uma série de valores, correspondentes ao peso de 15 recém-nascidos, havendo a “falta” de um dos registros, ao calcular a média com a função <code>mean()</code>, ela retornará NA.</p>
 <div class="cell">
+<details class="code-fold">
+<summary>Mostrar código-fonte</summary>
 <div class="sourceCode cell-code" id="cb64"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb64-1"><a href="#cb64-1" aria-hidden="true" tabindex="-1"></a>pesoRN <span class="ot">&lt;-</span> <span class="fu">c</span> (<span class="dv">3340</span>,<span class="dv">3345</span>,<span class="dv">3750</span>,<span class="dv">3650</span>,<span class="dv">3220</span>,<span class="dv">4070</span>,<span class="cn">NA</span>,<span class="dv">3970</span>,<span class="dv">3060</span>,<span class="dv">3180</span>,  </span>
 <span id="cb64-2"><a href="#cb64-2" aria-hidden="true" tabindex="-1"></a>             <span class="dv">2865</span>,<span class="dv">2815</span>,<span class="dv">3245</span>,<span class="dv">2051</span>,<span class="dv">2630</span>)</span>
 <span id="cb64-3"><a href="#cb64-3" aria-hidden="true" tabindex="-1"></a><span class="fu">mean</span> (pesoRN)</span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] NA</code></pre>
 </div>
 </div>
 <p>Colocando o argumento <code>na.rm = TRUE</code>, para remover os valores faltantes, a função retornará a média aritmética sem este valor:</p>
 <div class="cell">
+<details class="code-fold">
+<summary>Mostrar código-fonte</summary>
 <div class="sourceCode cell-code" id="cb66"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb66-1"><a href="#cb66-1" aria-hidden="true" tabindex="-1"></a><span class="fu">mean</span> (pesoRN, <span class="at">na.rm =</span> <span class="cn">TRUE</span>)</span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] 3227.929</code></pre>
 </div>
@@ -1042,20 +1156,26 @@ DIca
 <p><span class="math display">\[CV = \frac{s}{\overline{x}} \times 100\]</span></p>
 <p>No R, definimos a função <code>coefVar</code> atribuindo-o à saída da função. O argumento <code>(x)</code> está contido entre parênteses e é uma sequência de valores numéricos. Em seguida, o corpo da função – as instruções que são executadas quando ela é usada – está contido entre chaves (<code>{}</code>). As instruções no corpo são recuadas em dois espaços, o que torna o código mais fácil de ler, mas não afeta o funcionamento do código. Na função, multiplicamos por 100 para que o resultado já seja em porcentagem.</p>
 <div class="cell">
+<details class="code-fold">
+<summary>Mostrar código-fonte</summary>
 <div class="sourceCode cell-code" id="cb68"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb68-1"><a href="#cb68-1" aria-hidden="true" tabindex="-1"></a>coefVar <span class="ot">&lt;-</span> <span class="cf">function</span> (x) {</span>
 <span id="cb68-2"><a href="#cb68-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">return</span> (<span class="fu">sd</span>(x, <span class="at">na.rm=</span><span class="cn">TRUE</span>) <span class="sc">/</span> <span class="fu">mean</span>(x, <span class="at">na.rm=</span><span class="cn">TRUE</span>)<span class="sc">*</span><span class="dv">100</span>)</span>
 <span id="cb68-3"><a href="#cb68-3" aria-hidden="true" tabindex="-1"></a>}</span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
 </div>
 <section id="usando-a-função-criada" class="level5" data-number="4.4.1.1.1">
 <h5 data-number="4.4.1.1.1" class="anchored" data-anchor-id="usando-a-função-criada"><span class="header-section-number">4.4.1.1.1</span> Usando a função criada</h5>
 <p>Usar a própria função não é diferente de usar qualquer outra função. Por exemplo, será criado um conjunto de escores de notas de uma turma de Bioestatística:</p>
 <div class="cell">
+<details class="code-fold">
+<summary>Mostrar código-fonte</summary>
 <div class="sourceCode cell-code" id="cb69"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb69-1"><a href="#cb69-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Valores para calcular o coeficiente de variação</span></span>
 <span id="cb69-2"><a href="#cb69-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb69-3"><a href="#cb69-3" aria-hidden="true" tabindex="-1"></a>x <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="fl">63.1</span>, <span class="fl">76.3</span>, <span class="fl">57.7</span>, <span class="fl">66.9</span>, <span class="fl">73.1</span>,    <span class="fl">70.3</span>, <span class="fl">63.6</span>, <span class="fl">75.7</span>, <span class="fl">73.5</span>, <span class="fl">83.0</span>, <span class="fl">73.0</span>, <span class="fl">60.2</span>, <span class="fl">72.8</span>, <span class="fl">77.0</span>, <span class="fl">59.9</span>, <span class="fl">66.3</span>, <span class="fl">74.6</span>, <span class="fl">51.9</span>, <span class="fl">65.5</span>, <span class="fl">63.2</span>)</span>
 <span id="cb69-4"><a href="#cb69-4" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb69-5"><a href="#cb69-5" aria-hidden="true" tabindex="-1"></a>CV <span class="ot">&lt;-</span> <span class="fu">coefVar</span>(x)</span>
 <span id="cb69-6"><a href="#cb69-6" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(CV,<span class="dv">1</span>)</span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] 11.4</code></pre>
 </div>
@@ -1067,22 +1187,30 @@ DIca
 <h4 data-number="4.4.1.2" class="anchored" data-anchor-id="outros-exemplos"><span class="header-section-number">4.4.1.2</span> Outros exemplos</h4>
 <p>O Índice de Massa Corporal é igual ao peso (kg) dividido pela <span class="math inline">\(\text{altura}^2\)</span>, em metros. Uma função para fazer este cálculo é:</p>
 <div class="cell">
+<details class="code-fold">
+<summary>Mostrar código-fonte</summary>
 <div class="sourceCode cell-code" id="cb71"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb71-1"><a href="#cb71-1" aria-hidden="true" tabindex="-1"></a>imc <span class="ot">&lt;-</span> <span class="cf">function</span>(peso, altura){</span>
 <span id="cb71-2"><a href="#cb71-2" aria-hidden="true" tabindex="-1"></a>  res <span class="ot">&lt;-</span> peso<span class="sc">/</span>altura<span class="sc">^</span><span class="dv">2</span></span>
 <span id="cb71-3"><a href="#cb71-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">return</span>(res)</span>
 <span id="cb71-4"><a href="#cb71-4" aria-hidden="true" tabindex="-1"></a>}</span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
 </div>
 <p>Logo, o IMC de um indivíduo que tenha 67 kg e 1,7 m é:</p>
 <div class="cell">
+<details class="code-fold">
+<summary>Mostrar código-fonte</summary>
 <div class="sourceCode cell-code" id="cb72"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb72-1"><a href="#cb72-1" aria-hidden="true" tabindex="-1"></a>peso <span class="ot">&lt;-</span>  <span class="dv">67</span></span>
 <span id="cb72-2"><a href="#cb72-2" aria-hidden="true" tabindex="-1"></a>altura <span class="ot">&lt;-</span>  <span class="fl">1.70</span></span>
 <span id="cb72-3"><a href="#cb72-3" aria-hidden="true" tabindex="-1"></a><span class="fu">imc</span>(<span class="dv">67</span>, <span class="fl">1.70</span>)</span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] 23.18339</code></pre>
 </div>
 </div>
 <p>Os exemplos mostrados são muito simples. Quase não haveria necessidade de construir uma função. Entretanto, quando se tem uma ação mais complexa, a função mostra a sua utilidade. Por exemplo, se for necessário realizar a comparação entre duas médias, usando um teste <em>t</em> e apresentar o resultado junto com boxplots, a função fica mais complexa. Sempre que for necessário cálculo semelhante, a função automatiza a ação, sem necessidade de repetir os códigos:</p>
 <div class="cell">
+<details class="code-fold">
+<summary>Mostrar código-fonte</summary>
 <div class="sourceCode cell-code" id="cb74"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb74-1"><a href="#cb74-1" aria-hidden="true" tabindex="-1"></a>plotBpT <span class="ot">&lt;-</span> <span class="cf">function</span>(df, var.x, var.y){</span>
 <span id="cb74-2"><a href="#cb74-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">library</span>(ggplot2)</span>
 <span id="cb74-3"><a href="#cb74-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">library</span>(ggpubr)</span>
@@ -1095,15 +1223,19 @@ DIca
 <span id="cb74-10"><a href="#cb74-10" aria-hidden="true" tabindex="-1"></a>    <span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">"none"</span>) <span class="sc">+</span></span>
 <span id="cb74-11"><a href="#cb74-11" aria-hidden="true" tabindex="-1"></a>    <span class="fu">stat_compare_means</span>(<span class="at">method =</span> <span class="st">"t.test"</span>, <span class="at">label.x =</span> <span class="fl">0.5</span>)</span>
 <span id="cb74-12"><a href="#cb74-12" aria-hidden="true" tabindex="-1"></a>}</span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
 </div>
 <p>Neste momento, não serão discutidos os códigos da função. Ela será utilizada como uma função qualquer com os dados do arquivo <code>dadosNotas.xlsx</code> <a href="#fn7" class="footnote-ref" id="fnref7" role="doc-noteref"><sup>7</sup></a>. Os argumentos da função são o dataframe (<code>df = dados</code>), a variável x (<code>var.x = sexo</code>) e a variável y (<code>var.y = notas</code>). Dessa forma, está se comparando a nota dos alunos de Bioestatística por sexo:</p>
 <div class="no-row-height column-margin column-container"><div id="fn7"><p><sup>7</sup>&nbsp;Para maiores detalhes, consulte o <a href="14-teste-t.html" class="quarto-xref"><span>Capítulo 14</span></a>.</p></div></div><div class="cell" data-layout-align="center" data-crop="false">
+<details class="code-fold">
+<summary>Mostrar código-fonte</summary>
 <div class="sourceCode cell-code" id="cb75"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb75-1"><a href="#cb75-1" aria-hidden="true" tabindex="-1"></a>dados <span class="ot">&lt;-</span> readxl<span class="sc">::</span><span class="fu">read_excel</span>(<span class="st">"dados/dadosNotas.xlsx"</span>) <span class="sc">|&gt;</span> </span>
 <span id="cb75-2"><a href="#cb75-2" aria-hidden="true" tabindex="-1"></a>  dplyr<span class="sc">::</span><span class="fu">mutate</span>(<span class="at">sexo =</span> <span class="fu">factor</span>(sexo,</span>
 <span id="cb75-3"><a href="#cb75-3" aria-hidden="true" tabindex="-1"></a>                       <span class="at">levels =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">2</span>),</span>
 <span id="cb75-4"><a href="#cb75-4" aria-hidden="true" tabindex="-1"></a>                       <span class="at">labels =</span> <span class="fu">c</span>(<span class="st">"Masculino"</span>, <span class="st">"Feminino"</span>)))</span>
 <span id="cb75-5"><a href="#cb75-5" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb75-6"><a href="#cb75-6" aria-hidden="true" tabindex="-1"></a><span class="fu">plotBpT</span>(<span class="at">var.x =</span> sexo, <span class="at">var.y =</span> notas, <span class="at">df =</span> dados)</span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
 <div class="cell-output-display">
 <div id="fig-twonotas" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center">
 <figure class="quarto-float quarto-float-fig figure">
@@ -1123,11 +1255,17 @@ Figura&nbsp;4.12: Comparação das notas de Bioestatística por sexo
 <h4 data-number="4.4.1.3" class="anchored" data-anchor-id="ativação-de-uma-função-criada"><span class="header-section-number">4.4.1.3</span> Ativação de uma função criada</h4>
 <p>Para ativar uma função previamente criada, usa-se a função nativa <code>source ()</code>. O argumento desta função é o caminho onde se encontra a função buscada, por exemplo, a função <code>imc()</code> criada acima <a href="#fn8" class="footnote-ref" id="fnref8" role="doc-noteref"><sup>8</sup></a>:</p>
 <div class="no-row-height column-margin column-container"><div id="fn8"><p><sup>8</sup>&nbsp;Este caminho é o do computador do autor.</p></div></div><div class="cell">
+<details class="code-fold">
+<summary>Mostrar código-fonte</summary>
 <div class="sourceCode cell-code" id="cb76"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb76-1"><a href="#cb76-1" aria-hidden="true" tabindex="-1"></a><span class="fu">source</span>(<span class="st">"funcoes/imc.R"</span>)</span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
 </div>
 <p>Outra maneira de ativar uma função é usar a função <code>here</code> do pacote <code>here</code>. É mais robusto porque não depende do diretório de trabalho atual. É útil quando o código é executado a partir de um script em subpasta:</p>
 <div class="cell">
+<details class="code-fold">
+<summary>Mostrar código-fonte</summary>
 <div class="sourceCode cell-code" id="cb77"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb77-1"><a href="#cb77-1" aria-hidden="true" tabindex="-1"></a><span class="fu">source</span>(here<span class="sc">::</span><span class="fu">here</span>(<span class="st">"funcoes"</span>, <span class="st">"imc.R"</span>))</span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
 </div>
 </section>
 </section>
@@ -1136,16 +1274,25 @@ Figura&nbsp;4.12: Comparação das notas de Bioestatística por sexo
 <h2 data-number="4.5" class="anchored" data-anchor-id="vetores"><span class="header-section-number">4.5</span> Vetores</h2>
 <p>Os vetores (vector) são objetos que armazenam um ou mais elementos, do tipo <code>numeric</code>, <code>character</code> ou <code>logical</code>. Um <strong>vetor</strong> é uma variável com um ou mais valores do mesmo tipo. Por exemplo, o número de filhos em 10 famílias foi 4, 5, 3, 2, 2, 1, 2, 1, 3 e 2. O vetor nomeado de <code>n.filhos</code> é um objeto numérico. Todo vetor tem duas características: comprimento e nomes dos elementos que podem ser encontradas com as funções length() e names, respectivamente. A maneira mais fácil de criar um vetor é combinar os 10 valores, usando a função concatenar <code>c()</code>:</p>
 <div class="cell">
+<details class="code-fold">
+<summary>Mostrar código-fonte</summary>
 <div class="sourceCode cell-code" id="cb78"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb78-1"><a href="#cb78-1" aria-hidden="true" tabindex="-1"></a>n.filhos <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">4</span>, <span class="dv">5</span>, <span class="dv">3</span>, <span class="dv">2</span>, <span class="dv">2</span>, <span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">1</span>, <span class="dv">3</span>, <span class="dv">2</span>)</span>
 <span id="cb78-2"><a href="#cb78-2" aria-hidden="true" tabindex="-1"></a>n.filhos</span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
 <div class="cell-output cell-output-stdout">
 <pre><code> [1] 4 5 3 2 2 1 2 1 3 2</code></pre>
 </div>
+<details class="code-fold">
+<summary>Mostrar código-fonte</summary>
 <div class="sourceCode cell-code" id="cb80"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb80-1"><a href="#cb80-1" aria-hidden="true" tabindex="-1"></a><span class="fu">length</span>(n.filhos)</span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] 10</code></pre>
 </div>
+<details class="code-fold">
+<summary>Mostrar código-fonte</summary>
 <div class="sourceCode cell-code" id="cb82"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb82-1"><a href="#cb82-1" aria-hidden="true" tabindex="-1"></a><span class="fu">names</span>(n.filhos)</span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
 <div class="cell-output cell-output-stdout">
 <pre><code>NULL</code></pre>
 </div>
@@ -1156,21 +1303,30 @@ Figura&nbsp;4.12: Comparação das notas de Bioestatística por sexo
 <p>Como os vetores são conjuntos <em>indexados</em>, pode-se dizer que cada valor dentro de um vetor tem uma <strong>posição</strong>. Essa posição é dada pela ordem em que os elementos foram colocados no momento em que o vetor foi criado. Isso nos permite acessar individualmente cada valor de um vetor <span class="citation" data-cites="cursor2015livro">(<a href="#ref-cursor2015livro" role="doc-biblioref">8</a>)</span>.<br>
 Para acessar um determinado valor, basta colocar a posição do mesmo entre colchetes <code>[ ]</code>. Se há interesse em conhecer o número de filhos da quinta família, procede-se da seguinte forma:</p>
 <div class="cell">
+<details class="code-fold">
+<summary>Mostrar código-fonte</summary>
 <div class="sourceCode cell-code" id="cb84"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb84-1"><a href="#cb84-1" aria-hidden="true" tabindex="-1"></a>n.filhos[<span class="dv">5</span>]</span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] 2</code></pre>
 </div>
 </div>
 <p>Se houver tentativa de acessar um valor inexistente, o R retorna <code>NA</code>.</p>
 <div class="cell">
+<details class="code-fold">
+<summary>Mostrar código-fonte</summary>
 <div class="sourceCode cell-code" id="cb86"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb86-1"><a href="#cb86-1" aria-hidden="true" tabindex="-1"></a>n.filhos[<span class="dv">11</span>]</span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] NA</code></pre>
 </div>
 </div>
 <p>Se houver necessidade de excluir um dos elementos, basta colocar entre colchetes a posição do mesmo com sinal negativo. Por exemplo, para excluir o valor correspondente a sexta família, usa-se:</p>
 <div class="cell">
+<details class="code-fold">
+<summary>Mostrar código-fonte</summary>
 <div class="sourceCode cell-code" id="cb88"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb88-1"><a href="#cb88-1" aria-hidden="true" tabindex="-1"></a>n.filhos[<span class="sc">-</span><span class="dv">6</span>]</span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] 4 5 3 2 2 2 1 3 2</code></pre>
 </div>
@@ -1178,8 +1334,11 @@ Para acessar um determinado valor, basta colocar a posição do mesmo entre colc
 <p>Observa-se que o valor 1 foi excluído da série de elementos.</p>
 <p>Quando são colocados elementos em um vetor que pertençam a classes diferentes, o R promove o que se denomina de <strong>coerção</strong>, pois o vetor pode ter apenas uma classe de objeto. Dessa forma, as classes mais fortes reprimem as mais fracas. Por exemplo, sempre que for misturado números e texto em um vetor, os números serão considerados como texto:</p>
 <div class="cell">
+<details class="code-fold">
+<summary>Mostrar código-fonte</summary>
 <div class="sourceCode cell-code" id="cb90"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb90-1"><a href="#cb90-1" aria-hidden="true" tabindex="-1"></a>vetor <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">12</span>, <span class="dv">15</span>, <span class="dv">4</span>, <span class="dv">6</span>, <span class="st">"A"</span>, <span class="st">"D"</span>)</span>
 <span id="cb90-2"><a href="#cb90-2" aria-hidden="true" tabindex="-1"></a>vetor</span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] "12" "15" "4"  "6"  "A"  "D" </code></pre>
 </div>
@@ -1190,12 +1349,18 @@ Para acessar um determinado valor, basta colocar a posição do mesmo entre colc
 <h3 data-number="4.5.2" class="anchored" data-anchor-id="tipos-de-vetores"><span class="header-section-number">4.5.2</span> Tipos de vetores</h3>
 <p>Dado um vetor, pode-se determinar seu tipo com <code>typeof()</code>, ou verificar se é um tipo específico com uma das funções: <code>is.character()</code>, <code>is.double()</code>, <code>is.integer()</code>, <code>is.logical()</code>.</p>
 <div class="cell">
+<details class="code-fold">
+<summary>Mostrar código-fonte</summary>
 <div class="sourceCode cell-code" id="cb92"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb92-1"><a href="#cb92-1" aria-hidden="true" tabindex="-1"></a>n.filhos <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">4</span>, <span class="dv">5</span>, <span class="dv">3</span>, <span class="dv">2</span>, <span class="dv">2</span>, <span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">1</span>, <span class="dv">3</span>, <span class="dv">2</span>)</span>
 <span id="cb92-2"><a href="#cb92-2" aria-hidden="true" tabindex="-1"></a><span class="fu">typeof</span>(n.filhos)</span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] "double"</code></pre>
 </div>
+<details class="code-fold">
+<summary>Mostrar código-fonte</summary>
 <div class="sourceCode cell-code" id="cb94"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb94-1"><a href="#cb94-1" aria-hidden="true" tabindex="-1"></a><span class="fu">is.numeric</span>(n.filhos)</span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] TRUE</code></pre>
 </div>
@@ -1203,46 +1368,73 @@ Para acessar um determinado valor, basta colocar a posição do mesmo entre colc
 <p>As expressões do tipo <em>character</em> devem aparecer entre aspas duplas ou simples. Os números no R são geralmente tratados como objetos numéricos (números reais de dupla precisão). Mesmo números inteiros são tratados como numéricos. Para fazer um número inteiro ser tratado como objeto inteiro, deve-se utilizar a letra L após o número.</p>
 <p>Os valores lógicos (ou booleanos) são TRUE ou FALSE. T ou F também são aceitos.</p>
 <div class="cell">
+<details class="code-fold">
+<summary>Mostrar código-fonte</summary>
 <div class="sourceCode cell-code" id="cb96"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb96-1"><a href="#cb96-1" aria-hidden="true" tabindex="-1"></a>n.filhos <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">4</span>L, <span class="dv">5</span>L, <span class="dv">3</span>L, <span class="dv">2</span>L, <span class="dv">2</span>L, <span class="dv">1</span>L, <span class="dv">2</span>L, <span class="dv">1</span>L, <span class="dv">3</span>L, <span class="dv">2</span>L)</span>
 <span id="cb96-2"><a href="#cb96-2" aria-hidden="true" tabindex="-1"></a><span class="fu">typeof</span>(n.filhos)</span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] "integer"</code></pre>
 </div>
+<details class="code-fold">
+<summary>Mostrar código-fonte</summary>
 <div class="sourceCode cell-code" id="cb98"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb98-1"><a href="#cb98-1" aria-hidden="true" tabindex="-1"></a><span class="fu">is.numeric</span>(n.filhos)</span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] TRUE</code></pre>
 </div>
+<details class="code-fold">
+<summary>Mostrar código-fonte</summary>
 <div class="sourceCode cell-code" id="cb100"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb100-1"><a href="#cb100-1" aria-hidden="true" tabindex="-1"></a><span class="fu">is.double</span>(n.filhos)</span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] FALSE</code></pre>
 </div>
 </div>
 <div class="cell">
+<details class="code-fold">
+<summary>Mostrar código-fonte</summary>
 <div class="sourceCode cell-code" id="cb102"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb102-1"><a href="#cb102-1" aria-hidden="true" tabindex="-1"></a>nomes <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">'Maria'</span>, <span class="st">'João'</span>, <span class="st">'Manuel'</span>, <span class="st">'Petronio'</span>, <span class="st">'José'</span>)</span>
 <span id="cb102-2"><a href="#cb102-2" aria-hidden="true" tabindex="-1"></a><span class="fu">typeof</span>(nomes)</span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] "character"</code></pre>
 </div>
+<details class="code-fold">
+<summary>Mostrar código-fonte</summary>
 <div class="sourceCode cell-code" id="cb104"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb104-1"><a href="#cb104-1" aria-hidden="true" tabindex="-1"></a><span class="fu">is.numeric</span>(nomes)</span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] FALSE</code></pre>
 </div>
+<details class="code-fold">
+<summary>Mostrar código-fonte</summary>
 <div class="sourceCode cell-code" id="cb106"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb106-1"><a href="#cb106-1" aria-hidden="true" tabindex="-1"></a><span class="fu">is.double</span>(nomes)</span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] FALSE</code></pre>
 </div>
 </div>
 <div class="cell">
+<details class="code-fold">
+<summary>Mostrar código-fonte</summary>
 <div class="sourceCode cell-code" id="cb108"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb108-1"><a href="#cb108-1" aria-hidden="true" tabindex="-1"></a>altura <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="fl">1.60</span>, <span class="fl">1.78</span>, <span class="fl">1.55</span>, <span class="fl">1.67</span>, <span class="fl">1.69</span>)</span>
 <span id="cb108-2"><a href="#cb108-2" aria-hidden="true" tabindex="-1"></a><span class="fu">typeof</span>(altura)</span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] "double"</code></pre>
 </div>
+<details class="code-fold">
+<summary>Mostrar código-fonte</summary>
 <div class="sourceCode cell-code" id="cb110"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb110-1"><a href="#cb110-1" aria-hidden="true" tabindex="-1"></a><span class="fu">is.numeric</span>(altura)</span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] TRUE</code></pre>
 </div>
+<details class="code-fold">
+<summary>Mostrar código-fonte</summary>
 <div class="sourceCode cell-code" id="cb112"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb112-1"><a href="#cb112-1" aria-hidden="true" tabindex="-1"></a><span class="fu">is.double</span>(altura)</span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] TRUE</code></pre>
 </div>
@@ -1254,38 +1446,53 @@ Para acessar um determinado valor, basta colocar a posição do mesmo entre colc
 <p>A classe <code>factor</code> serve para designar categorias para um vetor. Essa classe é semelhante a um vetor da classe <code>character</code>, mas tem importância maior na modelagem estatística e análise exploratória de dados <span class="citation" data-cites="wickham2017factors">(<a href="#ref-wickham2017factors" role="doc-biblioref">9</a>)</span>. Tanto números quanto caracteres podem ser convertidos em fatores usando a função <code>factor()</code>. Esses fatores podem não ser ordenados, representando apenas diferentes categorias, ou podem representar categorias ordenadas. A função <code>ordered()</code> gera fatores ordenados, em ordem crescente ou decrescente.</p>
 <p>O vetor a seguir representa o tipo de parto ocorrido em 15 nascimentos, onde <code>1 = parto normal</code> e <code>2 = parto cesáreo</code>:</p>
 <div class="cell">
+<details class="code-fold">
+<summary>Mostrar código-fonte</summary>
 <div class="sourceCode cell-code" id="cb114"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb114-1"><a href="#cb114-1" aria-hidden="true" tabindex="-1"></a>tipoParto <span class="ot">&lt;-</span> <span class="fu">c</span> (<span class="dv">1</span>,<span class="dv">1</span>,<span class="dv">2</span>,<span class="dv">1</span>,<span class="dv">2</span>,<span class="dv">2</span>,<span class="dv">1</span>,<span class="dv">2</span>,<span class="dv">1</span>,<span class="dv">1</span>,<span class="dv">1</span>,<span class="dv">2</span>,<span class="dv">1</span>,<span class="dv">1</span>,<span class="dv">1</span>)</span>
 <span id="cb114-2"><a href="#cb114-2" aria-hidden="true" tabindex="-1"></a>tipoParto</span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
 <div class="cell-output cell-output-stdout">
 <pre><code> [1] 1 1 2 1 2 2 1 2 1 1 1 2 1 1 1</code></pre>
 </div>
 </div>
 <p>Verificando a classe desse objeto:</p>
 <div class="cell">
+<details class="code-fold">
+<summary>Mostrar código-fonte</summary>
 <div class="sourceCode cell-code" id="cb116"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb116-1"><a href="#cb116-1" aria-hidden="true" tabindex="-1"></a><span class="fu">class</span>(tipoParto)</span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] "numeric"</code></pre>
 </div>
 </div>
 <p>Como é numérico, teoricamente, seria possível realizar operações matemáticas com ele. Entretanto, sabe-se que os números 1 e 2, representam categorias e, consequentemente, devem ser transformados em fatores, usando a função <code>factor()</code>:</p>
 <div class="cell">
+<details class="code-fold">
+<summary>Mostrar código-fonte</summary>
 <div class="sourceCode cell-code" id="cb118"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb118-1"><a href="#cb118-1" aria-hidden="true" tabindex="-1"></a>tipoParto <span class="ot">&lt;-</span> <span class="fu">factor</span>(tipoParto, </span>
 <span id="cb118-2"><a href="#cb118-2" aria-hidden="true" tabindex="-1"></a>                    <span class="at">levels =</span> <span class="fu">c</span>(<span class="dv">1</span>,<span class="dv">2</span>),</span>
 <span id="cb118-3"><a href="#cb118-3" aria-hidden="true" tabindex="-1"></a>                    <span class="at">labels =</span> <span class="fu">c</span>(<span class="st">"normal"</span>,<span class="st">"cesareo"</span>))</span>
 <span id="cb118-4"><a href="#cb118-4" aria-hidden="true" tabindex="-1"></a>tipoParto</span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
 <div class="cell-output cell-output-stdout">
 <pre><code> [1] normal  normal  cesareo normal  cesareo cesareo normal  cesareo normal 
 [10] normal  normal  cesareo normal  normal  normal 
 Levels: normal cesareo</code></pre>
 </div>
+<details class="code-fold">
+<summary>Mostrar código-fonte</summary>
 <div class="sourceCode cell-code" id="cb120"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb120-1"><a href="#cb120-1" aria-hidden="true" tabindex="-1"></a><span class="fu">class</span>(tipoParto)</span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] "factor"</code></pre>
 </div>
 </div>
 <p>Agora, a variável <code>tipoParto</code> é um fator. Se for utilizada a função <code>table()</code> para ver o número de ocorrências de cada tipo de parto, tem-se:</p>
 <div class="cell">
+<details class="code-fold">
+<summary>Mostrar código-fonte</summary>
 <div class="sourceCode cell-code" id="cb122"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb122-1"><a href="#cb122-1" aria-hidden="true" tabindex="-1"></a><span class="fu">table</span>(tipoParto)</span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
 <div class="cell-output cell-output-stdout">
 <pre><code>tipoParto
  normal cesareo 
@@ -1298,8 +1505,11 @@ Levels: normal cesareo</code></pre>
 <p>Uma <strong>matriz</strong> é uma estrutura bidimensional (linhas e colunas) que <strong>contém apenas um tipo de dado</strong> — geralmente números ou caracteres. É ideal para operações matemática e álgebra linear.</p>
 <p>Uma matriz pode ser criada com a função <code>matrix()</code>:</p>
 <div class="cell">
+<details class="code-fold">
+<summary>Mostrar código-fonte</summary>
 <div class="sourceCode cell-code" id="cb124"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb124-1"><a href="#cb124-1" aria-hidden="true" tabindex="-1"></a>m <span class="ot">&lt;-</span> <span class="fu">matrix</span>(<span class="at">data =</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">6</span>, <span class="at">nrow =</span> <span class="dv">2</span>, <span class="at">ncol =</span> <span class="dv">3</span>)</span>
 <span id="cb124-2"><a href="#cb124-2" aria-hidden="true" tabindex="-1"></a>m</span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
 <div class="cell-output cell-output-stdout">
 <pre><code>     [,1] [,2] [,3]
 [1,]    1    3    5
@@ -1308,7 +1518,10 @@ Levels: normal cesareo</code></pre>
 </div>
 <p>A indexação de uma matriz é feita com [linha, coluna], por exemplo:</p>
 <div class="cell">
+<details class="code-fold">
+<summary>Mostrar código-fonte</summary>
 <div class="sourceCode cell-code" id="cb126"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb126-1"><a href="#cb126-1" aria-hidden="true" tabindex="-1"></a>m[<span class="dv">1</span>,<span class="dv">2</span>]  <span class="co"># retorna o valor da primeira linha, segunda coluna</span></span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] 3</code></pre>
 </div>
@@ -1321,8 +1534,11 @@ Levels: normal cesareo</code></pre>
 <p>Cada elemento da lista pode ter um nome que pode ser acessado com <code>$</code> ou <code>[[]]</code>. É muito usado para estruturas complexas, como resultados de modelos estatísticos.</p>
 <p>Uma lista pode ser criada com a função <code>list()</code>:</p>
 <div class="cell">
+<details class="code-fold">
+<summary>Mostrar código-fonte</summary>
 <div class="sourceCode cell-code" id="cb128"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb128-1"><a href="#cb128-1" aria-hidden="true" tabindex="-1"></a>lista <span class="ot">&lt;-</span> <span class="fu">list</span>(<span class="at">aluno =</span> <span class="st">"Gabriel"</span>, <span class="at">idade =</span> <span class="dv">14</span>, <span class="at">notas =</span> <span class="fu">c</span>(<span class="fl">9.5</span>, <span class="fl">8.7</span>, <span class="dv">10</span>, <span class="fl">9.1</span>))</span>
 <span id="cb128-2"><a href="#cb128-2" aria-hidden="true" tabindex="-1"></a>lista</span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
 <div class="cell-output cell-output-stdout">
 <pre><code>$aluno
 [1] "Gabriel"
@@ -1336,14 +1552,20 @@ $notas
 </div>
 <p>Se o interesse é saber as notas:</p>
 <div class="cell">
+<details class="code-fold">
+<summary>Mostrar código-fonte</summary>
 <div class="sourceCode cell-code" id="cb130"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb130-1"><a href="#cb130-1" aria-hidden="true" tabindex="-1"></a>lista<span class="sc">$</span>notas</span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1]  9.5  8.7 10.0  9.1</code></pre>
 </div>
 </div>
 <p>É possível calcular a média das notas, usando a função <code>mean()</code>:</p>
 <div class="cell">
+<details class="code-fold">
+<summary>Mostrar código-fonte</summary>
 <div class="sourceCode cell-code" id="cb132"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb132-1"><a href="#cb132-1" aria-hidden="true" tabindex="-1"></a><span class="fu">mean</span>(lista<span class="sc">$</span>notas)</span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] 9.325</code></pre>
 </div>

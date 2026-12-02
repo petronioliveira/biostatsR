@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html xmlns="http://www.w3.org/1999/xhtml" lang="pt" xml:lang="pt"><head>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="pt-BR" xml:lang="pt-BR"><head>
 
 <meta charset="utf-8">
 <meta name="generator" content="quarto-1.7.33">
@@ -95,7 +95,7 @@ div.csl-indent {
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-ea385d0e468b0dd5ea5bf0780b1290d9.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-364982630eef5352dd1537128a8ed5cb.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-806c95bdecf85540f7beab145150c922.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -285,7 +285,7 @@ window.Quarto = {
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true">
- <span class="menu-text">Módulo IV: Probabilidades e Distribuições</span></a>
+ <span class="menu-text">Parte IV - Probabilidades e Distribuições</span></a>
           <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true" aria-label="Alternar seção">
             <i class="bi bi-chevron-right ms-2"></i>
           </a> 
@@ -314,7 +314,7 @@ window.Quarto = {
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true">
- <span class="menu-text">Módulo V: Inferência Estatística</span></a>
+ <span class="menu-text">Parte V - Inferência Estatística</span></a>
           <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true" aria-label="Alternar seção">
             <i class="bi bi-chevron-right ms-2"></i>
           </a> 
@@ -436,6 +436,12 @@ window.Quarto = {
  <span class="menu-text"><span class="chapter-number">23</span>&nbsp; <span class="chapter-title">Análise de Sobrevida</span></span></a>
   </div>
 </li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./24-reg_log_bin.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">24</span>&nbsp; <span class="chapter-title">Regressão Logística Binária</span></span></a>
+  </div>
+</li>
       </ul>
   </li>
     </ul>
@@ -476,7 +482,7 @@ window.Quarto = {
 
 <header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./06-medidasResumidoras.html">Parte III - Estatística Descritiva</a></li><li class="breadcrumb-item"><a href="./06-medidasResumidoras.html"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Medidas Resumidoras</span></a></li></ol></nav>
 <div class="quarto-title">
-<div class="quarto-title-block"><div><h1 class="title"><span id="sec-resumo" class="quarto-section-identifier"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Medidas Resumidoras</span></span></h1><button type="button" class="btn code-tools-button" id="quarto-code-tools-source"><i class="bi"></i> Código</button></div></div>
+<div class="quarto-title-block"><div><h1 class="title"><span id="sec-resumo" class="quarto-section-identifier"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Medidas Resumidoras</span></span></h1><button type="button" class="btn code-tools-button dropdown-toggle" id="quarto-code-tools-menu" data-bs-toggle="dropdown" aria-expanded="false"><i class="bi"></i> Código</button><ul class="dropdown-menu dropdown-menu-end" aria-labelelledby="quarto-code-tools-menu"><li><a id="quarto-show-all-code" class="dropdown-item" href="javascript:void(0)" role="button">Mostrar o código</a></li><li><a id="quarto-hide-all-code" class="dropdown-item" href="javascript:void(0)" role="button">Esconder o código</a></li><li><hr class="dropdown-divider"></li><li><a id="quarto-view-source" class="dropdown-item" href="javascript:void(0)" role="button">Ver o código fonte</a></li></ul></div></div>
 </div>
 
 
@@ -524,6 +530,8 @@ Tabela&nbsp;6.1: Peso de 30 recém-nascidos de partos consecutivos
 <h2 data-number="6.3" class="anchored" data-anchor-id="sec-dados-cap6"><span class="header-section-number">6.3</span> Dados usados neste capítulo</h2>
 <p>Para as demonstrações práticas, será usado o banco de dados <code>dadosMater.xlsx</code> (ver <a href="05-manipulacao_dados.html#sec-dadosMater" class="quarto-xref"><span>Seção 5.6</span></a>). Após carregá-lo, serão filtrados os partos a termo e selecionadas as variáveis necessárias (<code>idade_mae</code>, <code>anos_est</code>, <code>peso_rn</code>, <code>apgar1</code>). Por último, será extraída com a função <code>slice_sample()</code> do pacote <code>dplyr</code> (<a href="05-manipulacao_dados.html#sec-dplyr" class="quarto-xref"><span>Seção 5.5</span></a>) uma amostra de n = 200. Cada vez que este comando for reproduzido, retornará uma nova série de 200 valores, diferente da anterior. Para tornar o código reproduzível, retornando o mesmo conjunto de valores, deve-se usar uma “semente” (<code>seed</code>), usando a função <code>set.seed()</code>, cujo argumento é um número que identificará a série gerada. Após extrair a amostra, esta será atribuída a um objeto denominado, <code>dados</code>:</p>
 <div class="cell">
+<details class="code-fold">
+<summary>Mostrar código-fonte</summary>
 <div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(dplyr)</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">123</span>)</span>
@@ -531,6 +539,7 @@ Tabela&nbsp;6.1: Peso de 30 recém-nascidos de partos consecutivos
 <span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(ig <span class="sc">&gt;=</span> <span class="dv">37</span> <span class="sc">&amp;</span> ig <span class="sc">&lt;</span> <span class="dv">42</span>) <span class="sc">|&gt;</span> </span>
 <span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(idade_mae, anos_est, peso_rn, apgar1) <span class="sc">|&gt;</span> </span>
 <span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">slice_sample</span>(<span class="at">n=</span><span class="dv">200</span>)</span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
 </div>
 </section>
 <section id="medidas-de-tendência-central" class="level2 page-columns page-full" data-number="6.4">
@@ -541,23 +550,32 @@ Tabela&nbsp;6.1: Peso de 30 recém-nascidos de partos consecutivos
 <p><span class="math display">\[\overline{x}= \frac{\sum_{i=1}^{n} x_i}{n}\]</span></p>
 <p>O R base possui uma função para o cálculo da média, <code>mean()</code>, apresentada na <a href="04-introducaoR.html#sec-funcoes" class="quarto-xref"><span>Seção 4.4</span></a>, onde foi mostrado os seus argumentos. Se a variável analisada contiver algum valor ausente (<em>missing</em>), deve-se usar o argumento <code>na.rm = TRUE</code>, para removê-los, pois, caso contrário, a função retorna um resultado como NA (<em>Not Available</em>). Para evitar transtornos, recomenda-se usar sempre o argumento.</p>
 <div class="cell">
+<details class="code-fold">
+<summary>Mostrar código-fonte</summary>
 <div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">mean</span> (dados<span class="sc">$</span>peso_rn, <span class="at">na.rm =</span> <span class="cn">TRUE</span>)</span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] 3228.095</code></pre>
 </div>
 </div>
 <p>Para reduzir o número de dígitos decimais, na saída do resultado, pode-se colocar a função <code>mean()</code>, dentro da função <code>round()</code><a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a>, atribuindo o resultado da função a um objeto, por exemplo <code>media</code>.</p>
 <div class="no-row-height column-margin column-container"><div id="fn1"><p><sup>1</sup>&nbsp;Usa-se esta sintaxe: <code>round(x, digits = 0)</code>, onde <code>x</code> é o numero que se quer arredondar e <code>digits</code> é número de casas decimais. O padrão é <code>0</code>, ou seja, arredonda para o inteiro mais próximo.</p></div></div><div class="cell">
+<details class="code-fold">
+<summary>Mostrar código-fonte</summary>
 <div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>media <span class="ot">&lt;-</span> <span class="fu">round</span>(<span class="fu">mean</span> (dados<span class="sc">$</span>peso_rn, <span class="at">na.rm =</span> <span class="cn">TRUE</span>), <span class="dv">1</span>)</span>
 <span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>(media)</span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] 3228.1</code></pre>
 </div>
 </div>
 <p>Ou, usar a função <code>round()</code>, separadamente:</p>
 <div class="cell">
+<details class="code-fold">
+<summary>Mostrar código-fonte</summary>
 <div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>media <span class="ot">&lt;-</span> <span class="fu">mean</span> (dados<span class="sc">$</span>peso_rn, <span class="at">na.rm =</span> <span class="cn">TRUE</span>)</span>
 <span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(media, <span class="dv">1</span>)</span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] 3228.1</code></pre>
 </div>
@@ -570,8 +588,11 @@ Tabela&nbsp;6.1: Peso de 30 recém-nascidos de partos consecutivos
 <li>Ordenar o conjunto de dados, por exemplo, a variável <code>dados$peso_rn</code>, usando a função <code>sort()</code>:</li>
 </ol>
 <div class="cell">
+<details class="code-fold">
+<summary>Mostrar código-fonte</summary>
 <div class="sourceCode cell-code" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>valores_ordenados <span class="ot">&lt;-</span> <span class="fu">sort</span>(dados<span class="sc">$</span>peso_rn)</span>
 <span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>(valores_ordenados)</span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
 <div class="cell-output cell-output-stdout">
 <pre><code>  [1] 2170 2300 2309 2310 2405 2480 2485 2570 2590 2590 2640 2650 2650 2650 2680
  [16] 2680 2705 2710 2720 2725 2730 2750 2770 2770 2775 2775 2775 2780 2780 2795
@@ -593,8 +614,11 @@ Tabela&nbsp;6.1: Peso de 30 recém-nascidos de partos consecutivos
 <li>Quando o número de valores é par, caso do exemplo, a mediana é a média dos dois valores do meio, ou seja, o valor central corresponde a média do valor 100 e do valor 101 dos valores ordenados:</li>
 </ol>
 <div class="cell">
+<details class="code-fold">
+<summary>Mostrar código-fonte</summary>
 <div class="sourceCode cell-code" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>mediana <span class="ot">=</span> (valores_ordenados[<span class="dv">100</span>] <span class="sc">+</span> valores_ordenados[<span class="dv">101</span>])<span class="sc">/</span><span class="dv">2</span></span>
 <span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>(mediana)</span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] 3200</code></pre>
 </div>
@@ -606,9 +630,12 @@ Tabela&nbsp;6.1: Peso de 30 recém-nascidos de partos consecutivos
 <li>No exemplo, tem-se 200 valores. Para transformar a amostra em uma amostra com <em>n</em> ímpar, remover aleatoriamente uma observação dos valores dos <code>dados$peso_rn</code>:</li>
 </ul>
 <div class="cell">
+<details class="code-fold">
+<summary>Mostrar código-fonte</summary>
 <div class="sourceCode cell-code" id="cb12"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">234</span>)</span>
 <span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a>index_aleatorio <span class="ot">&lt;-</span> <span class="fu">sample</span>(<span class="fu">length</span>(dados<span class="sc">$</span>peso_rn), <span class="dv">1</span>)</span>
 <span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a>index_aleatorio</span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] 31</code></pre>
 </div>
@@ -617,8 +644,11 @@ Tabela&nbsp;6.1: Peso de 30 recém-nascidos de partos consecutivos
 <li>Ou seja, o valor selecionado é o 31º valor. A seguir, obtem-se o peso aleatório que foi selecionado:</li>
 </ul>
 <div class="cell">
+<details class="code-fold">
+<summary>Mostrar código-fonte</summary>
 <div class="sourceCode cell-code" id="cb14"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a>peso_aleatorio <span class="ot">&lt;-</span> dados<span class="sc">$</span>peso_rn[index_aleatorio]</span>
 <span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a>peso_aleatorio</span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] 2720</code></pre>
 </div>
@@ -627,14 +657,20 @@ Tabela&nbsp;6.1: Peso de 30 recém-nascidos de partos consecutivos
 <li>Remover o 31º valor (index_aleatório) da lista de <code>dados$peso_rn</code> que corresponde ao peso selecionado:</li>
 </ul>
 <div class="cell">
+<details class="code-fold">
+<summary>Mostrar código-fonte</summary>
 <div class="sourceCode cell-code" id="cb16"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a>pesos_restantes <span class="ot">&lt;-</span> dados<span class="sc">$</span>peso_rn[<span class="sc">-</span>index_aleatorio]</span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
 </div>
 <ul>
 <li>Colocar os pesos_restantes em ordem crescente:</li>
 </ul>
 <div class="cell">
+<details class="code-fold">
+<summary>Mostrar código-fonte</summary>
 <div class="sourceCode cell-code" id="cb17"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a>restantes_ordenados <span class="ot">&lt;-</span> <span class="fu">sort</span>(pesos_restantes)</span>
 <span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>(restantes_ordenados)</span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
 <div class="cell-output cell-output-stdout">
 <pre><code>  [1] 2170 2300 2309 2310 2405 2480 2485 2570 2590 2590 2640 2650 2650 2650 2680
  [16] 2680 2705 2710 2725 2730 2750 2770 2770 2775 2775 2775 2780 2780 2795 2795
@@ -656,8 +692,11 @@ Tabela&nbsp;6.1: Peso de 30 recém-nascidos de partos consecutivos
 <li>Cálculo da mediana com os valores restantes ordenados. O valor central entre 1 e 199 é o 100º valor:</li>
 </ul>
 <div class="cell">
+<details class="code-fold">
+<summary>Mostrar código-fonte</summary>
 <div class="sourceCode cell-code" id="cb19"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a>mediana <span class="ot">&lt;-</span> restantes_ordenados[<span class="dv">100</span>]</span>
 <span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a>mediana</span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] 3200</code></pre>
 </div>
@@ -665,7 +704,10 @@ Tabela&nbsp;6.1: Peso de 30 recém-nascidos de partos consecutivos
 <p>Imaginem que sempre que se for calcular a mediana houvesse necessidade de se proceder como realizado acima. Seria tedioso, quase um caos! Entretanto, usando o R, a situação fica bem mais agradável e intuitiva. O R facilita esse trabalho, fornecendo a função <code>median()</code>.</p>
 <p>Como exemplo, será usada a variável <code>apgar1</code> já incluída no dataframe <code>dados</code>. Como o Apgar é um escore <span class="citation" data-cites="american2006apgar">(<a href="#ref-american2006apgar" role="doc-biblioref">1</a>)</span>, a medida resumidora mais adequada, realmente, é a mediana.</p>
 <div class="cell">
+<details class="code-fold">
+<summary>Mostrar código-fonte</summary>
 <div class="sourceCode cell-code" id="cb21"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a><span class="fu">median</span> (dados<span class="sc">$</span>apgar1, <span class="at">na.rm =</span> <span class="cn">TRUE</span>)</span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] 8</code></pre>
 </div>
@@ -683,7 +725,10 @@ Exercício
 <p>Calcular a mediana dos valores <code>dados$peso_rn.</code></p>
 <p><u>Resposta</u></p>
 <div class="cell">
+<details class="code-fold">
+<summary>Mostrar código-fonte</summary>
 <div class="sourceCode cell-code" id="cb23"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a><span class="fu">median</span>(dados<span class="sc">$</span>peso_rn, <span class="at">na.rm=</span><span class="cn">TRUE</span>)</span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] 3200</code></pre>
 </div>
@@ -696,12 +741,15 @@ Exercício
 <p>Moda (Mo) é o valor que ocorre com maior frequência em um conjunto de dados. O <em>R</em> não possui uma função nativa e direta para calcular a moda como tem para a média (<code>mean()</code>) e a mediana (<code>median()</code>). Isso acontece porque a moda pode não ser única em um conjunto de dados (podem existir múltiplos valores com a mesma frequência máxima) ou pode nem existir (se todos os valores ocorrerem apenas uma vez). É a medida de tendência central com o menor nível de sofisticação estatística. No entanto, pode-se facilmente criar uma função própria para calcular a moda ou usar pacotes que oferecem essa funcionalidade, como o <code>DescTools</code> que oferece uma função chamada <code>Mode()</code>. Aqui estão algumas maneiras de calcular a moda em R:</p>
 <p><strong>Função personalizada</strong></p>
 <div class="cell">
+<details class="code-fold">
+<summary>Mostrar código-fonte</summary>
 <div class="sourceCode cell-code" id="cb25"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a>moda <span class="ot">&lt;-</span> <span class="cf">function</span>(v) {</span>
 <span id="cb25-2"><a href="#cb25-2" aria-hidden="true" tabindex="-1"></a>  freq_tab <span class="ot">&lt;-</span> <span class="fu">table</span>(v)</span>
 <span id="cb25-3"><a href="#cb25-3" aria-hidden="true" tabindex="-1"></a>  max_freq <span class="ot">&lt;-</span> <span class="fu">max</span>(freq_tab)</span>
 <span id="cb25-4"><a href="#cb25-4" aria-hidden="true" tabindex="-1"></a>  moda <span class="ot">&lt;-</span> <span class="fu">names</span>(freq_tab[freq_tab <span class="sc">==</span> max_freq])</span>
 <span id="cb25-5"><a href="#cb25-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">return</span>(moda)</span>
 <span id="cb25-6"><a href="#cb25-6" aria-hidden="true" tabindex="-1"></a>}</span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
 </div>
 <p>Esta função <code>moda()</code>é constituída por:</p>
 <ul>
@@ -712,7 +760,10 @@ Exercício
 </ul>
 <p>Usando a função criada, a moda da variável <code>dados$apgar1</code> é igual a:</p>
 <div class="cell">
+<details class="code-fold">
+<summary>Mostrar código-fonte</summary>
 <div class="sourceCode cell-code" id="cb26"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a><span class="fu">moda</span> (dados<span class="sc">$</span>apgar1) </span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] "9"</code></pre>
 </div>
@@ -720,9 +771,12 @@ Exercício
 <p>A função <code>moda()</code> pode ser salva em seu diretório de trabalho, na pasta das suas funções próprias. Quando necessário ela pode ser acessada, como foi visto na <a href="04-introducaoR.html#sec-funcpropria" class="quarto-xref"><span>Seção 4.4.1</span></a>.</p>
 <p><strong>Função Mode() do pacote DescTools</strong></p>
 <div class="cell">
+<details class="code-fold">
+<summary>Mostrar código-fonte</summary>
 <div class="sourceCode cell-code" id="cb28"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb28-1"><a href="#cb28-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(DescTools)</span>
 <span id="cb28-2"><a href="#cb28-2" aria-hidden="true" tabindex="-1"></a>moda <span class="ot">&lt;-</span> <span class="fu">Mode</span>(dados<span class="sc">$</span>apgar1)</span>
 <span id="cb28-3"><a href="#cb28-3" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>(moda)</span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] 9
 attr(,"freq")
@@ -736,7 +790,10 @@ attr(,"freq")
 <p>Se estes subconjuntos são em número de 100, são denominados de <strong>percentis</strong>; se são em número de 10, são os <strong>decis</strong> e em número de 4, são os <strong>quartis</strong>. A função nativa no R para obter o quantil é <code>quantile()</code>.</p>
 <p>Para determinar os três quartis do peso dos recém-nascidos (<code>dados$peso_rn</code>), usa-se:</p>
 <div class="cell">
+<details class="code-fold">
+<summary>Mostrar código-fonte</summary>
 <div class="sourceCode cell-code" id="cb30"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb30-1"><a href="#cb30-1" aria-hidden="true" tabindex="-1"></a><span class="fu">quantile</span> (dados<span class="sc">$</span>peso_rn, <span class="fu">c</span> (<span class="fl">0.25</span>, <span class="fl">0.50</span>, <span class="fl">0.75</span>))</span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
 <div class="cell-output cell-output-stdout">
 <pre><code>    25%     50%     75% 
 2938.75 3200.00 3496.25 </code></pre>
@@ -750,7 +807,10 @@ attr(,"freq")
 <p>A base R tem como calcular a média aparada acrescentando o argumento <code>trim =</code>, proporção a ser aparada. Se for aparado 20%, usa-se <code>trim = 0.2</code>. Isto significa que serão removidos 20% dos dados dos dois extremos. No caso da amostra de 200 recém-nascidos, serão removidos 40 valores mais baixos e 40 valores mais altos, passando a amostra a ter 120 valores, e a média aparada será a média destes 120 valores.</p>
 <p>O comando para obter a média aparada é:</p>
 <div class="cell">
+<details class="code-fold">
+<summary>Mostrar código-fonte</summary>
 <div class="sourceCode cell-code" id="cb32"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb32-1"><a href="#cb32-1" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(<span class="fu">mean</span> (dados<span class="sc">$</span>peso_rn, <span class="at">na.rm =</span> <span class="cn">TRUE</span>, <span class="at">trim =</span> <span class="fl">0.20</span>), <span class="dv">1</span>)</span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] 3216.7</code></pre>
 </div>
@@ -764,7 +824,10 @@ attr(,"freq")
 <p>A amplitude de um grupo de medições é definida como a diferença entre a maior observação e a menor.<br>
 No conjunto de dados dos pesos dos recém-nascidos, a amplitude pode ser obtida, no <em>R</em>, com a função <code>range()</code>, que retorna o valor mínimo e o máximo.</p>
 <div class="cell">
+<details class="code-fold">
+<summary>Mostrar código-fonte</summary>
 <div class="sourceCode cell-code" id="cb34"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb34-1"><a href="#cb34-1" aria-hidden="true" tabindex="-1"></a><span class="fu">range</span> (dados<span class="sc">$</span>peso_rn, <span class="at">na.rm =</span> <span class="cn">TRUE</span>)</span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] 2170 4535</code></pre>
 </div>
@@ -775,14 +838,20 @@ No conjunto de dados dos pesos dos recém-nascidos, a amplitude pode ser obtida,
 <p>O intervalo interquartil (IIQ), também conhecido como amplitude interquartil (AIQ), é uma medida de dispersão robusta análoga a uma <em>amplitude aparada</em>: assim como a média aparada exclui os valores mais extremos antes de calcular a média, o IIQ exclui os 25% de valores mais baixos e os 25% mais altos antes de medir a dispersão dos valores restantes. É simplesmente a diferença entre o terceiro e o primeiro quartil, ou seja, a diferença entre o percentil 75 e o percentil 25. Considere a variável escolaridade (<code>dados$anos_est</code>), anos de estudos completos.</p>
 <p>Os percentis 25 e 75 são obtidos, usando a função <code>quantile()</code>, vista acima, ou com a função <code>summary()</code>, que retorna os valores mínimo, primeiro quartil, mediana, média, terceiro quartil e máximo.</p>
 <div class="cell">
+<details class="code-fold">
+<summary>Mostrar código-fonte</summary>
 <div class="sourceCode cell-code" id="cb36"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb36-1"><a href="#cb36-1" aria-hidden="true" tabindex="-1"></a><span class="fu">quantile</span> (dados<span class="sc">$</span>anos_est, <span class="fu">c</span>(<span class="fl">0.25</span>,<span class="fl">0.75</span>))</span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
 <div class="cell-output cell-output-stdout">
 <pre><code>25% 75% 
   6  10 </code></pre>
 </div>
 </div>
 <div class="cell">
+<details class="code-fold">
+<summary>Mostrar código-fonte</summary>
 <div class="sourceCode cell-code" id="cb38"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb38-1"><a href="#cb38-1" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(dados<span class="sc">$</span>anos_est)</span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
 <div class="cell-output cell-output-stdout">
 <pre><code>   Min. 1st Qu.  Median    Mean 3rd Qu.    Max. 
    0.00    6.00    8.00    7.61   10.00   17.00 </code></pre>
@@ -794,7 +863,10 @@ No conjunto de dados dos pesos dos recém-nascidos, a amplitude pode ser obtida,
 <strong>na.rm</strong> <span class="math inline">\(\to\)</span> Este assume um valor lógico, TRUE ou FALSE, indicando se os valores ausentes devem ser removidos ou não;<br>
 <strong>type</strong> <span class="math inline">\(\to\)</span> Representa um número inteiro selecionando um dos muitos algoritmos de quantil. Este é um parâmetro opcional.</p>
 <div class="cell">
+<details class="code-fold">
+<summary>Mostrar código-fonte</summary>
 <div class="sourceCode cell-code" id="cb40"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb40-1"><a href="#cb40-1" aria-hidden="true" tabindex="-1"></a><span class="fu">IQR</span>(dados<span class="sc">$</span>anos_est, <span class="at">na.rm =</span> <span class="cn">TRUE</span>)</span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] 4</code></pre>
 </div>
@@ -824,21 +896,30 @@ Graus de liberdade
 <p>No <em>R</em> existem embutidas as funções <code>sd()</code> e <code>var()</code>que facilmente calculam essas medidas de dispersão.</p>
 <p>Usando a variável <code>dados$peso_rn</code>, tem-se:</p>
 <div class="cell">
+<details class="code-fold">
+<summary>Mostrar código-fonte</summary>
 <div class="sourceCode cell-code" id="cb42"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb42-1"><a href="#cb42-1" aria-hidden="true" tabindex="-1"></a><span class="fu">var</span>(dados<span class="sc">$</span>peso_rn, <span class="at">na.rm =</span><span class="cn">TRUE</span>)</span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] 169623.2</code></pre>
 </div>
 </div>
 <p>O desvio padrão é a raiz quadrada da variância: <span class="math display">\[s = \sqrt{s^2}\]</span></p>
 <div class="cell">
+<details class="code-fold">
+<summary>Mostrar código-fonte</summary>
 <div class="sourceCode cell-code" id="cb44"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb44-1"><a href="#cb44-1" aria-hidden="true" tabindex="-1"></a><span class="fu">sqrt</span> (<span class="fu">var</span>(dados<span class="sc">$</span>peso_rn))</span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] 411.8534</code></pre>
 </div>
 </div>
 <p>Ou, usando a função <code>sd()</code> e arredondando para 1 dígito decimal:</p>
 <div class="cell">
+<details class="code-fold">
+<summary>Mostrar código-fonte</summary>
 <div class="sourceCode cell-code" id="cb46"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb46-1"><a href="#cb46-1" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(<span class="fu">sd</span> (dados<span class="sc">$</span>peso_rn, <span class="at">na.rm =</span> <span class="cn">TRUE</span>), <span class="dv">1</span>)</span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] 411.9</code></pre>
 </div>
@@ -867,20 +948,29 @@ Figura&nbsp;6.1: Dispersão dos dados em torno da média.
 <p>Multiplicando o valor da equação por 100 tem-se o CV percentual. O <em>R</em> não possui uma função específica para calcular o CV.</p>
 <p>Foi criada uma função específica para isso, já multiplicada por 100 (ver <a href="04-introducaoR.html#sec-funcpropria" class="quarto-xref"><span>Seção 4.4.1</span></a>). Será repetida aqui a função para facilitar a visualização:</p>
 <div class="cell">
+<details class="code-fold">
+<summary>Mostrar código-fonte</summary>
 <div class="sourceCode cell-code" id="cb48"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb48-1"><a href="#cb48-1" aria-hidden="true" tabindex="-1"></a>coefVar <span class="ot">&lt;-</span> <span class="cf">function</span> (x) {</span>
 <span id="cb48-2"><a href="#cb48-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">return</span> (<span class="fu">sd</span>(x, <span class="at">na.rm=</span><span class="cn">TRUE</span>) <span class="sc">/</span> <span class="fu">mean</span>(x, <span class="at">na.rm=</span><span class="cn">TRUE</span>)<span class="sc">*</span><span class="dv">100</span>)</span>
 <span id="cb48-3"><a href="#cb48-3" aria-hidden="true" tabindex="-1"></a>}</span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
 </div>
 <p>Portanto, o CV da variável <code>dados$peso_rn</code> é igual a:</p>
 <div class="cell">
+<details class="code-fold">
+<summary>Mostrar código-fonte</summary>
 <div class="sourceCode cell-code" id="cb49"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb49-1"><a href="#cb49-1" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(<span class="fu">coefVar</span>(dados<span class="sc">$</span>peso_rn), <span class="dv">1</span>)</span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] 12.8</code></pre>
 </div>
 </div>
 <p>Usando outra variável do banco de dados, por exemplo, <code>dados$idade_mae</code>, o CV será igual a:</p>
 <div class="cell">
+<details class="code-fold">
+<summary>Mostrar código-fonte</summary>
 <div class="sourceCode cell-code" id="cb51"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb51-1"><a href="#cb51-1" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(<span class="fu">coefVar</span>(dados<span class="sc">$</span>idade_mae), <span class="dv">1</span>)</span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] 25.4</code></pre>
 </div>

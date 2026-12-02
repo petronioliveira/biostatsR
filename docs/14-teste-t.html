@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html xmlns="http://www.w3.org/1999/xhtml" lang="pt" xml:lang="pt"><head>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="pt-BR" xml:lang="pt-BR"><head>
 
 <meta charset="utf-8">
 <meta name="generator" content="quarto-1.7.33">
@@ -95,7 +95,7 @@ div.csl-indent {
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-ea385d0e468b0dd5ea5bf0780b1290d9.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-364982630eef5352dd1537128a8ed5cb.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-806c95bdecf85540f7beab145150c922.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -285,7 +285,7 @@ window.Quarto = {
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true">
- <span class="menu-text">Módulo IV: Probabilidades e Distribuições</span></a>
+ <span class="menu-text">Parte IV - Probabilidades e Distribuições</span></a>
           <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true" aria-label="Alternar seção">
             <i class="bi bi-chevron-right ms-2"></i>
           </a> 
@@ -314,7 +314,7 @@ window.Quarto = {
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true">
- <span class="menu-text">Módulo V: Inferência Estatística</span></a>
+ <span class="menu-text">Parte V - Inferência Estatística</span></a>
           <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true" aria-label="Alternar seção">
             <i class="bi bi-chevron-right ms-2"></i>
           </a> 
@@ -436,6 +436,12 @@ window.Quarto = {
  <span class="menu-text"><span class="chapter-number">23</span>&nbsp; <span class="chapter-title">Análise de Sobrevida</span></span></a>
   </div>
 </li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./24-reg_log_bin.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">24</span>&nbsp; <span class="chapter-title">Regressão Logística Binária</span></span></a>
+  </div>
+</li>
       </ul>
   </li>
     </ul>
@@ -476,7 +482,7 @@ window.Quarto = {
 
 <header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./14-teste-t.html">Parte VI - Testes Paramétricos</a></li><li class="breadcrumb-item"><a href="./14-teste-t.html"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Comparação entre duas médias</span></a></li></ol></nav>
 <div class="quarto-title">
-<div class="quarto-title-block"><div><h1 class="title"><span id="sec-testet" class="quarto-section-identifier"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Comparação entre duas médias</span></span></h1><button type="button" class="btn code-tools-button" id="quarto-code-tools-source"><i class="bi"></i> Código</button></div></div>
+<div class="quarto-title-block"><div><h1 class="title"><span id="sec-testet" class="quarto-section-identifier"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Comparação entre duas médias</span></span></h1><button type="button" class="btn code-tools-button dropdown-toggle" id="quarto-code-tools-menu" data-bs-toggle="dropdown" aria-expanded="false"><i class="bi"></i> Código</button><ul class="dropdown-menu dropdown-menu-end" aria-labelelledby="quarto-code-tools-menu"><li><a id="quarto-show-all-code" class="dropdown-item" href="javascript:void(0)" role="button">Mostrar o código</a></li><li><a id="quarto-hide-all-code" class="dropdown-item" href="javascript:void(0)" role="button">Esconder o código</a></li><li><hr class="dropdown-divider"></li><li><a id="quarto-view-source" class="dropdown-item" href="javascript:void(0)" role="button">Ver o código fonte</a></li></ul></div></div>
 </div>
 
 
@@ -496,6 +502,8 @@ window.Quarto = {
 <section id="pacotes-necessários-para-este-capítulo" class="level2" data-number="14.1">
 <h2 data-number="14.1" class="anchored" data-anchor-id="pacotes-necessários-para-este-capítulo"><span class="header-section-number">14.1</span> Pacotes necessários para este capítulo</h2>
 <div class="cell">
+<details class="code-fold">
+<summary>Mostrar código-fonte</summary>
 <div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span>(<span class="sc">!</span><span class="fu">require</span>(<span class="st">"pacman"</span>)) {<span class="fu">install.packages</span>(<span class="st">"pacman"</span>)}</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>pacman<span class="sc">::</span><span class="fu">p_load</span>(car, </span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>               effectsize, </span>
@@ -508,6 +516,7 @@ window.Quarto = {
 <span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>               scales,</span>
 <span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>               rstatix, </span>
 <span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>               tidyverse)</span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
 </div>
 </section>
 <section id="teste-t-para-amostras-independentes" class="level2 page-columns page-full" data-number="14.2">
@@ -525,9 +534,12 @@ window.Quarto = {
 <p>Os dados serão lidos com a função <code>read_excel()</code>, incluída no pacote <code>readxl</code>, e serão designados a um objeto <code>dados</code>.<br>
 A seguir, para exibir a estrutura interna do objeto, será usada a função <code>str()</code>:</p>
 <div class="cell">
+<details class="code-fold">
+<summary>Mostrar código-fonte</summary>
 <div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>dados <span class="ot">&lt;-</span> readxl<span class="sc">::</span><span class="fu">read_excel</span>(<span class="st">"dados/dadosNotas.xlsx"</span>) </span>
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>  </span>
 <span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="fu">str</span>(dados)</span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
 <div class="cell-output cell-output-stdout">
 <pre><code>tibble [40 × 2] (S3: tbl_df/tbl/data.frame)
  $ notas: num [1:40] 63.1 76.3 57.7 66.9 73.1 70.3 63.6 75.7 73.5 83 ...
@@ -536,12 +548,15 @@ A seguir, para exibir a estrutura interna do objeto, será usada a função <cod
 </div>
 <p>O conjunto de dados é um <code>tibble</code> que contém uma variável numérica <code>notas</code> com 40 observações e uma variável <code>sexo</code> também com 40 observações. O R leu esta variável como numérica, mas ela é uma variável categórica e deve ser transformada em fator, usando a função <code>mutate()</code> do pacote <code>dplyr</code>.</p>
 <div class="cell">
+<details class="code-fold">
+<summary>Mostrar código-fonte</summary>
 <div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>dados <span class="ot">&lt;-</span> dados <span class="sc">|&gt;</span> </span>
 <span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">sexo =</span> <span class="fu">factor</span>(sexo,</span>
 <span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>                       <span class="at">levels =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">2</span>),</span>
 <span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>                       <span class="at">labels =</span> <span class="fu">c</span>(<span class="st">"Masculino"</span>, <span class="st">"Feminino"</span>)))</span>
 <span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a><span class="fu">str</span>(dados)</span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
 <div class="cell-output cell-output-stdout">
 <pre><code>tibble [40 × 2] (S3: tbl_df/tbl/data.frame)
  $ notas: num [1:40] 63.1 76.3 57.7 66.9 73.1 70.3 63.6 75.7 73.5 83 ...
@@ -554,6 +569,8 @@ A seguir, para exibir a estrutura interna do objeto, será usada a função <cod
 <h4 data-number="14.2.1.2" class="anchored" data-anchor-id="exploração-e-resumo-dos-dados"><span class="header-section-number">14.2.1.2</span> Exploração e resumo dos dados</h4>
 <p>Serão calculadas algumas métricas descritivas para melhor explorar os dados. Para isso, as notas dos alunos serão divididas em dois grupo, de acordo com o sexo. Essa ação será realizada pela função de agrupamento <code>group_by()</code> e pela função resumidora <code>summarise</code>, ambas do pacote <code>dplyr</code>. O objeto <code>resumo</code> receberá os resultados:</p>
 <div class="cell">
+<details class="code-fold">
+<summary>Mostrar código-fonte</summary>
 <div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>resumo <span class="ot">&lt;-</span> dados <span class="sc">|&gt;</span> </span>
 <span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>  dplyr<span class="sc">::</span><span class="fu">group_by</span>(sexo) <span class="sc">|&gt;</span> </span>
 <span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>  dplyr<span class="sc">::</span> <span class="fu">summarise</span>(<span class="at">n =</span> <span class="fu">n</span>(),</span>
@@ -564,6 +581,7 @@ A seguir, para exibir a estrutura interna do objeto, será usada a função <cod
 <span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a>                    <span class="at">Q3 =</span> <span class="fu">quantile</span>(notas, <span class="fl">0.75</span>, <span class="at">na.rm =</span> <span class="cn">TRUE</span>),</span>
 <span id="cb6-9"><a href="#cb6-9" aria-hidden="true" tabindex="-1"></a>                    <span class="at">me =</span> <span class="fl">1.96</span> <span class="sc">*</span> dp<span class="sc">/</span><span class="fu">sqrt</span>(n)) </span>
 <span id="cb6-10"><a href="#cb6-10" aria-hidden="true" tabindex="-1"></a>resumo</span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
 <div class="cell-output cell-output-stdout">
 <pre><code># A tibble: 2 × 8
   sexo          n media    dp mediana    Q1    Q3    me
@@ -574,7 +592,10 @@ A seguir, para exibir a estrutura interna do objeto, será usada a função <cod
 </div>
 <p>Uma outra maneira de obter um resumo dos dados é usar a função nativa <code>summary()</code>:</p>
 <div class="cell">
+<details class="code-fold">
+<summary>Mostrar código-fonte</summary>
 <div class="sourceCode cell-code" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(dados)</span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
 <div class="cell-output cell-output-stdout">
 <pre><code>     notas              sexo   
  Min.   :46.30   Masculino:20  
@@ -589,6 +610,8 @@ A seguir, para exibir a estrutura interna do objeto, será usada a função <cod
 <p>A saída informa que a média das notas das mulheres é 68.4, bem acima das notas dos homens, mostrando uma diferença nos escores de 8.5. Parece que o desempenho das mulheres em Bioestatística é melhor do que o dos homens!</p>
 <p>Além do resumo numérico, é interessante construir um gráfico do tipo <code>boxplot</code> (<a href="#fig-bxpnotas" class="quarto-xref">Figura&nbsp;<span>14.1</span></a>), usando o pacote <code>ggplot2</code> (veja <a href="08-graficos.html#sec-ggplot2" class="quarto-xref"><span>Seção 8.3</span></a>) para observar a distribuição dos dados:</p>
 <div class="cell" data-layout-align="center">
+<details class="code-fold">
+<summary>Mostrar código-fonte</summary>
 <div class="sourceCode cell-code" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>ggplot2<span class="sc">::</span><span class="fu">ggplot</span>(<span class="at">data =</span> dados, <span class="fu">aes</span>(<span class="at">x =</span> sexo, </span>
 <span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>                                  <span class="at">y =</span> notas, </span>
 <span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>                                  <span class="at">fill =</span> sexo)) <span class="sc">+</span> </span>
@@ -600,6 +623,7 @@ A seguir, para exibir a estrutura interna do objeto, será usada a função <cod
 <span id="cb10-9"><a href="#cb10-9" aria-hidden="true" tabindex="-1"></a>        <span class="at">y =</span> <span class="st">"Notas"</span>) <span class="sc">+</span> </span>
 <span id="cb10-10"><a href="#cb10-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_classic</span>(<span class="at">base_size =</span> <span class="dv">13</span>) <span class="sc">+</span> </span>
 <span id="cb10-11"><a href="#cb10-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme</span>(<span class="at">legend.position=</span><span class="st">"none"</span>)</span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
 <div class="cell-output-display">
 <div id="fig-bxpnotas" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center">
 <figure class="quarto-float quarto-float-fig figure">
@@ -627,20 +651,26 @@ Figura&nbsp;14.1: Boxplot dos dados
 <p>O nível significância escolhido, <span class="math inline">\(\alpha\)</span>, é igual a <code>0.05</code>. A distribuição <em>t</em> é dependente dos graus de liberdade, dados por:</p>
 <p>No exemplo,</p>
 <div class="cell">
+<details class="code-fold">
+<summary>Mostrar código-fonte</summary>
 <div class="sourceCode cell-code" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>n1 <span class="ot">&lt;-</span> resumo<span class="sc">$</span>n[<span class="dv">1</span>]</span>
 <span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>n2 <span class="ot">&lt;-</span> resumo<span class="sc">$</span>n[<span class="dv">2</span>]</span>
 <span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a>gl <span class="ot">&lt;-</span> n1 <span class="sc">+</span> n2 <span class="sc">-</span> <span class="dv">2</span></span>
 <span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a>gl</span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] 38</code></pre>
 </div>
 </div>
 <p>Para um <span class="math inline">\(\alpha = 0,05\)</span>, o valor crítico de <em>t</em> para gl =38 para uma hipótese alternativa bicaudal é obtido com a função <code>qt (p, df)</code>, onde <span class="math inline">\(df = gl\)</span> e <span class="math inline">\(p = 1 - \alpha/2\)</span></p>
 <div class="cell">
+<details class="code-fold">
+<summary>Mostrar código-fonte</summary>
 <div class="sourceCode cell-code" id="cb13"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a>alpha <span class="ot">&lt;-</span> <span class="fl">0.05</span></span>
 <span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a>p <span class="ot">&lt;-</span> <span class="dv">1</span> <span class="sc">-</span> alpha<span class="sc">/</span><span class="dv">2</span></span>
 <span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a>tc <span class="ot">&lt;-</span> <span class="fu">round</span> (<span class="fu">qt</span>((<span class="dv">1</span><span class="sc">-</span>alpha<span class="sc">/</span><span class="dv">2</span>), gl), <span class="dv">3</span>)</span>
 <span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a>tc</span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] 2.024</code></pre>
 </div>
@@ -688,12 +718,15 @@ Figura&nbsp;14.1: Boxplot dos dados
 <p>Uma boa parte dos procedimentos estatísticos são testes paramétricos <a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a> com base na distribuição normal. Ou seja, se assume que a distribuição dos dados segue o modelo da distribuição normal. Se essa suposição não for atendida, a lógica por trás do teste de hipóteses pode ser violada.</p>
 <div class="no-row-height column-margin column-container"><div id="fn1"><p><sup>1</sup>&nbsp;Testes paramétricos são testes estatísticos que se baseiam nos padrões da distribuição populacional da variável em estudo, por exemplo, a distribuição normal é descrita por dois parâmetros – média e desvio padrão – que são suficientes para se conhecer as probabilidades. Os testes que não requerem a especificação da forma de distribuição da população, ou seja, têm <strong>distribuição livre</strong>, são denominados de não paramétricos.</p></div><div id="fn2"><p><sup>2</sup>&nbsp;Veja também a <a href="10-assimetria.html#sec-qqplot" class="quarto-xref"><span>Seção 10.3.1.2</span></a>.</p></div></div><p>Pode-se verificar a normalidade de maneira visual, observando o comportamento dos dados através de gráficos como o próprio boxplot (<a href="#fig-bxpnotas" class="quarto-xref">Figura&nbsp;<span>14.1</span></a>), onde se observa que as medianas dos boxplots se encontra praticamente no centro das caixas. Outra forma, é o <em>gráfico Q-Q</em> (<a href="#fig-qqnotas" class="quarto-xref">Figura&nbsp;<span>14.2</span></a>). O <em>gráfico QQ</em> (ou gráfico quantil-quantil) desenha a correlação entre uma determinada amostra e a distribuição normal. Uma linha de referência de 45 graus também é plotada. Um gráfico Q-Q é um gráfico de dispersão criado plotando dois conjuntos de quantis um contra o outro. Se ambos os conjuntos de quantis vierem da mesma distribuição, observa-se os pontos formando uma linha aproximadamente reta. Se os valores caírem na diagonal do gráfico, a variável é normalmente distribuída. Os desvios da diagonal mostram desvios da normalidade. Para desenhar um gráfico Q-Q pode ser usado a função <code>ggqqplot ()</code><a href="#fn2" class="footnote-ref" id="fnref2" role="doc-noteref"><sup>2</sup></a> do pacote <code>ggpubr</code>(<span class="citation" data-cites="kassambara2022ggpubr">(<a href="#ref-kassambara2022ggpubr" role="doc-biblioref">3</a>)</span>) que produz um gráfico QQ normal com uma linha de referência, acompanhada de área sombreada, correspondente ao IC95%.</p>
 <div class="cell" data-layout-align="center">
+<details class="code-fold">
+<summary>Mostrar código-fonte</summary>
 <div class="sourceCode cell-code" id="cb15"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a>ggpubr<span class="sc">::</span><span class="fu">ggqqplot</span>(dados, </span>
 <span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a>                 <span class="at">x =</span> <span class="st">"notas"</span>, </span>
 <span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a>                 <span class="at">color =</span> <span class="st">"sexo"</span>) <span class="sc">+</span></span>
 <span id="cb15-4"><a href="#cb15-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">y =</span> <span class="st">"Notas"</span>,</span>
 <span id="cb15-5"><a href="#cb15-5" aria-hidden="true" tabindex="-1"></a>       <span class="at">x =</span> <span class="st">"Quantis teóricos"</span>) <span class="sc">+</span></span>
 <span id="cb15-6"><a href="#cb15-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_classic</span>(<span class="at">base_size =</span> <span class="dv">13</span>)</span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
 <div class="cell-output-display">
 <div id="fig-qqnotas" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center">
 <figure class="quarto-float quarto-float-fig figure">
@@ -712,10 +745,13 @@ Figura&nbsp;14.2: Gráficos Q-Q
 <p>Esses testes comparam os dados da amostra com um conjunto de valores normalmente distribuídos com a mesma média e desvio padrão. Se o teste não for significativo (<em>p</em> &gt; 0,05), informa-se que a distribuição da amostra não é significativamente diferente de uma distribuição normal. Se, no entanto, o teste for significativo (<em>p</em> <span class="math inline">\(\le\)</span> 0,05), a distribuição em questão será significativamente diferente de uma distribuição normal.</p>
 <p>O método de Shapiro-Wilk é amplamente recomendado para teste de normalidade <span class="citation" data-cites="razali2011power">(<a href="#ref-razali2011power" role="doc-biblioref">4</a>)</span>, <span class="citation" data-cites="ghasemi2012normality">(<a href="#ref-ghasemi2012normality" role="doc-biblioref">5</a>)</span>, <span class="citation" data-cites="yap2011comparisons">(<a href="#ref-yap2011comparisons" role="doc-biblioref">6</a>)</span>.</p>
 <div class="cell">
+<details class="code-fold">
+<summary>Mostrar código-fonte</summary>
 <div class="sourceCode cell-code" id="cb16"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a>sw <span class="ot">&lt;-</span> dados <span class="sc">|&gt;</span> </span>
 <span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a>  dplyr<span class="sc">::</span><span class="fu">group_by</span>(sexo) <span class="sc">|&gt;</span></span>
 <span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a>  rstatix<span class="sc">::</span><span class="fu">shapiro_test</span>(notas)</span>
 <span id="cb16-4"><a href="#cb16-4" aria-hidden="true" tabindex="-1"></a>sw</span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
 <div class="cell-output cell-output-stdout">
 <pre><code># A tibble: 2 × 4
   sexo      variable statistic     p
@@ -736,10 +772,13 @@ Figura&nbsp;14.2: Gráficos Q-Q
 <li><strong>data</strong> <span class="math inline">\(\to\)</span> conjunto de dados para avaliar a <code>formula</code>.</li>
 </ul>
 <div class="cell">
+<details class="code-fold">
+<summary>Mostrar código-fonte</summary>
 <div class="sourceCode cell-code" id="cb18"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a>levene <span class="ot">&lt;-</span> car<span class="sc">::</span><span class="fu">leveneTest</span>(notas<span class="sc">~</span>sexo, </span>
 <span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a>                          <span class="at">center =</span> mean, </span>
 <span id="cb18-3"><a href="#cb18-3" aria-hidden="true" tabindex="-1"></a>                          <span class="at">data =</span> dados)</span>
 <span id="cb18-4"><a href="#cb18-4" aria-hidden="true" tabindex="-1"></a>levene</span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
 <div class="cell-output cell-output-stdout">
 <pre><code>Levene's Test for Homogeneity of Variance (center = mean)
       Df F value Pr(&gt;F)
@@ -750,10 +789,13 @@ group  1  0.4575 0.5029
 <p>A saída do teste de Levene retorna um valor <em>p</em> &gt; 0,05, confirma a impressão visual dos boxplots de que os grupos têm homogeneidade das variâncias, portanto a hipótese nula de igualdade das variâncias não pode ser rejeitada.</p>
 <p>O <code>rstatix</code> também tem uma função para calcular o teste de Levene (<code>?levene_test</code>). Esta função tem a vantagem de ser <em>pipe-friendly</em>. Os resultados são os mesmos porque a função <code>levene_test()</code> do pacote <code>rstatix</code> <span class="citation" data-cites="kassambara2022rstatix">(<a href="#ref-kassambara2022rstatix" role="doc-biblioref">8</a>)</span> é um <em>wrapper</em> em torno da função <code>leveneTest()</code> do pacote <code>car</code>. Ou seja, ela chama internamente a função <code>car::leveneTest()</code>, mas oferece uma interface mais simples.</p>
 <div class="cell">
+<details class="code-fold">
+<summary>Mostrar código-fonte</summary>
 <div class="sourceCode cell-code" id="cb20"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a>teste_levene <span class="ot">&lt;-</span> dados <span class="sc">|&gt;</span> </span>
 <span id="cb20-2"><a href="#cb20-2" aria-hidden="true" tabindex="-1"></a>  rstatix<span class="sc">::</span><span class="fu">levene_test</span>(<span class="at">formula =</span> notas <span class="sc">~</span> sexo, </span>
 <span id="cb20-3"><a href="#cb20-3" aria-hidden="true" tabindex="-1"></a>                       <span class="at">center =</span> <span class="st">"mean"</span>)</span>
 <span id="cb20-4"><a href="#cb20-4" aria-hidden="true" tabindex="-1"></a>teste_levene</span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
 <div class="cell-output cell-output-stdout">
 <pre><code># A tibble: 1 × 4
     df1   df2 statistic     p
@@ -766,10 +808,13 @@ group  1  0.4575 0.5029
 <h4 data-number="14.2.4.3" class="anchored" data-anchor-id="execução-do-teste-t-de-student"><span class="header-section-number">14.2.4.3</span> Execução do teste <em>t</em> de Student</h4>
 <p>Os pressupostos do teste não foram violados, portanto ele pode ser realizado com confiança. Será utilizado a função <code>t_test()</code> do pacote <code>rstatix</code> para calcular o teste <em>t</em>. Ele fornece uma estrutura compatível com operador pipe <code>|&gt;</code> (<em>pipe-friendly</em>) para executar testes <em>t</em> de uma e duas amostras. Para consultar os argumentos, consulte a ajuda do <em>RStudio</em>.</p>
 <div class="cell">
+<details class="code-fold">
+<summary>Mostrar código-fonte</summary>
 <div class="sourceCode cell-code" id="cb22"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a> teste <span class="ot">&lt;-</span> dados <span class="sc">|&gt;</span> rstatix<span class="sc">::</span><span class="fu">t_test</span>(<span class="at">formula =</span> notas <span class="sc">~</span> sexo,</span>
 <span id="cb22-2"><a href="#cb22-2" aria-hidden="true" tabindex="-1"></a>                                    <span class="at">detailed =</span> <span class="cn">TRUE</span>,</span>
 <span id="cb22-3"><a href="#cb22-3" aria-hidden="true" tabindex="-1"></a>                                    <span class="at">var.equal =</span> <span class="cn">TRUE</span>)</span>
 <span id="cb22-4"><a href="#cb22-4" aria-hidden="true" tabindex="-1"></a> <span class="fu">print</span>(teste, <span class="at">n =</span><span class="cn">Inf</span>, <span class="at">width =</span> <span class="cn">Inf</span>)</span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
 <div class="cell-output cell-output-stdout">
 <pre><code># A tibble: 1 × 15
   estimate estimate1 estimate2 .y.   group1    group2      n1    n2 statistic
@@ -783,8 +828,11 @@ group  1  0.4575 0.5029
 <p>A saída retorna a estimativa da diferença média (-8.51), as estimativas das médias dos grupos (arredondadas), a estatística do teste (-3.56) o valor p (0.0010203), graus de liberdade (38)<a href="#fn3" class="footnote-ref" id="fnref3" role="doc-noteref"><sup>3</sup></a> e outras métricas. Foram colocados, na função <code>print()</code>, os argumentos <code>n = Inf</code> e <code>width = Inf</code> para evitar que a saída seja truncada e abreviada.</p>
 <div class="no-row-height column-margin column-container"><div id="fn3"><p><sup>3</sup>&nbsp;Se as variâncias forem diferentes (<code>var.equal = FALSE</code>), o teste calcula os graus de liberdade pela fórmula de Welch, bem mais complicada.</p></div></div><p>Também é possível ver os resultados do teste <em>t</em> , usando o objeto <code>teste</code> que os recebeu. Por exemplo, os limites inferior (<code>conf.low</code>) e superior (<code>conf.high</code>) do intervalo de confiança de 95% da estimativa da diferença entre as médias.</p>
 <div class="cell">
+<details class="code-fold">
+<summary>Mostrar código-fonte</summary>
 <div class="sourceCode cell-code" id="cb24"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a>IC95 <span class="ot">&lt;-</span> <span class="fu">round</span>(<span class="fu">c</span>(teste<span class="sc">$</span>conf.low, teste<span class="sc">$</span>conf.high),<span class="dv">3</span>)</span>
 <span id="cb24-2"><a href="#cb24-2" aria-hidden="true" tabindex="-1"></a>IC95</span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] -13.359  -3.671</code></pre>
 </div>
@@ -805,8 +853,11 @@ group  1  0.4575 0.5029
 <p><span class="math display">\[s_o =\sqrt \frac{(n_1 - 1)s_1^2 + (n_2 -1)s_2^2}{n_1 + n_2 - 2}\]</span></p>
 <p>Voltando ao exemplo das notas dos alunos de Bioestatística, o <em>d</em> de Cohen pode ser calculado, usando a função <code>cohens_d()</code> do pacote <code>effectsize</code> <span class="citation" data-cites="shachar2020effectsize">(<a href="#ref-shachar2020effectsize" role="doc-biblioref">11</a>)</span>:</p>
 <div class="cell">
+<details class="code-fold">
+<summary>Mostrar código-fonte</summary>
 <div class="sourceCode cell-code" id="cb26"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a>d <span class="ot">&lt;-</span> effectsize<span class="sc">::</span><span class="fu">cohens_d</span>(notas <span class="sc">~</span> sexo, <span class="at">data =</span> dados, <span class="at">paired =</span> F)</span>
 <span id="cb26-2"><a href="#cb26-2" aria-hidden="true" tabindex="-1"></a>d</span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
 <div class="cell-output cell-output-stdout">
 <pre><code>Cohen's d |         95% CI
 --------------------------
@@ -833,7 +884,10 @@ Tabela&nbsp;14.1: Tamanho do Efeito
 <p>Assim, as notas dos alunos diferem significativamente (<em>p</em> = 0.0010203) de acordo com o sexo, sendo que as mulheres têm notas mais altas do que os homens e a magnitude dessa diferença é grande (d = -1.13, 0.95, -1.79, -0.45). O sinal fica negativo porque a média das mulheres (segundo grupo) é mais alta que a dos homens. A interpretação do efeito usa |d|, não o sinal.</p>
 <p>A função <code>interpret_cohens_d()</code> do pacote <code>effectsize</code> permite ver direto a interpretação da magnitude do efeito:</p>
 <div class="cell">
+<details class="code-fold">
+<summary>Mostrar código-fonte</summary>
 <div class="sourceCode cell-code" id="cb28"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb28-1"><a href="#cb28-1" aria-hidden="true" tabindex="-1"></a>effectsize<span class="sc">::</span><span class="fu">interpret_cohens_d</span>(d, <span class="at">rules =</span> <span class="st">"cohen1988"</span>)</span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
 <div class="cell-output cell-output-stdout">
 <pre><code>Cohen's d |         95% CI | Interpretation
 -------------------------------------------
@@ -859,7 +913,10 @@ Tabela&nbsp;14.2: Tamanho do Efeito
 </div>
 </div>
 <div class="cell">
+<details class="code-fold">
+<summary>Mostrar código-fonte</summary>
 <div class="sourceCode cell-code" id="cb30"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb30-1"><a href="#cb30-1" aria-hidden="true" tabindex="-1"></a>effectsize<span class="sc">::</span><span class="fu">interpret_cohens_d</span>(d, <span class="at">rules =</span> <span class="st">"sawilowsky2009"</span>)</span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
 <div class="cell-output cell-output-stdout">
 <pre><code>Cohen's d |         95% CI | Interpretation
 -------------------------------------------
@@ -878,11 +935,17 @@ Tabela&nbsp;14.2: Tamanho do Efeito
 <p>Onde J é o fator de correção do d de Cohens e é igual a</p>
 <p><span class="math display">\[J = 1 \ - \ \frac{3}{4(n_{1}+n_{2})-9} \]</span></p>
 <div class="cell">
+<details class="code-fold">
+<summary>Mostrar código-fonte</summary>
 <div class="sourceCode cell-code" id="cb32"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb32-1"><a href="#cb32-1" aria-hidden="true" tabindex="-1"></a>g <span class="ot">&lt;-</span> effectsize<span class="sc">::</span><span class="fu">hedges_g</span>(notas <span class="sc">~</span> sexo, <span class="at">data =</span> dados, <span class="at">paired =</span> F)</span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
 </div>
 <p>Que pode ser interpretado tanto pelas regras de <code>cohen1988</code> como pela de <code>sawilowsky2009</code>, usando a função <code>interpret_cohens_g()</code>:</p>
 <div class="cell">
+<details class="code-fold">
+<summary>Mostrar código-fonte</summary>
 <div class="sourceCode cell-code" id="cb33"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb33-1"><a href="#cb33-1" aria-hidden="true" tabindex="-1"></a>effectsize<span class="sc">::</span><span class="fu">interpret_hedges_g</span>(g, <span class="at">rules =</span> <span class="st">"sawilowsky2009"</span>)</span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
 <div class="cell-output cell-output-stdout">
 <pre><code>Hedges' g |         95% CI | Interpretation
 -------------------------------------------
@@ -898,8 +961,11 @@ Tabela&nbsp;14.2: Tamanho do Efeito
 <p>O delta (<span class="math inline">\(\Delta\)</span>) de Glass deve ser usado quando as variâncias entre os grupos são muito diferentes (heterogêneas). É mais robusto que os outros dois quando a suposição de homogeneidade de variância é violada.<br>
 Divide a diferença das médias pelo desvio-padrão de apenas um dos grupos, geralmente o grupo de controle. Para isso, supõe-se que o desvio padrão deste não é afetado pelos efeitos do tratamento, refletindo melhor o desvio padrão populacional <span class="citation" data-cites="espirito2017calcular">(<a href="#ref-espirito2017calcular" role="doc-biblioref">13</a>)</span>.</p>
 <div class="cell">
+<details class="code-fold">
+<summary>Mostrar código-fonte</summary>
 <div class="sourceCode cell-code" id="cb35"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb35-1"><a href="#cb35-1" aria-hidden="true" tabindex="-1"></a>delta <span class="ot">&lt;-</span> effectsize<span class="sc">::</span><span class="fu">glass_delta</span>(notas <span class="sc">~</span> sexo, <span class="at">data =</span> dados)</span>
 <span id="cb35-2"><a href="#cb35-2" aria-hidden="true" tabindex="-1"></a>delta</span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
 <div class="cell-output cell-output-stdout">
 <pre><code>Glass' delta (adj.) |         95% CI
 ------------------------------------
@@ -908,7 +974,10 @@ Divide a diferença das médias pelo desvio-padrão de apenas um dos grupos, ger
 </div>
 <p>Pode ser interpretado como feito com o g de Hedges, usando a mesma função com a interpretação de <code>sawilowsky2009</code>:</p>
 <div class="cell">
+<details class="code-fold">
+<summary>Mostrar código-fonte</summary>
 <div class="sourceCode cell-code" id="cb37"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb37-1"><a href="#cb37-1" aria-hidden="true" tabindex="-1"></a>effectsize<span class="sc">::</span><span class="fu">interpret_glass_delta</span>(<span class="sc">-</span><span class="fl">1.05</span>, <span class="at">rules =</span> <span class="st">"sawilowsky2009"</span>)</span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] "large"
 (Rules: sawilowsky2009)</code></pre>
@@ -926,6 +995,8 @@ Divide a diferença das médias pelo desvio-padrão de apenas um dos grupos, ger
 <li>Construir dois boxplots, usando o <code>ggplot2</code> com cores do <em>New England Journal of Medicine</em> (NEJM), do pacote <code>ggsci</code> . Atribuir a um objeto <code>bp</code>:</li>
 </ol>
 <div class="cell">
+<details class="code-fold">
+<summary>Mostrar código-fonte</summary>
 <div class="sourceCode cell-code" id="cb39"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb39-1"><a href="#cb39-1" aria-hidden="true" tabindex="-1"></a>bp <span class="ot">&lt;-</span> <span class="fu">ggplot</span>(dados, <span class="fu">aes</span>(<span class="at">x=</span>sexo, <span class="at">y=</span>notas)) <span class="sc">+</span></span>
 <span id="cb39-2"><a href="#cb39-2" aria-hidden="true" tabindex="-1"></a>    <span class="fu">geom_errorbar</span>(<span class="at">stat =</span> <span class="st">"boxplot"</span>, <span class="at">width =</span> <span class="fl">0.1</span>)<span class="sc">+</span></span>
 <span id="cb39-3"><a href="#cb39-3" aria-hidden="true" tabindex="-1"></a>    <span class="fu">geom_boxplot</span>(<span class="fu">aes</span>(<span class="at">fill =</span> sexo),</span>
@@ -933,11 +1004,14 @@ Divide a diferença das médias pelo desvio-padrão de apenas um dos grupos, ger
 <span id="cb39-5"><a href="#cb39-5" aria-hidden="true" tabindex="-1"></a>    <span class="fu">scale_color_nejm</span>() <span class="sc">+</span></span>
 <span id="cb39-6"><a href="#cb39-6" aria-hidden="true" tabindex="-1"></a>    <span class="fu">theme_classic</span>(<span class="at">base_size =</span> <span class="dv">13</span>) <span class="sc">+</span></span>
 <span id="cb39-7"><a href="#cb39-7" aria-hidden="true" tabindex="-1"></a>    <span class="fu">theme</span>(<span class="at">legend.position=</span><span class="st">"none"</span>)</span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
 </div>
 <ol start="2" type="1">
 <li>Adicionar ao boxplot novos rótulos e os testes realizados:</li>
 </ol>
 <div class="cell" data-layout-align="center">
+<details class="code-fold">
+<summary>Mostrar código-fonte</summary>
 <div class="sourceCode cell-code" id="cb40"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb40-1"><a href="#cb40-1" aria-hidden="true" tabindex="-1"></a>bp <span class="sc">+</span></span>
 <span id="cb40-2"><a href="#cb40-2" aria-hidden="true" tabindex="-1"></a> <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Sexo"</span>, </span>
 <span id="cb40-3"><a href="#cb40-3" aria-hidden="true" tabindex="-1"></a>      <span class="at">y =</span> <span class="st">"Notas"</span>, </span>
@@ -947,6 +1021,7 @@ Divide a diferença das médias pelo desvio-padrão de apenas um dos grupos, ger
 <span id="cb40-7"><a href="#cb40-7" aria-hidden="true" tabindex="-1"></a>                                           <span class="at">detailed =</span> <span class="cn">TRUE</span>,</span>
 <span id="cb40-8"><a href="#cb40-8" aria-hidden="true" tabindex="-1"></a>                                           <span class="at">type =</span> <span class="st">"expression"</span>,</span>
 <span id="cb40-9"><a href="#cb40-9" aria-hidden="true" tabindex="-1"></a>                                           <span class="at">p.col =</span> <span class="st">"p"</span>))</span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
 <div class="cell-output-display">
 <div id="fig-bxpt" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center">
 <figure class="quarto-float quarto-float-fig figure">
@@ -962,6 +1037,8 @@ Figura&nbsp;14.3: Boxplots comparando os dois grupos
 </div>
 <p>Uma alternativa ao boxplot é usar o gráfico dotplot (<a href="#fig-dot" class="quarto-xref">Figura&nbsp;<span>14.4</span></a>), função <code>geom_beeswarm()</code> e uma barra de erro e a significância <a href="#fn4" class="footnote-ref" id="fnref4" role="doc-noteref"><sup>4</sup></a>:</p>
 <div class="no-row-height column-margin column-container"><div id="fn4"><p><sup>4</sup>&nbsp;Se o <em>p</em> for pequeno é convertido para <code>*</code>, <code>**</code>, <code>***</code> em função da ação do argumento <code>map_signif_level = TRUE</code> da função <code>ggsignif()</code> do pacote <code>ggsignif</code>. Para mostrar o valor numérico em vez de asteriscos, trocar para <code>map_signif_level = FALSE</code>. Um asterisco <code>*</code> já indica que o resultado é estatisticamente significativo, ou seja, é <span class="math inline">\(p &lt; 0,05\)</span> ; <code>**</code> significa <span class="math inline">\(p &lt; 0,01\)</span>; <code>***</code> , <span class="math inline">\(p &lt; 0,001\)</span> e <strong>quatro asteriscos</strong> (<code>****</code>) são raros e indicam um <em>p</em> extremamente pequeno (<span class="math inline">\(&lt; 0,0001\)</span>).</p></div></div><div class="cell" data-layout-align="center">
+<details class="code-fold">
+<summary>Mostrar código-fonte</summary>
 <div class="sourceCode cell-code" id="cb41"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb41-1"><a href="#cb41-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(<span class="at">data =</span> dados, <span class="fu">aes</span>(<span class="at">x =</span> sexo, <span class="at">y =</span> notas)) <span class="sc">+</span></span>
 <span id="cb41-2"><a href="#cb41-2" aria-hidden="true" tabindex="-1"></a>  ggbeeswarm<span class="sc">::</span><span class="fu">geom_beeswarm</span>(<span class="at">method =</span> <span class="st">"swarm"</span>,</span>
 <span id="cb41-3"><a href="#cb41-3" aria-hidden="true" tabindex="-1"></a>                            <span class="at">color =</span> <span class="st">"cadetblue"</span>,</span>
@@ -981,6 +1058,7 @@ Figura&nbsp;14.3: Boxplots comparando os dois grupos
 <span id="cb41-17"><a href="#cb41-17" aria-hidden="true" tabindex="-1"></a>                        <span class="at">tip_length =</span> <span class="fl">0.01</span>) <span class="sc">+</span></span>
 <span id="cb41-18"><a href="#cb41-18" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">y =</span> <span class="st">"Notas"</span>, <span class="at">x =</span> <span class="cn">NULL</span>) <span class="sc">+</span></span>
 <span id="cb41-19"><a href="#cb41-19" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_classic</span>()</span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
 <div class="cell-output-display">
 <div id="fig-dot" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center">
 <figure class="quarto-float quarto-float-fig figure">
@@ -1007,11 +1085,17 @@ Figura&nbsp;14.4: Dotplots com barra de erro comparando os dois grupos. [**] sig
 <h4 data-number="14.3.1.1" class="anchored" data-anchor-id="sec-pivot"><span class="header-section-number">14.3.1.1</span> Leitura e transformação dos dados</h4>
 <p>Leia o arquivo <code>dadosPar.xlsx</code> a partir do diretório de trabalho, usando a função <code>read_excel()</code> do pacote <code>readxl</code>. Atribuir os dados a um objeto com o nome <code>dados</code>.</p>
 <div class="cell">
+<details class="code-fold">
+<summary>Mostrar código-fonte</summary>
 <div class="sourceCode cell-code" id="cb42"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb42-1"><a href="#cb42-1" aria-hidden="true" tabindex="-1"></a>dados <span class="ot">&lt;-</span> readxl<span class="sc">::</span><span class="fu">read_excel</span>(<span class="st">"dados/dadosPar.xlsx"</span>)</span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
 </div>
 <p>A estrutura dos dados podem ser visualizada, usando a função <code>str()</code>:</p>
 <div class="cell">
+<details class="code-fold">
+<summary>Mostrar código-fonte</summary>
 <div class="sourceCode cell-code" id="cb43"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb43-1"><a href="#cb43-1" aria-hidden="true" tabindex="-1"></a><span class="fu">str</span>(dados)</span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
 <div class="cell-output cell-output-stdout">
 <pre><code>tibble [15 × 3] (S3: tbl_df/tbl/data.frame)
  $ id   : num [1:15] 1 2 3 4 5 6 7 8 9 10 ...
@@ -1029,6 +1113,8 @@ Figura&nbsp;14.4: Dotplots com barra de erro comparando os dois grupos. [**] sig
 <li><strong>…</strong> <span class="math inline">\(\to\)</span> possui outros argumento. Ver ajuda.</li>
 </ul>
 <div class="cell">
+<details class="code-fold">
+<summary>Mostrar código-fonte</summary>
 <div class="sourceCode cell-code" id="cb45"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb45-1"><a href="#cb45-1" aria-hidden="true" tabindex="-1"></a>dadosL <span class="ot">&lt;-</span> dados <span class="sc">|&gt;</span> </span>
 <span id="cb45-2"><a href="#cb45-2" aria-hidden="true" tabindex="-1"></a>  tidyr<span class="sc">::</span><span class="fu">pivot_longer</span>(<span class="fu">c</span>(basal, final), </span>
 <span id="cb45-3"><a href="#cb45-3" aria-hidden="true" tabindex="-1"></a>                      <span class="at">names_to =</span> <span class="st">"momento"</span>,</span>
@@ -1036,6 +1122,7 @@ Figura&nbsp;14.4: Dotplots com barra de erro comparando os dois grupos. [**] sig
 <span id="cb45-5"><a href="#cb45-5" aria-hidden="true" tabindex="-1"></a>  dplyr<span class="sc">::</span><span class="fu">mutate</span>(<span class="at">momento =</span> <span class="fu">factor</span>(momento,</span>
 <span id="cb45-6"><a href="#cb45-6" aria-hidden="true" tabindex="-1"></a>                               <span class="at">levels =</span> <span class="fu">c</span>(<span class="st">"basal"</span>, <span class="st">"final"</span>)))</span>
 <span id="cb45-7"><a href="#cb45-7" aria-hidden="true" tabindex="-1"></a><span class="fu">str</span>(dadosL)</span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
 <div class="cell-output cell-output-stdout">
 <pre><code>tibble [30 × 3] (S3: tbl_df/tbl/data.frame)
  $ id     : num [1:30] 1 1 2 2 3 3 4 4 5 5 ...
@@ -1048,6 +1135,8 @@ Figura&nbsp;14.4: Dotplots com barra de erro comparando os dois grupos. [**] sig
 <h4 data-number="14.3.1.2" class="anchored" data-anchor-id="medidas-resumidoras"><span class="header-section-number">14.3.1.2</span> Medidas Resumidoras</h4>
 <p>Para resumir as variáveis, serão usadas as funções <code>group_by()</code> e <code>summarise()</code> do pacote <code>dplyr</code>, aplicadas ao formato longo <code>dadosL</code>:</p>
 <div class="cell">
+<details class="code-fold">
+<summary>Mostrar código-fonte</summary>
 <div class="sourceCode cell-code" id="cb47"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb47-1"><a href="#cb47-1" aria-hidden="true" tabindex="-1"></a>resumo <span class="ot">&lt;-</span> dadosL <span class="sc">|&gt;</span> </span>
 <span id="cb47-2"><a href="#cb47-2" aria-hidden="true" tabindex="-1"></a>  dplyr<span class="sc">::</span><span class="fu">group_by</span>(momento)  <span class="sc">|&gt;</span>  </span>
 <span id="cb47-3"><a href="#cb47-3" aria-hidden="true" tabindex="-1"></a>  dplyr<span class="sc">::</span><span class="fu">summarise</span>(<span class="at">n =</span> <span class="fu">n</span> (),</span>
@@ -1058,6 +1147,7 @@ Figura&nbsp;14.4: Dotplots com barra de erro comparando os dois grupos. [**] sig
 <span id="cb47-8"><a href="#cb47-8" aria-hidden="true" tabindex="-1"></a>                   <span class="at">ep =</span> dp<span class="sc">/</span><span class="fu">sqrt</span>(n),</span>
 <span id="cb47-9"><a href="#cb47-9" aria-hidden="true" tabindex="-1"></a>                   <span class="at">me =</span> ep <span class="sc">*</span> <span class="fu">qt</span>(<span class="dv">1</span> <span class="sc">-</span> (<span class="fl">0.05</span><span class="sc">/</span><span class="dv">2</span>), n <span class="sc">-</span> <span class="dv">1</span>)) </span>
 <span id="cb47-10"><a href="#cb47-10" aria-hidden="true" tabindex="-1"></a>resumo</span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
 <div class="cell-output cell-output-stdout">
 <pre><code># A tibble: 2 × 8
   momento     n media    dp mediana   IIQ    ep    me
@@ -1072,6 +1162,8 @@ Figura&nbsp;14.4: Dotplots com barra de erro comparando os dois grupos. [**] sig
 <p>Apenas, por uma questão didática, serão apresentadas maneiras de mostrar os dados visualmente. Podem ser usados qualquer um dos tipos a seguir, pois todos dão, praticamente, a mesma informação.</p>
 <p><u>Boxplot</u></p>
 <div class="cell" data-layout-align="center">
+<details class="code-fold">
+<summary>Mostrar código-fonte</summary>
 <div class="sourceCode cell-code" id="cb49"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb49-1"><a href="#cb49-1" aria-hidden="true" tabindex="-1"></a>dadosL  <span class="sc">|&gt;</span>  </span>
 <span id="cb49-2"><a href="#cb49-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x =</span> momento, <span class="at">y =</span> medidas, <span class="at">fill =</span> momento)) <span class="sc">+</span></span>
 <span id="cb49-3"><a href="#cb49-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_errorbar</span>(<span class="at">stat =</span> <span class="st">"boxplot"</span>, <span class="at">width =</span> <span class="fl">0.1</span>) <span class="sc">+</span></span>
@@ -1087,6 +1179,7 @@ Figura&nbsp;14.4: Dotplots com barra de erro comparando os dois grupos. [**] sig
 <span id="cb49-13"><a href="#cb49-13" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_classic</span>(<span class="at">base_size =</span> <span class="dv">13</span>) <span class="sc">+</span> </span>
 <span id="cb49-14"><a href="#cb49-14" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme</span>(<span class="at">text =</span> <span class="fu">element_text</span>(<span class="at">size =</span> <span class="dv">12</span>)) <span class="sc">+</span></span>
 <span id="cb49-15"><a href="#cb49-15" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">"none"</span>)</span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
 <div class="cell-output-display">
 <div id="fig-bp" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center">
 <figure class="quarto-float quarto-float-fig figure">
@@ -1103,6 +1196,8 @@ Figura&nbsp;14.5: Boxplots comparando o grupo antes e depois
 <p>A altura da caixa dos boxplots (<a href="#fig-bp" class="quarto-xref">Figura&nbsp;<span>14.5</span></a>)) é o intervalo interquartil (IIQ) e corresponde a 50% dos dados. A linha que corta horizontalmente a caixa é a mediana. Os bigodes da caixa (<em>whiskers</em>) em suas extremidades são os limites inferior e superior dos dados, excluindo os valores atípicos (<em>outliers</em>), representado no boxplot final por um ponto vermelho, acima do limite superior. Os pontos em vermelho (dentro das caixas) representam as médias.</p>
 <p><u>Gráfico de barra de erro</u></p>
 <div class="cell" data-layout-align="center">
+<details class="code-fold">
+<summary>Mostrar código-fonte</summary>
 <div class="sourceCode cell-code" id="cb50"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb50-1"><a href="#cb50-1" aria-hidden="true" tabindex="-1"></a>resumo <span class="sc">|&gt;</span> </span>
 <span id="cb50-2"><a href="#cb50-2" aria-hidden="true" tabindex="-1"></a>  ggplot2<span class="sc">::</span><span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x=</span>momento, <span class="at">y=</span>media, <span class="at">group=</span><span class="dv">1</span>)) <span class="sc">+</span></span>
 <span id="cb50-3"><a href="#cb50-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_line</span>(<span class="at">linetype =</span><span class="st">'dashed'</span>) <span class="sc">+</span></span>
@@ -1115,6 +1210,7 @@ Figura&nbsp;14.5: Boxplots comparando o grupo antes e depois
 <span id="cb50-10"><a href="#cb50-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_classic</span>(<span class="at">base_size =</span> <span class="dv">13</span>)<span class="sc">+</span></span>
 <span id="cb50-11"><a href="#cb50-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x=</span><span class="st">'Momento'</span>,</span>
 <span id="cb50-12"><a href="#cb50-12" aria-hidden="true" tabindex="-1"></a>       <span class="at">y=</span><span class="st">'Volume Forçado em 1 seg (L)'</span>)</span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
 <div class="cell-output-display">
 <div id="fig-lin" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center">
 <figure class="quarto-float quarto-float-fig figure">
@@ -1139,9 +1235,12 @@ Os valores da média e do desvio padrão, <span class="math inline">\(\overline{
 <p><span class="math display">\[s_{d} = \sqrt \frac{\sum \left ( d - \overline{d} \right )^2}{n - 1}\]</span></p>
 <p>Para criar essa diferença entre as média basal (“antes”) e final (“depois”), <code>d</code>, será usado o banco de dados amplo (<code>dados</code>):</p>
 <div class="cell">
+<details class="code-fold">
+<summary>Mostrar código-fonte</summary>
 <div class="sourceCode cell-code" id="cb51"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb51-1"><a href="#cb51-1" aria-hidden="true" tabindex="-1"></a>dados<span class="sc">$</span>d <span class="ot">&lt;-</span> dados<span class="sc">$</span>basal <span class="sc">-</span> dados<span class="sc">$</span>final</span>
 <span id="cb51-2"><a href="#cb51-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb51-3"><a href="#cb51-3" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span> (dados)</span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
 <div class="cell-output cell-output-stdout">
 <pre><code># A tibble: 6 × 4
      id basal final     d
@@ -1170,6 +1269,8 @@ Atenção
 <p><u>Resumo da variável <code>d</code></u></p>
 <p>Ao resumo será atribuído ao nome <code>resumo_d</code> :</p>
 <div class="cell">
+<details class="code-fold">
+<summary>Mostrar código-fonte</summary>
 <div class="sourceCode cell-code" id="cb53"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb53-1"><a href="#cb53-1" aria-hidden="true" tabindex="-1"></a>resumo_d <span class="ot">&lt;-</span> dados <span class="sc">|&gt;</span> </span>
 <span id="cb53-2"><a href="#cb53-2" aria-hidden="true" tabindex="-1"></a>  dplyr<span class="sc">::</span><span class="fu">summarise</span>(<span class="at">media =</span> <span class="fu">mean</span> (d, <span class="at">na.rm =</span> <span class="cn">TRUE</span>),</span>
 <span id="cb53-3"><a href="#cb53-3" aria-hidden="true" tabindex="-1"></a>                   <span class="at">dp =</span> <span class="fu">sd</span> (d, <span class="at">na.rm =</span> <span class="cn">TRUE</span>),</span>
@@ -1178,6 +1279,7 @@ Atenção
 <span id="cb53-6"><a href="#cb53-6" aria-hidden="true" tabindex="-1"></a>                   <span class="at">min =</span> <span class="fu">min</span> (d, <span class="at">na.rm =</span> <span class="cn">TRUE</span>),</span>
 <span id="cb53-7"><a href="#cb53-7" aria-hidden="true" tabindex="-1"></a>                   <span class="at">max =</span> <span class="fu">max</span> (d, <span class="at">na.rm =</span> <span class="cn">TRUE</span>))</span>
 <span id="cb53-8"><a href="#cb53-8" aria-hidden="true" tabindex="-1"></a>resumo_d</span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
 <div class="cell-output cell-output-stdout">
 <pre><code># A tibble: 1 × 6
    media    dp mediana   IIQ   min     max
@@ -1213,18 +1315,24 @@ Pergunta a ser respondida
 <h3 data-number="14.3.3" class="anchored" data-anchor-id="regra-de-decisão"><span class="header-section-number">14.3.3</span> Regra de decisão</h3>
 <p>O nível significância, <span class="math inline">\(\alpha\)</span>, escolhido é igual a 0,05. A distribuição da estatística do teste, sob a <span class="math inline">\(H_{0}\)</span>, é a distribuição <em>t</em> que é dependente dos graus de liberdade. O número de graus de liberdade é igual ao número de observações menos 1, neste caso são o número de pares menos 1.</p>
 <div class="cell">
+<details class="code-fold">
+<summary>Mostrar código-fonte</summary>
 <div class="sourceCode cell-code" id="cb55"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb55-1"><a href="#cb55-1" aria-hidden="true" tabindex="-1"></a>n <span class="ot">&lt;-</span> <span class="fu">length</span>(dados<span class="sc">$</span>d)</span>
 <span id="cb55-2"><a href="#cb55-2" aria-hidden="true" tabindex="-1"></a>gl <span class="ot">&lt;-</span> n <span class="sc">-</span> <span class="dv">1</span></span>
 <span id="cb55-3"><a href="#cb55-3" aria-hidden="true" tabindex="-1"></a>gl</span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] 14</code></pre>
 </div>
 </div>
 <p>Para um <span class="math inline">\(\alpha = 0,05\)</span>, o valor crítico de <em>t</em> para gl = 14 para uma hipótese alternativa bicaudal:</p>
 <div class="cell">
+<details class="code-fold">
+<summary>Mostrar código-fonte</summary>
 <div class="sourceCode cell-code" id="cb57"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb57-1"><a href="#cb57-1" aria-hidden="true" tabindex="-1"></a>alpha <span class="ot">&lt;-</span> <span class="fl">0.05</span></span>
 <span id="cb57-2"><a href="#cb57-2" aria-hidden="true" tabindex="-1"></a>p <span class="ot">&lt;-</span> <span class="dv">1</span> <span class="sc">-</span> alpha<span class="sc">/</span><span class="dv">2</span></span>
 <span id="cb57-3"><a href="#cb57-3" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(<span class="fu">qt</span>(p, <span class="dv">14</span>), <span class="dv">3</span>)</span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] 2.145</code></pre>
 </div>
@@ -1256,9 +1364,12 @@ Pergunta a ser respondida
 <p>Ao usar um teste <em>t</em> pareado, a variação entre os pares de medidas é a estatística mais importante e a variação entre os participantes, como no teste t de duas amostras independentes, é de pouco interesse, não havendo necessidade de se verificar se as variâncias dos grupos são iguais.</p>
 <p>Para testar o pressuposto de <em>normalidade</em> das diferenças, usa-se a variável criada da diferença entre os pares, <em>d</em>. Verifica-se a normalidade dessa variável com o teste Shapiro-Wilk, usando a função <code>shapiro_test()</code> do pacote <code>rstatix</code>, já usada no teste <em>t</em> de amostras independentes.</p>
 <div class="cell">
+<details class="code-fold">
+<summary>Mostrar código-fonte</summary>
 <div class="sourceCode cell-code" id="cb59"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb59-1"><a href="#cb59-1" aria-hidden="true" tabindex="-1"></a>shapiro <span class="ot">&lt;-</span> dados  <span class="sc">|&gt;</span>  </span>
 <span id="cb59-2"><a href="#cb59-2" aria-hidden="true" tabindex="-1"></a>   rstatix<span class="sc">::</span><span class="fu">shapiro_test</span>(d)</span>
 <span id="cb59-3"><a href="#cb59-3" aria-hidden="true" tabindex="-1"></a>shapiro</span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
 <div class="cell-output cell-output-stdout">
 <pre><code># A tibble: 1 × 3
   variable statistic     p
@@ -1269,12 +1380,15 @@ Pergunta a ser respondida
 <p>O teste de Shapiro-Wilk retorna um valor <em>p</em> &gt; 0,05, mostrando que não se pode rejeitar a hipótese nula de sua normalidade.</p>
 <p>Além disso, um gráfico Q-Q (<a href="#fig-qq" class="quarto-xref">Figura&nbsp;<span>14.7</span></a>) pode ser usado para avaliar a normalidade, com a função <code>ggqqplot()</code> do pacote <code>ggpubr</code> <span class="citation" data-cites="kassambara2022ggpubr">(<a href="#ref-kassambara2022ggpubr" role="doc-biblioref">3</a>)</span> que produz um gráfico QQ normal com uma linha de referência, acompanhada de área sombreada, correspondente ao IC95%</p>
 <div class="cell" data-layout-align="center">
+<details class="code-fold">
+<summary>Mostrar código-fonte</summary>
 <div class="sourceCode cell-code" id="cb61"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb61-1"><a href="#cb61-1" aria-hidden="true" tabindex="-1"></a>ggpubr<span class="sc">::</span><span class="fu">ggqqplot</span>(dados, </span>
 <span id="cb61-2"><a href="#cb61-2" aria-hidden="true" tabindex="-1"></a>                 <span class="at">x =</span> <span class="st">"d"</span>, </span>
 <span id="cb61-3"><a href="#cb61-3" aria-hidden="true" tabindex="-1"></a>                 <span class="at">color =</span> <span class="st">"steelblue"</span>) <span class="sc">+</span></span>
 <span id="cb61-4"><a href="#cb61-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">y =</span> <span class="st">"Diferença Basal-Final"</span>, </span>
 <span id="cb61-5"><a href="#cb61-5" aria-hidden="true" tabindex="-1"></a>       <span class="at">x =</span> <span class="st">"Quantis teóricos"</span>) <span class="sc">+</span></span>
 <span id="cb61-6"><a href="#cb61-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_classic</span>(<span class="at">base_size =</span> <span class="dv">13</span>) </span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
 <div class="cell-output-display">
 <div id="fig-qq" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center">
 <figure class="quarto-float quarto-float-fig figure">
@@ -1294,11 +1408,14 @@ Figura&nbsp;14.7: Gráfico QQ para avaliar a normalidade
 <h4 data-number="14.3.4.3" class="anchored" data-anchor-id="execução-do-teste-estatístico"><span class="header-section-number">14.3.4.3</span> Execução do teste estatístico</h4>
 <p>O cálculo do teste <em>t</em> pareado pode usar a mesma função do teste <em>t</em> para amostras independentes, <code>t_test()</code>, do pacote <code>rstatix</code>, mudando o argumento <code>paired = FALSE</code> (padrão) por <code>paired = TRUE</code>. Assim:</p>
 <div class="cell">
+<details class="code-fold">
+<summary>Mostrar código-fonte</summary>
 <div class="sourceCode cell-code" id="cb62"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb62-1"><a href="#cb62-1" aria-hidden="true" tabindex="-1"></a>teste_par <span class="ot">&lt;-</span> dadosL <span class="sc">|&gt;</span> </span>
 <span id="cb62-2"><a href="#cb62-2" aria-hidden="true" tabindex="-1"></a>  rstatix<span class="sc">::</span> <span class="fu">t_test</span>(<span class="at">formula =</span> medidas <span class="sc">~</span> momento,</span>
 <span id="cb62-3"><a href="#cb62-3" aria-hidden="true" tabindex="-1"></a>                   <span class="at">paired =</span> <span class="cn">TRUE</span>,</span>
 <span id="cb62-4"><a href="#cb62-4" aria-hidden="true" tabindex="-1"></a>                   <span class="at">detailed =</span> <span class="cn">TRUE</span>) </span>
 <span id="cb62-5"><a href="#cb62-5" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>(teste_par, <span class="at">n =</span> <span class="cn">Inf</span>, <span class="at">width =</span> <span class="cn">Inf</span>)</span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
 <div class="cell-output cell-output-stdout">
 <pre><code># A tibble: 1 × 13
   estimate .y.     group1 group2    n1    n2 statistic         p    df conf.low
@@ -1312,8 +1429,11 @@ Figura&nbsp;14.7: Gráfico QQ para avaliar a normalidade
 <p>Observe que foi usado o conjunto de dados de formato longo (<code>dadosL</code>) para usar a fórmula (<code>x ~ grupo</code>).</p>
 <p>Da mesma maneira do que o teste <em>t</em> para amostras independentes, é possível ver os resultados do teste <em>t</em> , usando o objeto <code>teste_par</code> que os recebeu. Por exemplo, os limites inferior (<code>conf.low</code>) e superior (<code>conf.high</code>) do intervalo de confiança de 95% da estimativa de diferença (<em>D</em>) entre as médias</p>
 <div class="cell">
+<details class="code-fold">
+<summary>Mostrar código-fonte</summary>
 <div class="sourceCode cell-code" id="cb64"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb64-1"><a href="#cb64-1" aria-hidden="true" tabindex="-1"></a>IC95 <span class="ot">&lt;-</span> <span class="fu">round</span>(<span class="fu">c</span>(teste_par<span class="sc">$</span>conf.low, teste_par<span class="sc">$</span>conf.high),<span class="dv">3</span>)</span>
 <span id="cb64-2"><a href="#cb64-2" aria-hidden="true" tabindex="-1"></a>IC95</span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] -0.497 -0.256</code></pre>
 </div>
@@ -1327,9 +1447,12 @@ Figura&nbsp;14.7: Gráfico QQ para avaliar a normalidade
 <p><span class="math display">\[d_{z} = \frac{\bar{d}}{s_{d}}\]</span></p>
 <p>A forma mais prática de obter esse valor é através da função <code>cohens_d()</code> do pacote <code>effectsize</code>, usando as variáveis <code>dados$basal</code> e <code>dados$final</code>:</p>
 <div class="cell">
+<details class="code-fold">
+<summary>Mostrar código-fonte</summary>
 <div class="sourceCode cell-code" id="cb66"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb66-1"><a href="#cb66-1" aria-hidden="true" tabindex="-1"></a>dz <span class="ot">&lt;-</span> effectsize<span class="sc">::</span><span class="fu">cohens_d</span>(dados<span class="sc">$</span>final,dados<span class="sc">$</span>basal, <span class="at">paired =</span> <span class="cn">TRUE</span>, <span class="at">rules =</span> <span class="st">"cohen1988"</span>)</span>
 <span id="cb66-2"><a href="#cb66-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb66-3"><a href="#cb66-3" aria-hidden="true" tabindex="-1"></a>effectsize<span class="sc">::</span><span class="fu">interpret_cohens_d</span>(dz, <span class="at">rules =</span> <span class="st">"cohen1988"</span>)</span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
 <div class="cell-output cell-output-stdout">
 <pre><code>Cohen's d |       95% CI | Interpretation
 -----------------------------------------
@@ -1347,10 +1470,13 @@ Figura&nbsp;14.7: Gráfico QQ para avaliar a normalidade
 <p>Se a escolha é ser conservador e facilitar a comparação com outros estudos da literatura que não são pareados, usar o <code>method = "av"</code>.<br>
 Se o interesse é puramente a magnitude da mudança dentro do seu próprio grupo, o <span class="math inline">\(d\)</span> clássico, já calculado (ou o <code>method = "rm"</code>) atende bem.</p>
 <div class="cell">
+<details class="code-fold">
+<summary>Mostrar código-fonte</summary>
 <div class="sourceCode cell-code" id="cb68"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb68-1"><a href="#cb68-1" aria-hidden="true" tabindex="-1"></a>drm <span class="ot">&lt;-</span> effectsize<span class="sc">::</span><span class="fu">repeated_measures_d</span>(dados<span class="sc">$</span>final,</span>
 <span id="cb68-2"><a href="#cb68-2" aria-hidden="true" tabindex="-1"></a>                                       dados<span class="sc">$</span>basal, </span>
 <span id="cb68-3"><a href="#cb68-3" aria-hidden="true" tabindex="-1"></a>                                       <span class="at">method =</span> <span class="st">"rm"</span>)</span>
 <span id="cb68-4"><a href="#cb68-4" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>(drm)</span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
 <div class="cell-output cell-output-stdout">
 <pre><code>d (rm) |       95% CI
 ---------------------
@@ -1358,7 +1484,10 @@ Se o interesse é puramente a magnitude da mudança dentro do seu próprio grupo
 
 - Adjusted for small sample bias.</code></pre>
 </div>
+<details class="code-fold">
+<summary>Mostrar código-fonte</summary>
 <div class="sourceCode cell-code" id="cb70"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb70-1"><a href="#cb70-1" aria-hidden="true" tabindex="-1"></a>effectsize<span class="sc">::</span><span class="fu">interpret_cohens_d</span>(<span class="fl">0.78</span>, <span class="at">rules =</span> <span class="st">"cohen1988"</span>)</span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] "medium"
 (Rules: cohen1988)</code></pre>
@@ -1373,6 +1502,8 @@ Embora o software classifique 0.78 como ‘médio’ por uma questão de 0.02, e
 <p>Conclui-se que o VEF1 dos escolares asmáticos se modificou significativamente entre o início e após 60 dias do uso de um novo medicamento com uma confiança de 95%. A diferença encontrada é estatisticamente significativa (t = -6.6969, gl = 14, <em>p</em> = 1.0156211^{-5}), com uma confiança de 95%. Observe que o intervalo de confiança de 95% da diferença de -0.38 está todo abaixo de zero (-0.497, -0.256), confirmando a significância. Além disso, a magnitude do efeito pelo teste <span class="math inline">\(d_{rm}\)</span> = 0,78, considerado um efeito médio.</p>
 <p>Os resultados podem ser apresentados usando um gráfico de barra de erro (<a href="#fig-fim" class="quarto-xref">Figura&nbsp;<span>14.8</span></a>), aproveitando o resultado da função <code>t_test()</code>.</p>
 <div class="cell" data-layout-align="center">
+<details class="code-fold">
+<summary>Mostrar código-fonte</summary>
 <div class="sourceCode cell-code" id="cb72"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb72-1"><a href="#cb72-1" aria-hidden="true" tabindex="-1"></a>resumo <span class="sc">|&gt;</span>  </span>
 <span id="cb72-2"><a href="#cb72-2" aria-hidden="true" tabindex="-1"></a>    ggplot2<span class="sc">::</span><span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x=</span>momento, <span class="at">y=</span>media, <span class="at">group=</span><span class="dv">1</span>)) <span class="sc">+</span></span>
 <span id="cb72-3"><a href="#cb72-3" aria-hidden="true" tabindex="-1"></a>    <span class="fu">geom_line</span>(<span class="at">linetype =</span><span class="st">'dashed'</span>) <span class="sc">+</span></span>
@@ -1392,6 +1523,7 @@ Embora o software classifique 0.78 como ‘médio’ por uma questão de 0.02, e
 <span id="cb72-17"><a href="#cb72-17" aria-hidden="true" tabindex="-1"></a>       <span class="at">caption =</span> <span class="st">"d Cohen = 0,84"</span>)<span class="sc">+</span></span>
 <span id="cb72-18"><a href="#cb72-18" aria-hidden="true" tabindex="-1"></a>   <span class="fu">theme_bw</span>() <span class="sc">+</span> </span>
 <span id="cb72-19"><a href="#cb72-19" aria-hidden="true" tabindex="-1"></a>   <span class="fu">theme</span>(<span class="at">legend.position=</span><span class="st">"none"</span>)</span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
 <div class="cell-output-display">
 <div id="fig-fim" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center">
 <figure class="quarto-float quarto-float-fig figure">
@@ -1407,6 +1539,8 @@ Figura&nbsp;14.8: Gráfico de barra de erro, mostrando a diferença na resposta 
 </div>
 <p>Uma alternativa ao boxplot é usar o gráfico dotplot (<a href="#fig-fim2" class="quarto-xref">Figura&nbsp;<span>14.9</span></a>), função <code>geom_beeswarm()</code> e uma barra de erro e a significância</p>
 <div class="cell" data-layout-align="center">
+<details class="code-fold">
+<summary>Mostrar código-fonte</summary>
 <div class="sourceCode cell-code" id="cb73"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb73-1"><a href="#cb73-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(dadosL, <span class="fu">aes</span>(<span class="at">x =</span> momento, <span class="at">y =</span> medidas)) <span class="sc">+</span></span>
 <span id="cb73-2"><a href="#cb73-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_hline</span>(<span class="at">yintercept =</span> <span class="dv">0</span>, </span>
 <span id="cb73-3"><a href="#cb73-3" aria-hidden="true" tabindex="-1"></a>             <span class="at">color=</span> <span class="st">"gray50"</span>, </span>
@@ -1448,6 +1582,7 @@ Figura&nbsp;14.8: Gráfico de barra de erro, mostrando a diferença na resposta 
 <span id="cb73-39"><a href="#cb73-39" aria-hidden="true" tabindex="-1"></a>       <span class="at">y =</span> <span class="st">"Volume Expiratório Forçado em 1 seg (L)"</span>,</span>
 <span id="cb73-40"><a href="#cb73-40" aria-hidden="true" tabindex="-1"></a>       <span class="at">caption =</span> <span class="st">"d Cohen = 0,78"</span>) <span class="sc">+</span></span>
 <span id="cb73-41"><a href="#cb73-41" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_classic</span>()</span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
 <div class="cell-output-display">
 <div id="fig-fim2" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center">
 <figure class="quarto-float quarto-float-fig figure">

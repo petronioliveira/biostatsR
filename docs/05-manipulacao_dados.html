@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html xmlns="http://www.w3.org/1999/xhtml" lang="pt" xml:lang="pt"><head>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="pt-BR" xml:lang="pt-BR"><head>
 
 <meta charset="utf-8">
 <meta name="generator" content="quarto-1.7.33">
@@ -95,7 +95,7 @@ div.csl-indent {
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-ea385d0e468b0dd5ea5bf0780b1290d9.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-364982630eef5352dd1537128a8ed5cb.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-806c95bdecf85540f7beab145150c922.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -281,7 +281,7 @@ window.Quarto = {
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true">
- <span class="menu-text">Módulo IV: Probabilidades e Distribuições</span></a>
+ <span class="menu-text">Parte IV - Probabilidades e Distribuições</span></a>
           <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true" aria-label="Alternar seção">
             <i class="bi bi-chevron-right ms-2"></i>
           </a> 
@@ -310,7 +310,7 @@ window.Quarto = {
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true">
- <span class="menu-text">Módulo V: Inferência Estatística</span></a>
+ <span class="menu-text">Parte V - Inferência Estatística</span></a>
           <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true" aria-label="Alternar seção">
             <i class="bi bi-chevron-right ms-2"></i>
           </a> 
@@ -432,6 +432,12 @@ window.Quarto = {
  <span class="menu-text"><span class="chapter-number">23</span>&nbsp; <span class="chapter-title">Análise de Sobrevida</span></span></a>
   </div>
 </li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./24-reg_log_bin.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">24</span>&nbsp; <span class="chapter-title">Regressão Logística Binária</span></span></a>
+  </div>
+</li>
       </ul>
   </li>
     </ul>
@@ -492,7 +498,7 @@ window.Quarto = {
 
 <header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./04-introducaoR.html">Parte II - Ambiente Computacional com R</a></li><li class="breadcrumb-item"><a href="./05-manipulacao_dados.html"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Manipulação dos dados no R</span></a></li></ol></nav>
 <div class="quarto-title">
-<div class="quarto-title-block"><div><h1 class="title"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Manipulação dos dados no R</span></h1><button type="button" class="btn code-tools-button" id="quarto-code-tools-source"><i class="bi"></i> Código</button></div></div>
+<div class="quarto-title-block"><div><h1 class="title"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Manipulação dos dados no R</span></h1><button type="button" class="btn code-tools-button dropdown-toggle" id="quarto-code-tools-menu" data-bs-toggle="dropdown" aria-expanded="false"><i class="bi"></i> Código</button><ul class="dropdown-menu dropdown-menu-end" aria-labelelledby="quarto-code-tools-menu"><li><a id="quarto-show-all-code" class="dropdown-item" href="javascript:void(0)" role="button">Mostrar o código</a></li><li><a id="quarto-hide-all-code" class="dropdown-item" href="javascript:void(0)" role="button">Esconder o código</a></li><li><hr class="dropdown-divider"></li><li><a id="quarto-view-source" class="dropdown-item" href="javascript:void(0)" role="button">Ver o código fonte</a></li></ul></div></div>
 </div>
 
 
@@ -514,6 +520,8 @@ window.Quarto = {
 <p>DataFrames são objetos de dados genéricos em formato tabular, onde os dados são organizados de maneira lógica em linha-e-coluna semelhante ao de uma planilha do Excel. O dataframe é uma estrutura bidimensional e pode ser formado com objetos criados previamente, desde que tenham o mesmo comprimento <span class="citation" data-cites="zuur2009beginner">(<a href="#ref-zuur2009beginner" role="doc-biblioref">1</a>)</span>.</p>
 <p>Uma das formas de criar um DataFrame no R é a partir de um conjunto de vetores, como, por exemplo, estes, relacionados a 15 nascimentos em uma determinada maternidade:</p>
 <div class="cell">
+<details class="code-fold">
+<summary>Mostrar código-fonte</summary>
 <div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>id <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">1</span><span class="sc">:</span><span class="dv">15</span>)</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>peso_rn <span class="ot">&lt;-</span> <span class="fu">c</span> (<span class="dv">3340</span>,<span class="dv">3345</span>,<span class="dv">3750</span>,<span class="dv">3650</span>,<span class="dv">3220</span>,<span class="dv">4070</span>,<span class="dv">3380</span>,<span class="dv">3970</span>,<span class="dv">3060</span>,<span class="dv">3180</span>,  </span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>              <span class="dv">2865</span>,<span class="dv">2815</span>,<span class="dv">3245</span>,<span class="dv">2051</span>,<span class="dv">2630</span>)  </span>
@@ -521,26 +529,36 @@ window.Quarto = {
 <span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>sexo <span class="ot">&lt;-</span> <span class="fu">c</span> (<span class="st">"F"</span>, <span class="st">"F"</span>, <span class="st">"F"</span>, <span class="st">"M"</span>, <span class="st">"M"</span>, <span class="st">"M"</span>, <span class="st">"F"</span>, <span class="st">"M"</span>, <span class="st">"M"</span>, <span class="st">"M"</span>, <span class="st">"F"</span>, <span class="st">"F"</span>, <span class="st">"M"</span>, <span class="st">"M"</span>, <span class="st">"F"</span>)</span>
 <span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>tipo_parto <span class="ot">&lt;-</span> <span class="fu">c</span> (<span class="st">"normal"</span>, <span class="st">"normal"</span>, <span class="st">"cesareo"</span>, <span class="st">"normal"</span>, <span class="st">"cesareo"</span>, <span class="st">"cesareo"</span>, <span class="st">"normal"</span>, <span class="st">"cesareo"</span>, <span class="st">"normal"</span>, <span class="st">"normal"</span>, <span class="st">"normal"</span>, <span class="st">"cesareo"</span>, <span class="st">"normal"</span>, <span class="st">"normal"</span>, <span class="st">"normal"</span>)</span>
 <span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>idade_mae <span class="ot">&lt;-</span> <span class="fu">c</span> (<span class="dv">40</span>,<span class="dv">19</span>,<span class="dv">26</span>,<span class="dv">19</span>,<span class="dv">32</span>,<span class="dv">24</span>,<span class="dv">27</span>,<span class="dv">20</span>,<span class="dv">21</span>,<span class="dv">19</span>,<span class="dv">23</span>,<span class="dv">36</span>,<span class="dv">21</span>,<span class="dv">23</span>,<span class="dv">23</span>) </span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
 </div>
 <p>Este grupo de vetores (variáveis) isolados fica difícil de manusear. Portanto, seria útil reuni-los em um só objeto. Pode-se fazer isso, usando a função <code>data.frame()</code>, do R base. Este DataFrame será atribuído a um novo objeto de nome <code>dadosNeonatos</code>.</p>
 <div class="cell">
+<details class="code-fold">
+<summary>Mostrar código-fonte</summary>
 <div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>dadosNeonatos <span class="ot">&lt;-</span> <span class="fu">data.frame</span> (id,</span>
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>                             peso_rn,</span>
 <span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>                             comp_rn, </span>
 <span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>                             sexo,</span>
 <span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>                             tipo_parto, </span>
 <span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>                             idade_mae)</span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
 </div>
 <p>Verificando a classe deste novo objeto, tem-se:</p>
 <div class="cell">
+<details class="code-fold">
+<summary>Mostrar código-fonte</summary>
 <div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">class</span> (dadosNeonatos)</span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] "data.frame"</code></pre>
 </div>
 </div>
 <p>Para observar a modificação realizada, pode-se usar a função <code>str()</code> do R base, digitando no <em>R Script</em>:</p>
 <div class="cell">
+<details class="code-fold">
+<summary>Mostrar código-fonte</summary>
 <div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="fu">str</span>(dadosNeonatos)</span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
 <div class="cell-output cell-output-stdout">
 <pre><code>'data.frame':   15 obs. of  6 variables:
  $ id        : int  1 2 3 4 5 6 7 8 9 10 ...
@@ -556,11 +574,17 @@ window.Quarto = {
 <h3 data-number="5.1.1" class="anchored" data-anchor-id="acrescentando-variáveis-a-um-dataframe"><span class="header-section-number">5.1.1</span> Acrescentando variáveis a um dataframe</h3>
 <p>Será adicionada ao dataframe uma nova variável chamada <code>uti_neo</code>, que indica se cada recém-nascido foi encaminhado ou não para a UTI neonatal logo após o nascimento. Essa variável será construída a partir de um vetor contendo a situação de cada um dos 15 recém-nascidos, e será incorporada como uma nova coluna no dataframe. A sintaxe utilizada para essa operação segue o padrão <code>nome-do-dataframe$nome-da-variável</code>:</p>
 <div class="cell">
+<details class="code-fold">
+<summary>Mostrar código-fonte</summary>
 <div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>dadosNeonatos<span class="sc">$</span>uti_neo <span class="ot">&lt;-</span> <span class="fu">c</span> (<span class="st">"não"</span>,<span class="st">"não"</span>,<span class="st">"não"</span>,<span class="st">"não"</span>,<span class="st">"sim"</span>,<span class="st">"não"</span>,<span class="st">"sim"</span>,<span class="st">"não"</span>,<span class="st">"não"</span>,<span class="st">"não"</span>,<span class="st">"não"</span>,<span class="st">"sim"</span>,<span class="st">"não"</span>,<span class="st">"não"</span>,<span class="st">"não"</span>)</span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
 </div>
 <p>Com isso, a variável <code>uti_neo</code> passa a fazer parte do conjunto de dados, permitindo análises específicas sobre a necessidade de cuidados intensivos neonatais. A função<code>str()</code>, pode ser usada, novamente, para observar a modificação:</p>
 <div class="cell">
+<details class="code-fold">
+<summary>Mostrar código-fonte</summary>
 <div class="sourceCode cell-code" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="fu">str</span>(dadosNeonatos)</span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
 <div class="cell-output cell-output-stdout">
 <pre><code>'data.frame':   15 obs. of  7 variables:
  $ id        : int  1 2 3 4 5 6 7 8 9 10 ...
@@ -577,13 +601,19 @@ window.Quarto = {
 <h3 data-number="5.1.2" class="anchored" data-anchor-id="sec-transform"><span class="header-section-number">5.1.2</span> Transformação de variáveis</h3>
 <p>Observa-se que todas as variáveis <code>sexo</code>, <code>tipo_parto</code> e <code>uti_neo</code> estão, no dataframe, como caractere (<code>chr</code>). Entretanto, elas são variáveis categóricas, portanto, necessitam ser transformadas para fatores. Como pertencem à classe <code>character</code>, então, basta usar a <code>as.factor()</code> sem necessidade de alterar os rótulos (<code>labels</code>) nos níveis (<code>levels</code>), o que seria necessário com o uso da função <code>factor()</code>, como mostrado na <a href="04-introducaoR.html#sec-fatores" class="quarto-xref"><span>Seção 4.6</span></a> e <a href="#sec-newcol" class="quarto-xref"><span>Seção 5.6.3</span></a>.</p>
 <div class="cell">
+<details class="code-fold">
+<summary>Mostrar código-fonte</summary>
 <div class="sourceCode cell-code" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>dadosNeonatos<span class="sc">$</span>tipo_parto <span class="ot">&lt;-</span> <span class="fu">as.factor</span>(dadosNeonatos<span class="sc">$</span>tipo_parto)</span>
 <span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>dadosNeonatos<span class="sc">$</span>sexo <span class="ot">&lt;-</span> <span class="fu">as.factor</span> (dadosNeonatos<span class="sc">$</span>sexo) </span>
 <span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>dadosNeonatos<span class="sc">$</span>uti_neo <span class="ot">&lt;-</span> <span class="fu">as.factor</span> (dadosNeonatos<span class="sc">$</span>uti_neo)</span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
 </div>
 <p>Após a transformação, executa-se, novamente, a função <code>str()</code> para ver como ficou a estrutura do dataframe:</p>
 <div class="cell">
+<details class="code-fold">
+<summary>Mostrar código-fonte</summary>
 <div class="sourceCode cell-code" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="fu">str</span>(dadosNeonatos)</span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
 <div class="cell-output cell-output-stdout">
 <pre><code>'data.frame':   15 obs. of  7 variables:
  $ id        : int  1 2 3 4 5 6 7 8 9 10 ...
@@ -602,11 +632,17 @@ window.Quarto = {
 <p>O dataframe, criado e modificado anteriormente, pode ser salvo para uso posterior no diretório de trabalho. Os formatos mais comuns e eficientes incluem arquivos nativos do R como <code>.RData</code> e <code>.rds</code>, arquivos de texto como <code>.txt</code>, formatos otimizados para Big Data como <code>.parquet</code>, e extensões de outros softwares estatísticos como <code>.xlsx</code> (Excel), <code>.csv</code> (Valores Separados por Vírgula), <code>.sav</code> (SPSS) e <code>.dta</code> (Stata).</p>
 <p>As formas bastante usadas para salvar um dataframe são <code>.xlsx</code> e <code>.csv</code>. Para salvar em uma extensão <code>.xlsx</code>, utiliza-se a função <code>write_xlsx ()</code> do pacote <code>writexl</code> <span class="citation" data-cites="ooms2022writexl">(<a href="#ref-ooms2022writexl" role="doc-biblioref">2</a>)</span>. O dataframe dadosNeonatos será salvo como:</p>
 <div class="cell">
+<details class="code-fold">
+<summary>Mostrar código-fonte</summary>
 <div class="sourceCode cell-code" id="cb13"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a>writexl<span class="sc">::</span><span class="fu">write_xlsx</span>(dadosNeonatos, <span class="st">"dados/dadosNeonatos.xlsx"</span>)</span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
 </div>
 <p>Para salvar com a extensão <code>.csv</code>, usar a função <code>write_csv()</code> ou <code>write_csv2()</code> que fazem parte do pacote <code>readr</code> <span class="citation" data-cites="wickham2026readr">(<a href="#ref-wickham2026readr" role="doc-biblioref">3</a>)</span>. A primeira função, usa <code>"."</code> para a separação dos decimais e <code>","</code> para separar as variáveis; a segunda função usa <code>","</code> para os decimais e <code>";"</code> para separar as variáveis, convenção do Excel para algumas localidades, como o Brasil <span class="citation" data-cites="write2022csv">(<a href="#ref-write2022csv" role="doc-biblioref">4</a>)</span>. Portanto, uma maneira de salvar o arquivo é:</p>
 <div class="cell">
+<details class="code-fold">
+<summary>Mostrar código-fonte</summary>
 <div class="sourceCode cell-code" id="cb14"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="fu">write_csv2</span> (dadosNeonatos, <span class="st">"dados/dadosNeonatos.csv"</span>)</span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
 </div>
 </section>
 </section>
@@ -649,13 +685,19 @@ Importante
 <p>Como exemplo, será importado o arquivo <code>dadosNeonatos.csv</code> que se encontra no diretório de trabalho do autor, salvo anteriormente. Para obter o arquivo, siga os passos da <a href="#sec-dataframes" class="quarto-xref"><span>Seção 5.1</span></a> ou clique <a href="https://github.com/petronioliveira/Arquivos/blob/main/dadosNeonatos.csv"><strong>aqui</strong></a> e salve em seu diretório de trabalho.</p>
 <p>A estrutura deste arquivo mostra que as colunas estão separadas por ponto e vírgula e, portanto, a leitura dos dados será feita com a função <code>read_csv2()</code> e, como o arquivo está no diretório de trabalho, não há necessidade de informar o diretório completo. Os dados serão colocados em um objeto de nome <code>neonatos</code> <a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a>:</p>
 <div class="no-row-height column-margin column-container"><div id="fn1"><p><sup>1</sup>&nbsp;A mudança do nome do dataframe de <code>dadosNeonatos</code> para <code>neonatos</code> é desnecessária. Foi realizada apenas por questões didáticas.</p></div></div><div class="cell">
+<details class="code-fold">
+<summary>Mostrar código-fonte</summary>
 <div class="sourceCode cell-code" id="cb15"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(readr)</span>
 <span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a>neonatos <span class="ot">&lt;-</span> <span class="fu">read_csv2</span>(<span class="st">"dados/dadosNeonatos.csv"</span>)</span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
 </div>
 <p>Use a função <code>str()</code> para visualizar o conjunto de dados:<a href="#fn2" class="footnote-ref" id="fnref2" role="doc-noteref"><sup>2</sup></a></p>
 <div class="no-row-height column-margin column-container"><div id="fn2"><p><sup>2</sup>&nbsp;Observe, na saída, que a variável <code>uti_neo</code> aparece palavras com acentuação (“não”). Às vezes, ao abrir o arquivo com a função <code>read_csv2()</code>, pode acontecer de esta palavra aparecer, por exemplo, como: “<code>n\\xe3o</code>”. Louco, não é? Se ocorrer isso, use, após o nome do arquivo e separado por vírgula, o argumento <code>locale = locale(encoding = "latin1")</code>. Dessa forma, o erro será corrigido.</p></div></div><div class="cell">
+<details class="code-fold">
+<summary>Mostrar código-fonte</summary>
 <div class="sourceCode cell-code" id="cb16"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="fu">str</span>(neonatos)</span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
 <div class="cell-output cell-output-stdout">
 <pre><code>spc_tbl_ [15 × 7] (S3: spec_tbl_df/tbl_df/tbl/data.frame)
  $ id        : num [1:15] 1 2 3 4 5 6 7 8 9 10 ...
@@ -709,8 +751,11 @@ Figura&nbsp;5.1: Argumentos da função para importar arquivos .xlsx
 <p>Será feita a leitura dos mesmos dados, usados na leitura de dados <code>csv</code>, apenas o arquivo agora está no formato <code>.xlsx</code>. Para obter o arquivo, siga os mesmos passos, usados anteriormente. Clique <a href="https://github.com/petronioliveira/Arquivos/blob/main/dadosNeonatos.xlsx"><strong>aqui</strong></a> e salve em seu diretório de trabalho.</p>
 <p>Os dados serão atribuídos a um objeto com outro nome (<code>recemNatos</code>):</p>
 <div class="cell">
+<details class="code-fold">
+<summary>Mostrar código-fonte</summary>
 <div class="sourceCode cell-code" id="cb18"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a>recemNatos <span class="ot">&lt;-</span> readxl<span class="sc">::</span><span class="fu">read_excel</span>(<span class="st">"dados/dadosNeonatos.xlsx"</span>)</span>
 <span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a><span class="fu">str</span>(recemNatos)</span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
 <div class="cell-output cell-output-stdout">
 <pre><code>tibble [15 × 7] (S3: tbl_df/tbl/data.frame)
  $ id        : num [1:15] 1 2 3 4 5 6 7 8 9 10 ...
@@ -747,9 +792,12 @@ Figura&nbsp;5.2: Importando arquivos do excel com o RStudio
 <p>Ele descobre o formato do arquivo automaticamente através da extensão (<code>.csv</code>, <code>.xlsx</code>, <code>.sav</code>, etc.) e chama o pacote correto nos bastidores (como <code>readr</code>, <code>readxl</code>, <code>haven</code>, <code>data.table</code>), sem que se necessite carregar todos eles manualmente.</p>
 <p>Não importa a fonte dos dados, a sintaxe é a mesma:</p>
 <div class="cell">
+<details class="code-fold">
+<summary>Mostrar código-fonte</summary>
 <div class="sourceCode cell-code" id="cb20"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(rio)</span>
 <span id="cb20-2"><a href="#cb20-2" aria-hidden="true" tabindex="-1"></a>dados <span class="ot">&lt;-</span> rio<span class="sc">::</span><span class="fu">import</span>(<span class="st">"dados/dadosNeonatos.xlsx"</span>)</span>
 <span id="cb20-3"><a href="#cb20-3" aria-hidden="true" tabindex="-1"></a><span class="fu">str</span>(dados)</span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
 <div class="cell-output cell-output-stdout">
 <pre><code>'data.frame':   15 obs. of  7 variables:
  $ id        : num  1 2 3 4 5 6 7 8 9 10 ...
@@ -763,8 +811,11 @@ Figura&nbsp;5.2: Importando arquivos do excel com o RStudio
 </div>
 <p>Para converter um arquivo de Excel para CSV, basta mudar a extensão no destino:</p>
 <div class="cell">
+<details class="code-fold">
+<summary>Mostrar código-fonte</summary>
 <div class="sourceCode cell-code" id="cb22"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Salva um data.frame .xlsx como .csv</span></span>
 <span id="cb22-2"><a href="#cb22-2" aria-hidden="true" tabindex="-1"></a>rio<span class="sc">::</span><span class="fu">export</span>(dados, <span class="st">"dados/dados_rn.csv"</span>)</span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
 </div>
 <p>Esta função <code>export()</code> faz o mesmo que as funções <code>write_xlsx()</code> e <code>write_csv2()</code>, vistas acima (<a href="#sec-salvadf" class="quarto-xref"><span>Seção 5.1.3</span></a>).</p>
 <div class="callout callout-style-default callout-tip callout-titled">
@@ -779,7 +830,10 @@ Dica
 <div class="callout-body-container callout-body">
 <p>Para garantir que o <code>rio</code> consiga ler absolutamente qualquer formato (incluindo SPSS, SAS, etc.), é recomendado instalar os pacotes auxiliares recomendados, rodando uma única vez:</p>
 <div class="cell">
+<details class="code-fold">
+<summary>Mostrar código-fonte</summary>
 <div class="sourceCode cell-code" id="cb23"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a>rio<span class="sc">::</span><span class="fu">install_formats</span>()</span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
 </div>
 <p>Assim, quando o <code>rio</code> for chamado a trabalhar, ele vai checar todos os formatos e instalar de uma só vez todos que faltarem no computador. Por isso, a metáfora “canivete suíço” se encaixa nas suas funções.</p>
 </div>
@@ -794,8 +848,11 @@ Dica
 <div class="no-row-height column-margin column-container"><div id="fn3"><p><sup>3</sup>&nbsp;A função <code>as_tibble()</code> também fica disponível ao carregar outros pacotes do <code>tidyverse</code>, como o <code>tidyr</code> ou o <code>dplyr</code>, que a reexportam do pacote <code>tibble</code>.</p></div></div><p>Como exemplo deste procedimento, será usado o dataframe criado na <a href="#sec-dataframes" class="quarto-xref"><span>Seção 5.1</span></a>: <code>dadosNeonatos</code>.</p>
 <p>Este é um conjunto de dados da classe <code>data.frame</code>, contendo 15 observações de 7 variáveis (colunas), que pode ser convertido a um <code>tibble</code>, usando a função <code>as_tibble()</code>:</p>
 <div class="cell">
+<details class="code-fold">
+<summary>Mostrar código-fonte</summary>
 <div class="sourceCode cell-code" id="cb24"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(tibble)</span>
 <span id="cb24-2"><a href="#cb24-2" aria-hidden="true" tabindex="-1"></a><span class="fu">as_tibble</span>(dadosNeonatos)</span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
 <div class="cell-output cell-output-stdout">
 <pre><code># A tibble: 15 × 7
       id peso_rn comp_rn sexo  tipo_parto idade_mae uti_neo
@@ -868,7 +925,10 @@ Em vez de ser um pacote único, ele é um “meta-pacote”, o que significa que
 </ol>
 <div class="no-row-height column-margin column-container"><div id="fn4"><p><sup>4</sup>&nbsp;O nome é uma referência ao famoso quadro do pintor belga René Magritte <a href="https://decorem.com.br/blogs/news/significado-da-obra-a-traicao-das-imagens-de-rene-magritte?srsltid=AfmBOoqG3gSMhNdnwgmQ3piepQPRSkJlXkNQjQv5mDq72QYRwub3vJKz"><em>La Trahison des images</em></a> <em>(Ceci n’est pas une pipe)</em>.</p></div><div id="fn5"><p><sup>5</sup>&nbsp;Além do <code>pipe</code>, indiretamente, embutido no <code>tidyverse</code>, existe o pipe nativo do R (<code>|&gt;</code>) que também pode ser usado com as mesmas funções do <code>%&gt;%</code>. No menu <em>Tools</em> &gt; <em>Global Options…</em> &gt; <em>Code</em> e marque a opção <code>Use native pipe operator |&gt;</code> para que o atalho <code>ctrl + shift + M</code> retorne sempe o pipe nativo. Desmarcado, retorna o pipe <code>magrittr</code>.</p></div></div><p>Quando o <code>tidyverse</code> é carregado, todos os pacotes embutidos nele, serão carregados.</p>
 <div class="cell">
+<details class="code-fold">
+<summary>Mostrar código-fonte</summary>
 <div class="sourceCode cell-code" id="cb26"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(tidyverse)</span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
 </div>
 <div class="callout callout-style-default callout-warning callout-titled" title="Conflito de funções ao carregar tidyverse">
 <div class="callout-header d-flex align-content-center">
@@ -916,7 +976,10 @@ As principais funções do <code>dplyr</code> são:</p>
 <p>Para ler arquivos do Excel (<code>.xlsx</code>), o pacote ideal é o <code>readxl</code>.<a href="#fn7" class="footnote-ref" id="fnref7" role="doc-noteref"><sup>7</sup></a> Ele é leve, rápido e não depende do Excel instalado. A função a ser usada é <code>read_excel()</code>. O objeto <code>mater</code> será utilizado para receber os dados <a href="#fn8" class="footnote-ref" id="fnref8" role="doc-noteref"><sup>8</sup></a>:</p>
 <div class="no-row-height column-margin column-container"><div id="fn7"><p><sup>7</sup>&nbsp;Poderia usar o pacote <code>rio</code> com a função <code>import()</code>:</p>
 <p><code>dados &lt;- rio::import("dados/dadosMater.xlsx")</code></p></div><div id="fn8"><p><sup>8</sup>&nbsp;O nome <code>mater</code> é uma escolha do autor, nesta seção. Em outros momentos, será denominado, simplesmente, <code>dados</code>. O nome do objeto é uma escolha pessoal.</p></div></div><div class="cell">
+<details class="code-fold">
+<summary>Mostrar código-fonte</summary>
 <div class="sourceCode cell-code" id="cb27"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a>mater <span class="ot">&lt;-</span> readxl<span class="sc">::</span><span class="fu">read_excel</span>(<span class="st">"dados/dadosMater.xlsx"</span>)</span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
 </div>
 <div class="callout callout-style-default callout-important callout-titled">
 <div class="callout-header d-flex align-content-center">
@@ -933,8 +996,11 @@ Importante
 </div>
 <p>Como rotina, em análise de dados, após a leitura é interessante explorar a estrutura dos dados. A função <code>as_tibble()</code> do pacote <code>tibble</code> é interessante para ver a estrutura dos dados:</p>
 <div class="cell">
+<details class="code-fold">
+<summary>Mostrar código-fonte</summary>
 <div class="sourceCode cell-code" id="cb28"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb28-1"><a href="#cb28-1" aria-hidden="true" tabindex="-1"></a>mater <span class="ot">&lt;-</span> tibble<span class="sc">::</span><span class="fu">as_tibble</span>(mater)</span>
 <span id="cb28-2"><a href="#cb28-2" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>(mater)</span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
 <div class="cell-output cell-output-stdout">
 <pre><code># A tibble: 1,368 × 30
       id idade_mae altura  peso ganho_peso anos_est   cor estado_civil renda
@@ -1024,16 +1090,25 @@ Importante
 <h3 data-number="5.6.2" class="anchored" data-anchor-id="selecionando-colunas"><span class="header-section-number">5.6.2</span> Selecionando colunas</h3>
 <p>A função <code>select ()</code> pode ser usada para escolher quais colunas (variáveis) entrarão na análise. Ela recebe como primeiro argumento o conjunto de dados e os demais argumentos são os nomes das colunas. O conjunto de dados <code>mater</code> contém 30 colunas e muitas podem ser removidas, dependendo do objetivo da análise.</p>
 <div class="cell">
+<details class="code-fold">
+<summary>Mostrar código-fonte</summary>
 <div class="sourceCode cell-code" id="cb30"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb30-1"><a href="#cb30-1" aria-hidden="true" tabindex="-1"></a>mater <span class="ot">&lt;-</span> dplyr<span class="sc">::</span><span class="fu">select</span>(mater, <span class="sc">-</span> obito, <span class="sc">-</span>hiv, <span class="sc">-</span>sifilis, <span class="sc">-</span>rubeola, <span class="sc">-</span>toxo)</span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
 </div>
 <p>Note que foi usado o sinal de menos (-) antes das variáveis, porque elas foram removidas. Também poderiam ser listadas as variáveis que permanecem que, automaticamente, as não listadas serão removidas.</p>
 <p>Outra maneira, pode ser colocando o número da coluna como abaixo, o sinal de subtração antes da função concatenar <code>c()</code> com os números das colunas a serem removidas (25 a 29):</p>
 <div class="cell">
+<details class="code-fold">
+<summary>Mostrar código-fonte</summary>
 <div class="sourceCode cell-code" id="cb31"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb31-1"><a href="#cb31-1" aria-hidden="true" tabindex="-1"></a>mater <span class="ot">&lt;-</span> dplyr<span class="sc">::</span><span class="fu">select</span>(mater, <span class="sc">-</span> <span class="fu">c</span>(<span class="dv">25</span><span class="sc">:</span><span class="dv">29</span>))</span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
 </div>
 <p>A função <code>str()</code> permite visualizar a nova estrutura:</p>
 <div class="cell">
+<details class="code-fold">
+<summary>Mostrar código-fonte</summary>
 <div class="sourceCode cell-code" id="cb32"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb32-1"><a href="#cb32-1" aria-hidden="true" tabindex="-1"></a><span class="fu">str</span>(mater)</span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
 <div class="cell-output cell-output-stdout">
 <pre><code>tibble [1,368 × 25] (S3: tbl_df/tbl/data.frame)
  $ id          : num [1:1368] 1 2 3 4 5 6 7 8 9 10 ...
@@ -1069,6 +1144,8 @@ Importante
 <h3 data-number="5.6.3" class="anchored" data-anchor-id="sec-newcol"><span class="header-section-number">5.6.3</span> Modificando e criando novas colunas</h3>
 <p>Para esta ação, usa-se a função <code>mutate()</code>. Por exemplo, todas as variáveis no <em>tibble</em> <code>mater</code> foram lidas como numéricas. Entretanto, as variáveis <code>cor</code>, <code>estado_civil</code>, <code>fumo</code>, <code>prenatal</code>, <code>droga</code>, <code>tipo_parto</code>, <code>sexo</code>, <code>uti-neo</code> e <code>inf_cong</code> são categóricas e devem ser convertidas para fator, usando a função <code>factor()</code> <a href="#fn10" class="footnote-ref" id="fnref10" role="doc-noteref"><sup>10</sup></a> associada a <code>mutate()</code>:</p>
 <div class="no-row-height column-margin column-container"><div id="fn10"><p><sup>10</sup>&nbsp;Veja também <a href="04-introducaoR.html#sec-fatores" class="quarto-xref"><span>Seção 4.6</span></a>.</p></div></div><div class="cell">
+<details class="code-fold">
+<summary>Mostrar código-fonte</summary>
 <div class="sourceCode cell-code" id="cb34"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb34-1"><a href="#cb34-1" aria-hidden="true" tabindex="-1"></a>mater <span class="ot">&lt;-</span> dplyr<span class="sc">::</span><span class="fu">mutate</span>(mater,</span>
 <span id="cb34-2"><a href="#cb34-2" aria-hidden="true" tabindex="-1"></a>                       <span class="at">cor =</span> <span class="fu">factor</span>(cor, </span>
 <span id="cb34-3"><a href="#cb34-3" aria-hidden="true" tabindex="-1"></a>                                    <span class="at">levels =</span> <span class="fu">c</span>(<span class="dv">1</span>,<span class="dv">2</span>), </span>
@@ -1097,10 +1174,14 @@ Importante
 <span id="cb34-26"><a href="#cb34-26" aria-hidden="true" tabindex="-1"></a>                       <span class="at">inf_cong =</span> <span class="fu">factor</span>(inf_cong, </span>
 <span id="cb34-27"><a href="#cb34-27" aria-hidden="true" tabindex="-1"></a>                                         <span class="at">levels =</span> <span class="fu">c</span>(<span class="dv">1</span>,<span class="dv">2</span>), </span>
 <span id="cb34-28"><a href="#cb34-28" aria-hidden="true" tabindex="-1"></a>                                         <span class="at">labels =</span> <span class="fu">c</span>(<span class="st">"sim"</span>, <span class="st">"não"</span>)))</span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
 </div>
 <p>O conjunto de dados está, agora, estruturado de forma correta.</p>
 <div class="cell">
+<details class="code-fold">
+<summary>Mostrar código-fonte</summary>
 <div class="sourceCode cell-code" id="cb35"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb35-1"><a href="#cb35-1" aria-hidden="true" tabindex="-1"></a><span class="fu">str</span>(mater)</span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
 <div class="cell-output cell-output-stdout">
 <pre><code>tibble [1,368 × 25] (S3: tbl_df/tbl/data.frame)
  $ id          : num [1:1368] 1 2 3 4 5 6 7 8 9 10 ...
@@ -1132,11 +1213,14 @@ Importante
 </div>
 <p>O Índice de Massa Corporal (IMC) é um cálculo que relaciona o peso e a altura de uma pessoa para avaliar se ela está com o peso ideal, abaixo do peso, acima do peso ou obesa. É uma ferramenta simples e amplamente utilizada na área da saúde para triagem e acompanhamento do estado nutricional. Para obter esse índice, serão utilizadas as variáveis peso e altura da gestante no início da gravidez. Como visto na <a href="04-introducaoR.html#sec-funcoes" class="quarto-xref"><span>Seção 4.4</span></a>, o cálculo do IMC é dado pela razão entre o peso em kg e a altura em metros elevada ao quadrado. Para criar uma nova coluna com a variável <code>imc</code>, pode-se também usar o <code>mutate()</code>.</p>
 <div class="cell">
+<details class="code-fold">
+<summary>Mostrar código-fonte</summary>
 <div class="sourceCode cell-code" id="cb37"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb37-1"><a href="#cb37-1" aria-hidden="true" tabindex="-1"></a>mater <span class="ot">&lt;-</span> dplyr<span class="sc">::</span><span class="fu">mutate</span>(mater,</span>
 <span id="cb37-2"><a href="#cb37-2" aria-hidden="true" tabindex="-1"></a>                       <span class="at">imc =</span> peso<span class="sc">/</span>altura<span class="sc">^</span><span class="dv">2</span>)</span>
 <span id="cb37-3"><a href="#cb37-3" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb37-4"><a href="#cb37-4" aria-hidden="true" tabindex="-1"></a>media_imc <span class="ot">&lt;-</span> <span class="fu">mean</span>(mater<span class="sc">$</span>imc, <span class="at">na.rm =</span><span class="cn">TRUE</span>)</span>
 <span id="cb37-5"><a href="#cb37-5" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(media_imc,<span class="dv">1</span>)</span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] 24.6</code></pre>
 </div>
@@ -1153,13 +1237,19 @@ Importante
 </ul>
 <p>Um recém-nascido é dito a termo quando a duração da gestação está entre 37 e 42 semanas incompletas. Para extrair do banco de dados <code>mater</code> os recém-nascidos a termo (<code>dados_termo</code>), pode-se usar a função <code>filter()</code>:</p>
 <div class="cell">
+<details class="code-fold">
+<summary>Mostrar código-fonte</summary>
 <div class="sourceCode cell-code" id="cb39"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb39-1"><a href="#cb39-1" aria-hidden="true" tabindex="-1"></a>dados_termo <span class="ot">&lt;-</span> dplyr<span class="sc">::</span><span class="fu">filter</span> (mater, ig<span class="sc">&gt;=</span><span class="dv">37</span> <span class="sc">&amp;</span> ig<span class="sc">&lt;</span><span class="dv">42</span>)</span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
 </div>
 <p>Observe que, agora, o conjunto de dados <code>dados_termo</code> tem 1084 linhas, número de recém-nascidos a termo do banco de dados original <code>mater</code> (1368). Logo, os recém nascidos a termo correspondem a 79.2% dos nascimentos, nesta maternidade.</p>
 <p><strong>Outro exemplo</strong></p>
 <p>Para selecionar apenas os meninos, nascidos a termo (<code>dados_termo</code>), codificados como <code>"masc"</code>, procede-se da seguinte maneira:</p>
 <div class="cell">
+<details class="code-fold">
+<summary>Mostrar código-fonte</summary>
 <div class="sourceCode cell-code" id="cb40"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb40-1"><a href="#cb40-1" aria-hidden="true" tabindex="-1"></a>dados_masc <span class="ot">&lt;-</span> dplyr<span class="sc">::</span><span class="fu">filter</span> (dados_termo, sexo <span class="sc">==</span> <span class="st">'masc'</span>)</span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
 </div>
 <div class="callout callout-style-default callout-tip callout-titled">
 <div class="callout-header d-flex align-content-center">
@@ -1179,11 +1269,14 @@ Alerta
 <h3 data-number="5.6.5" class="anchored" data-anchor-id="sumarizando-uma-coluna"><span class="header-section-number">5.6.5</span> Sumarizando uma coluna</h3>
 <p>Para resumir uma coluna, por exemplo, <code>dados_termo$peso_rn</code>, utilizando uma métrica de interesse, como média, mediana, desvio padrão, etc. (<a href="06-medidasResumidoras.html" class="quarto-xref"><span>Capítulo 6</span></a>), pode-se usar a função <code>summarise()</code>.</p>
 <div class="cell">
+<details class="code-fold">
+<summary>Mostrar código-fonte</summary>
 <div class="sourceCode cell-code" id="cb41"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb41-1"><a href="#cb41-1" aria-hidden="true" tabindex="-1"></a>resumo <span class="ot">&lt;-</span> dplyr<span class="sc">::</span><span class="fu">summarise</span>(dados_termo,</span>
 <span id="cb41-2"><a href="#cb41-2" aria-hidden="true" tabindex="-1"></a>  <span class="at">n =</span> <span class="fu">length</span> (id),</span>
 <span id="cb41-3"><a href="#cb41-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">media =</span> <span class="fu">mean</span>(peso_rn, <span class="at">na.rm =</span> <span class="cn">TRUE</span>),</span>
 <span id="cb41-4"><a href="#cb41-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">desvpad =</span> <span class="fu">sd</span>(peso_rn, <span class="at">na.rm =</span> <span class="cn">TRUE</span>))</span>
 <span id="cb41-5"><a href="#cb41-5" aria-hidden="true" tabindex="-1"></a>resumo</span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
 <div class="cell-output cell-output-stdout">
 <pre><code># A tibble: 1 × 3
       n media desvpad
@@ -1194,6 +1287,8 @@ Alerta
 <p>Muitas vezes, há necessidade de sumarizar uma coluna agrupada pelas categorias de uma segunda coluna. Por exemplo, peso dos recém-nascidos a termo por sexo. Para isso, além do <code>summarise()</code>, utilizamos também a função <code>group_by()</code>.<br>
 Para facilitar o trabalho, será usado o operador pipe que pode ser acionado digitando <code>|&gt;</code> ou usando o atalho <code>ctrl + shift + M</code>, como observado na <a href="#sec-printidyverse" class="quarto-xref"><span>Seção 5.4.2</span></a>. Em vez de passar o argumento para a função separadamente, é possível escrever o valor ou objeto e, em seguida, usar o <code>pipe</code> para convertê-lo como o argumento da função na mesma linha. Funciona como se o <code>pipe</code> jogasse o objeto dentro da função seguinte.</p>
 <div class="cell">
+<details class="code-fold">
+<summary>Mostrar código-fonte</summary>
 <div class="sourceCode cell-code" id="cb43"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb43-1"><a href="#cb43-1" aria-hidden="true" tabindex="-1"></a>resumo <span class="ot">&lt;-</span> dados_termo <span class="sc">|&gt;</span> </span>
 <span id="cb43-2"><a href="#cb43-2" aria-hidden="true" tabindex="-1"></a>  dplyr<span class="sc">::</span><span class="fu">group_by</span>(sexo) <span class="sc">|&gt;</span> </span>
 <span id="cb43-3"><a href="#cb43-3" aria-hidden="true" tabindex="-1"></a>  dplyr<span class="sc">::</span><span class="fu">summarise</span>(</span>
@@ -1201,6 +1296,7 @@ Para facilitar o trabalho, será usado o operador pipe que pode ser acionado dig
 <span id="cb43-5"><a href="#cb43-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">media =</span> <span class="fu">mean</span>(peso_rn, <span class="at">na.rm =</span> <span class="cn">TRUE</span>),</span>
 <span id="cb43-6"><a href="#cb43-6" aria-hidden="true" tabindex="-1"></a>    <span class="at">desvpad =</span> <span class="fu">sd</span>(peso_rn, <span class="at">na.rm =</span> <span class="cn">TRUE</span>))</span>
 <span id="cb43-7"><a href="#cb43-7" aria-hidden="true" tabindex="-1"></a>resumo</span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
 <div class="cell-output cell-output-stdout">
 <pre><code># A tibble: 2 × 4
   sexo      n media desvpad
@@ -1215,7 +1311,10 @@ Para facilitar o trabalho, será usado o operador pipe que pode ser acionado dig
 <p>A função <code>slice()</code> do pacote <code>dplyr</code> é usada para selecionar linhas específicas de um dataframe (ou <em>tibble</em>) com base em suas posições. Ela é bastante útil quando se quer extrair subconjuntos de dados sem usar condições lógicas, mas sim índices de linha.</p>
 <p>Diferente de <code>filter()</code>, que seleciona linhas baseado em condições, <code>slice()</code> usa números de linhas. Por exemplo, para visualizar as cinco primeiras linhas do conjunto de dados <code>dados_termo</code>, usa-se:</p>
 <div class="cell">
+<details class="code-fold">
+<summary>Mostrar código-fonte</summary>
 <div class="sourceCode cell-code" id="cb45"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb45-1"><a href="#cb45-1" aria-hidden="true" tabindex="-1"></a><span class="fu">slice</span>(dados_termo, <span class="dv">1</span><span class="sc">:</span><span class="dv">5</span>)</span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
 <div class="cell-output cell-output-stdout">
 <pre><code># A tibble: 5 × 26
      id idade_mae altura  peso ganho_peso anos_est cor        estado_civil renda
@@ -1233,9 +1332,12 @@ Para facilitar o trabalho, será usado o operador pipe que pode ser acionado dig
 </div>
 <p>A função <code>slice()</code> é compatível com agrupamentos, por exemplo, para selecionar os cinco primeiros casos do tibble <code>dados_termo</code> por <code>sexo</code>:</p>
 <div class="cell">
+<details class="code-fold">
+<summary>Mostrar código-fonte</summary>
 <div class="sourceCode cell-code" id="cb47"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb47-1"><a href="#cb47-1" aria-hidden="true" tabindex="-1"></a>dados_termo <span class="sc">|&gt;</span></span>
 <span id="cb47-2"><a href="#cb47-2" aria-hidden="true" tabindex="-1"></a>        <span class="fu">group_by</span>(sexo) <span class="sc">|&gt;</span> </span>
 <span id="cb47-3"><a href="#cb47-3" aria-hidden="true" tabindex="-1"></a>        <span class="fu">slice</span>(<span class="dv">1</span><span class="sc">:</span><span class="dv">5</span>)</span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
 <div class="cell-output cell-output-stdout">
 <pre><code># A tibble: 10 × 26
 # Groups:   sexo [2]
@@ -1262,7 +1364,10 @@ Para facilitar o trabalho, será usado o operador pipe que pode ser acionado dig
 <li><code>slice_head()</code>: que seleciona as primeiras <code>n</code> linhas.</li>
 </ul>
 <div class="cell">
+<details class="code-fold">
+<summary>Mostrar código-fonte</summary>
 <div class="sourceCode cell-code" id="cb49"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb49-1"><a href="#cb49-1" aria-hidden="true" tabindex="-1"></a><span class="fu">slice_head</span>(dados_termo, <span class="at">n =</span> <span class="dv">3</span>)</span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
 <div class="cell-output cell-output-stdout">
 <pre><code># A tibble: 3 × 26
      id idade_mae altura  peso ganho_peso anos_est cor        estado_civil renda
@@ -1281,7 +1386,10 @@ Para facilitar o trabalho, será usado o operador pipe que pode ser acionado dig
 </li>
 </ul>
 <div class="cell">
+<details class="code-fold">
+<summary>Mostrar código-fonte</summary>
 <div class="sourceCode cell-code" id="cb51"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb51-1"><a href="#cb51-1" aria-hidden="true" tabindex="-1"></a><span class="fu">slice_tail</span>(dados_termo, <span class="at">n =</span> <span class="dv">3</span>)</span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
 <div class="cell-output cell-output-stdout">
 <pre><code># A tibble: 3 × 26
      id idade_mae altura  peso ganho_peso anos_est cor    estado_civil renda
@@ -1299,18 +1407,24 @@ Para facilitar o trabalho, será usado o operador pipe que pode ser acionado dig
 <li><code>slice_sample()</code>: seleciona linhas aleatórias. Uma amostra de n = 200 será extraída do <code>tibble</code> <code>dados_termo</code>, como exemplo:</li>
 </ul>
 <div class="cell">
+<details class="code-fold">
+<summary>Mostrar código-fonte</summary>
 <div class="sourceCode cell-code" id="cb53"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb53-1"><a href="#cb53-1" aria-hidden="true" tabindex="-1"></a>dados_termo200 <span class="ot">&lt;-</span> dados_termo <span class="sc">|&gt;</span> <span class="fu">slice_sample</span>(<span class="at">n =</span> <span class="dv">200</span>)</span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
 </div>
 <ul>
 <li><code>slice_min()</code>: seleciona as linhas com os menores valores em uma coluna específica. Não ordena todo o dataframe, mas sim identifica e extrai as linhas que têm os menores valores na coluna indicada com <code>order_by</code>. Por exemplo, se o objetivo é extrarir do tibble dados_termo so cinco menores pesos ao nascer de cada sexo:</li>
 </ul>
 <div class="cell">
+<details class="code-fold">
+<summary>Mostrar código-fonte</summary>
 <div class="sourceCode cell-code" id="cb54"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb54-1"><a href="#cb54-1" aria-hidden="true" tabindex="-1"></a>dados_termo <span class="sc">|&gt;</span> </span>
 <span id="cb54-2"><a href="#cb54-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(peso_rn, sexo) <span class="sc">|&gt;</span> </span>
 <span id="cb54-3"><a href="#cb54-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">slice_min</span>(<span class="at">order_by =</span> peso_rn, </span>
 <span id="cb54-4"><a href="#cb54-4" aria-hidden="true" tabindex="-1"></a>            <span class="at">n =</span> <span class="dv">5</span>, </span>
 <span id="cb54-5"><a href="#cb54-5" aria-hidden="true" tabindex="-1"></a>            <span class="at">with_ties =</span> <span class="cn">TRUE</span>, </span>
 <span id="cb54-6"><a href="#cb54-6" aria-hidden="true" tabindex="-1"></a>            <span class="at">by =</span> sexo)</span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
 <div class="cell-output cell-output-stdout">
 <pre><code># A tibble: 10 × 2
    peso_rn sexo 
@@ -1343,6 +1457,8 @@ Exercício
 <p>Verificar a média e o desvio padrão dos pesos dos recém-nascidos a termo de mães fumantes e não fumantes, por sexo.</p>
 <p><u>Resposta</u></p>
 <div class="cell">
+<details class="code-fold">
+<summary>Mostrar código-fonte</summary>
 <div class="sourceCode cell-code" id="cb56"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb56-1"><a href="#cb56-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Partindo do conjunto de dados `dados_termo` (recém-nascidos a termo), tem-se:</span></span>
 <span id="cb56-2"><a href="#cb56-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb56-3"><a href="#cb56-3" aria-hidden="true" tabindex="-1"></a>resumo <span class="ot">&lt;-</span> readxl<span class="sc">::</span><span class="fu">read_excel</span>(<span class="st">"dados/dadosMater.xlsx"</span>) <span class="sc">|&gt;</span>  </span>
@@ -1360,6 +1476,7 @@ Exercício
 <span id="cb56-15"><a href="#cb56-15" aria-hidden="true" tabindex="-1"></a>                   <span class="at">.groups =</span> <span class="st">"drop_last"</span>)</span>
 <span id="cb56-16"><a href="#cb56-16" aria-hidden="true" tabindex="-1"></a>                </span>
 <span id="cb56-17"><a href="#cb56-17" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>(resumo)</span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
 <div class="cell-output cell-output-stdout">
 <pre><code># A tibble: 4 × 4
 # Groups:   sexo [2]
@@ -1380,6 +1497,8 @@ Exercício
 Por padrão, a função coloca os dados em ordem crescente, mas é possível alterar e organizar em ordem decrescente usando a função <code>desc()</code>, que recebe o nome da coluna como argumento e ordena os valores em ordem decrescente.</p>
 <p>Por exemplo, a renda familiar das parturientes será ordenada de forma ascendente. Em primeiro lugar, apenas como exercício, a renda familiar em salários mínimos será convertida em reais, tomando como base o valor de 2026 de 1621 reais. Após, a variável <code>renda</code> será colocada em ordem crescente com a função <code>arrange()</code>. A seguir, usando as funções <code>slice_head()</code> e <code>slice_tail()</code>, se verificará as 5 menores e as 5 maiores rendas que serão atribuídos a dois objetos (<code>menores</code> e <code>maiores</code>). Estes vão ser exibidos juntos, usando a função <code>bind_rows()</code>, também do <code>dplyr</code>:</p>
 <div class="cell">
+<details class="code-fold">
+<summary>Mostrar código-fonte</summary>
 <div class="sourceCode cell-code" id="cb58"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb58-1"><a href="#cb58-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Cinco menores salários em ordem crescente</span></span>
 <span id="cb58-2"><a href="#cb58-2" aria-hidden="true" tabindex="-1"></a>menores <span class="ot">&lt;-</span> mater <span class="sc">|&gt;</span> <span class="fu">select</span>(renda) <span class="sc">|&gt;</span> </span>
 <span id="cb58-3"><a href="#cb58-3" aria-hidden="true" tabindex="-1"></a>    <span class="fu">mutate</span>(<span class="at">renda =</span> renda <span class="sc">*</span><span class="fl">1621.00</span>) <span class="sc">|&gt;</span> </span>
@@ -1392,6 +1511,7 @@ Por padrão, a função coloca os dados em ordem crescente, mas é possível alt
 <span id="cb58-10"><a href="#cb58-10" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb58-11"><a href="#cb58-11" aria-hidden="true" tabindex="-1"></a><span class="co"># Exibição</span></span>
 <span id="cb58-12"><a href="#cb58-12" aria-hidden="true" tabindex="-1"></a><span class="fu">bind_rows</span>(menores, maiores)</span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
 <div class="cell-output cell-output-stdout">
 <pre><code># A tibble: 10 × 1
     renda
@@ -1421,7 +1541,10 @@ Por padrão, a função coloca os dados em ordem crescente, mas é possível alt
 <p>Quando o argumento <code>name</code> é omitido, a função retorna <em>n</em> como nome padrão.</p>
 <p>Usando o dataframe <code>mater</code>, a função <code>count()</code> irá contar o número de parturientes fumantes, variável dicotômica <code>fumo</code>:</p>
 <div class="cell">
+<details class="code-fold">
+<summary>Mostrar código-fonte</summary>
 <div class="sourceCode cell-code" id="cb60"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb60-1"><a href="#cb60-1" aria-hidden="true" tabindex="-1"></a><span class="fu">count</span>(mater, fumo)</span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
 <div class="cell-output cell-output-stdout">
 <pre><code># A tibble: 2 × 2
   fumo      n
@@ -1443,6 +1566,8 @@ Exercício
 <p>Calcule o percentual de partos cesáreos no <em>tibble</em> <code>mater</code>.</p>
 <p><u>Resposta</u></p>
 <div class="cell">
+<details class="code-fold">
+<summary>Mostrar código-fonte</summary>
 <div class="sourceCode cell-code" id="cb62"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb62-1"><a href="#cb62-1" aria-hidden="true" tabindex="-1"></a>mater <span class="ot">&lt;-</span> readxl<span class="sc">::</span><span class="fu">read_excel</span>(<span class="st">"dados/dadosMater.xlsx"</span>) <span class="sc">|&gt;</span> </span>
 <span id="cb62-2"><a href="#cb62-2" aria-hidden="true" tabindex="-1"></a>  dplyr<span class="sc">::</span><span class="fu">select</span>(tipo_parto) <span class="sc">|&gt;</span> </span>
 <span id="cb62-3"><a href="#cb62-3" aria-hidden="true" tabindex="-1"></a>  dplyr<span class="sc">::</span><span class="fu">mutate</span>(<span class="at">tipo_parto =</span> <span class="fu">factor</span>(tipo_parto, </span>
@@ -1451,12 +1576,16 @@ Exercício
 <span id="cb62-6"><a href="#cb62-6" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb62-7"><a href="#cb62-7" aria-hidden="true" tabindex="-1"></a>tab <span class="ot">&lt;-</span> <span class="fu">with</span>(<span class="at">data =</span> mater, <span class="fu">table</span>(tipo_parto))</span>
 <span id="cb62-8"><a href="#cb62-8" aria-hidden="true" tabindex="-1"></a><span class="fu">addmargins</span>(tab)</span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
 <div class="cell-output cell-output-stdout">
 <pre><code>tipo_parto
  normal cesareo     Sum 
     813     555    1368 </code></pre>
 </div>
+<details class="code-fold">
+<summary>Mostrar código-fonte</summary>
 <div class="sourceCode cell-code" id="cb64"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb64-1"><a href="#cb64-1" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(<span class="fu">prop.table</span>(tab), <span class="dv">3</span>)</span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
 <div class="cell-output cell-output-stdout">
 <pre><code>tipo_parto
  normal cesareo 
@@ -1489,18 +1618,24 @@ Exercício
 </ul>
 <p>Como exemplo, será modificada a ordem de como a variável <code>tipo_parto</code> será apresentada. Para ver a ordem dos níveis, pode-se usar:</p>
 <div class="cell">
+<details class="code-fold">
+<summary>Mostrar código-fonte</summary>
 <div class="sourceCode cell-code" id="cb66"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb66-1"><a href="#cb66-1" aria-hidden="true" tabindex="-1"></a><span class="fu">levels</span>(mater<span class="sc">$</span>tipo_parto)</span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] "normal"  "cesareo"</code></pre>
 </div>
 </div>
 <p>Ou seja, o parto normal está colocado antes do cesáreo Como é uma variável dicotômica, basta inverter a ordem, usando a função <code>fct_rev()</code>:</p>
 <div class="cell">
+<details class="code-fold">
+<summary>Mostrar código-fonte</summary>
 <div class="sourceCode cell-code" id="cb68"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb68-1"><a href="#cb68-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(forcats)</span>
 <span id="cb68-2"><a href="#cb68-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb68-3"><a href="#cb68-3" aria-hidden="true" tabindex="-1"></a>mater<span class="sc">$</span>tipo_parto <span class="ot">&lt;-</span> <span class="fu">fct_rev</span>(mater<span class="sc">$</span>tipo_parto)</span>
 <span id="cb68-4"><a href="#cb68-4" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb68-5"><a href="#cb68-5" aria-hidden="true" tabindex="-1"></a><span class="fu">levels</span>(mater<span class="sc">$</span>tipo_parto)</span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] "cesareo" "normal" </code></pre>
 </div>
@@ -1510,17 +1645,26 @@ Exercício
 <h2 data-number="5.8" class="anchored" data-anchor-id="manipulação-de-datas"><span class="header-section-number">5.8</span> Manipulação de datas</h2>
 <p>Originalmente, todos os que trabalham com o R queixavam-se de como era frustrante trabalhar com datas. Era um processo que causava grande perda de tempo nas análises. O pacote <code>lubridate</code> <span class="citation" data-cites="grolemund2011dates">(<a href="#ref-grolemund2011dates" role="doc-biblioref">13</a>)</span> foi criado para simplificar ao máximo a leitura de datas e extração de informações das mesmas.</p>
 <div class="cell">
+<details class="code-fold">
+<summary>Mostrar código-fonte</summary>
 <div class="sourceCode cell-code" id="cb70"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb70-1"><a href="#cb70-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(lubridate)</span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
 </div>
 <p>Quando o <code>lubridate</code> é carregado aparece uma mensagem, avisando que alguns nomes de funções também estão contidas no pacote base do R.<br>
 Para evitar confusões e verificar que as funções corretas estão sendo usadas, usa-se o duplo dois pontos (<code>::</code>) antes do nome da função, precedido do nome do pacote, por exemplo: <code>lubridate::date()</code>.</p>
 <p>Para obter a data atual ou a data-hora, você pode usar as funções <code>today()</code> ou <code>now()</code>:</p>
 <div class="cell">
+<details class="code-fold">
+<summary>Mostrar código-fonte</summary>
 <div class="sourceCode cell-code" id="cb71"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb71-1"><a href="#cb71-1" aria-hidden="true" tabindex="-1"></a><span class="fu">today</span>()</span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] "2026-08-11"</code></pre>
 </div>
+<details class="code-fold">
+<summary>Mostrar código-fonte</summary>
 <div class="sourceCode cell-code" id="cb73"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb73-1"><a href="#cb73-1" aria-hidden="true" tabindex="-1"></a><span class="fu">now</span>()</span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] "2026-08-11 18:47:24 -03"</code></pre>
 </div>
@@ -1529,27 +1673,39 @@ Para evitar confusões e verificar que as funções corretas estão sendo usadas
 <h3 data-number="5.8.1" class="anchored" data-anchor-id="convertendo-strings-ou-caractere-para-data"><span class="header-section-number">5.8.1</span> Convertendo <em>strings</em> ou caractere para data</h3>
 <p>Para converter <em>string</em> ou caracteres em datas, basta executar funções específicas adequadas aos dados. Elas determinam automaticamente o formato quando você especifica a ordem do componente. Para usá-los, identifique a ordem em que o ano, o mês e o dia aparecem em suas datas e, em seguida, organize “y”, “m” e “d” na mesma ordem. Isso lhe dá o nome da função do <code>lubridate</code> que analisará a data. Por exemplo, suponhamos a data de 25/12/2022:</p>
 <div class="cell">
+<details class="code-fold">
+<summary>Mostrar código-fonte</summary>
 <div class="sourceCode cell-code" id="cb75"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb75-1"><a href="#cb75-1" aria-hidden="true" tabindex="-1"></a>natal <span class="ot">&lt;-</span> <span class="st">"25/12/2022"</span></span>
 <span id="cb75-2"><a href="#cb75-2" aria-hidden="true" tabindex="-1"></a>natal</span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] "25/12/2022"</code></pre>
 </div>
 </div>
 <p>Aparentemente, o <em>R</em> aceitou a informação como uma data. Entretanto, se for verificada a classe do objeto, tem-se:</p>
 <div class="cell">
+<details class="code-fold">
+<summary>Mostrar código-fonte</summary>
 <div class="sourceCode cell-code" id="cb77"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb77-1"><a href="#cb77-1" aria-hidden="true" tabindex="-1"></a><span class="fu">class</span>(natal)</span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] "character"</code></pre>
 </div>
 </div>
 <p>Estando como caractere, esta data não poderá ser usada em operações com datas, pois necessitaria estar como uma classe <code>date</code>. Para converte-la, usa-se a função <code>dmy()</code>:</p>
 <div class="cell">
+<details class="code-fold">
+<summary>Mostrar código-fonte</summary>
 <div class="sourceCode cell-code" id="cb79"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb79-1"><a href="#cb79-1" aria-hidden="true" tabindex="-1"></a>natal <span class="ot">&lt;-</span> <span class="fu">dmy</span>(natal)</span>
 <span id="cb79-2"><a href="#cb79-2" aria-hidden="true" tabindex="-1"></a>natal</span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] "2022-12-25"</code></pre>
 </div>
+<details class="code-fold">
+<summary>Mostrar código-fonte</summary>
 <div class="sourceCode cell-code" id="cb81"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb81-1"><a href="#cb81-1" aria-hidden="true" tabindex="-1"></a><span class="fu">class</span>(natal)</span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] "Date"</code></pre>
 </div>
@@ -1557,23 +1713,35 @@ Para evitar confusões e verificar que as funções corretas estão sendo usadas
 <p>Dessa forma, a data, agora está sendo reconhecida pelo <em>R</em> como <code>date</code>. É sempre importante verificar a classe da data.</p>
 <p>Às vezes, as datas escritas estão com o mês abreviado, como 25/dez/2022. O procedimento é o mesmo</p>
 <div class="cell">
+<details class="code-fold">
+<summary>Mostrar código-fonte</summary>
 <div class="sourceCode cell-code" id="cb83"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb83-1"><a href="#cb83-1" aria-hidden="true" tabindex="-1"></a>minha.data <span class="ot">&lt;-</span> <span class="st">"25/dez/2022"</span></span>
 <span id="cb83-2"><a href="#cb83-2" aria-hidden="true" tabindex="-1"></a>minha.data</span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] "25/dez/2022"</code></pre>
 </div>
+<details class="code-fold">
+<summary>Mostrar código-fonte</summary>
 <div class="sourceCode cell-code" id="cb85"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb85-1"><a href="#cb85-1" aria-hidden="true" tabindex="-1"></a><span class="fu">class</span> (minha.data)</span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] "character"</code></pre>
 </div>
 </div>
 <div class="cell">
+<details class="code-fold">
+<summary>Mostrar código-fonte</summary>
 <div class="sourceCode cell-code" id="cb87"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb87-1"><a href="#cb87-1" aria-hidden="true" tabindex="-1"></a>minha.data <span class="ot">&lt;-</span> <span class="fu">dmy</span>(minha.data)</span>
 <span id="cb87-2"><a href="#cb87-2" aria-hidden="true" tabindex="-1"></a>minha.data</span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] "2022-12-25"</code></pre>
 </div>
+<details class="code-fold">
+<summary>Mostrar código-fonte</summary>
 <div class="sourceCode cell-code" id="cb89"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb89-1"><a href="#cb89-1" aria-hidden="true" tabindex="-1"></a><span class="fu">class</span> (minha.data)</span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] "Date"</code></pre>
 </div>
@@ -1591,16 +1759,22 @@ Para evitar confusões e verificar que as funções corretas estão sendo usadas
 </ul>
 <p>Por exemplo, usando a data de nascimento (<code>dn</code>) de um dos netos do autor:</p>
 <div class="cell">
+<details class="code-fold">
+<summary>Mostrar código-fonte</summary>
 <div class="sourceCode cell-code" id="cb91"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb91-1"><a href="#cb91-1" aria-hidden="true" tabindex="-1"></a>dn <span class="ot">&lt;-</span> <span class="fu">dmy</span>(<span class="st">"06/06/2018"</span>)</span>
 <span id="cb91-2"><a href="#cb91-2" aria-hidden="true" tabindex="-1"></a><span class="fu">year</span>(dn)</span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] 2018</code></pre>
 </div>
 </div>
 <p>Para acrescentar um horário ao objeto data de nascimento (<code>dn</code>)<a href="#fn11" class="footnote-ref" id="fnref11" role="doc-noteref"><sup>11</sup></a>:</p>
 <div class="no-row-height column-margin column-container"><div id="fn11"><p><sup>11</sup>&nbsp;UTC = Coordinated Universal Time</p></div></div><div class="cell">
+<details class="code-fold">
+<summary>Mostrar código-fonte</summary>
 <div class="sourceCode cell-code" id="cb93"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb93-1"><a href="#cb93-1" aria-hidden="true" tabindex="-1"></a><span class="fu">hour</span>(dn) <span class="ot">&lt;-</span> <span class="dv">18</span></span>
 <span id="cb93-2"><a href="#cb93-2" aria-hidden="true" tabindex="-1"></a>dn</span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] "2018-06-06 18:00:00 UTC"</code></pre>
 </div>
@@ -1610,14 +1784,19 @@ Para evitar confusões e verificar que as funções corretas estão sendo usadas
 <h3 data-number="5.8.2" class="anchored" data-anchor-id="juntando-componentes-de-datas"><span class="header-section-number">5.8.2</span> Juntando componentes de datas</h3>
 <p>Para juntar componentes de datas e horas, pode-se utilizar as funções <code>make_date()</code> e <code>make_datetime()</code>. Em muitos arquivos, os componentes da data estão em colunas diferentes e há necessidade de juntá-los em uma única coluna para compor a data:</p>
 <div class="cell">
+<details class="code-fold">
+<summary>Mostrar código-fonte</summary>
 <div class="sourceCode cell-code" id="cb95"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb95-1"><a href="#cb95-1" aria-hidden="true" tabindex="-1"></a>felix <span class="ot">&lt;-</span> <span class="fu">make_date</span>(<span class="at">year =</span> <span class="dv">2018</span>, <span class="at">month =</span> <span class="dv">06</span>, <span class="at">day =</span> <span class="dv">06</span>)</span>
 <span id="cb95-2"><a href="#cb95-2" aria-hidden="true" tabindex="-1"></a>felix</span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] "2018-06-06"</code></pre>
 </div>
 </div>
 <p>Para juntar ano, mês, dia, hora e minuto:</p>
 <div class="cell">
+<details class="code-fold">
+<summary>Mostrar código-fonte</summary>
 <div class="sourceCode cell-code" id="cb97"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb97-1"><a href="#cb97-1" aria-hidden="true" tabindex="-1"></a>minha.data <span class="ot">&lt;-</span> <span class="fu">make_datetime</span>(<span class="at">year =</span> <span class="dv">2018</span>, </span>
 <span id="cb97-2"><a href="#cb97-2" aria-hidden="true" tabindex="-1"></a>                            <span class="at">month =</span> <span class="dv">06</span>, </span>
 <span id="cb97-3"><a href="#cb97-3" aria-hidden="true" tabindex="-1"></a>                            <span class="at">day =</span> <span class="dv">06</span>, </span>
@@ -1625,6 +1804,7 @@ Para evitar confusões e verificar que as funções corretas estão sendo usadas
 <span id="cb97-5"><a href="#cb97-5" aria-hidden="true" tabindex="-1"></a>                            <span class="at">min =</span> <span class="dv">00</span>, </span>
 <span id="cb97-6"><a href="#cb97-6" aria-hidden="true" tabindex="-1"></a>                            <span class="at">sec =</span> <span class="dv">15</span>)</span>
 <span id="cb97-7"><a href="#cb97-7" aria-hidden="true" tabindex="-1"></a>minha.data</span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] "2018-06-06 18:00:15 UTC"</code></pre>
 </div>
@@ -1634,37 +1814,58 @@ Para evitar confusões e verificar que as funções corretas estão sendo usadas
 <h3 data-number="5.8.3" class="anchored" data-anchor-id="extraindo-componentes-de-datas"><span class="header-section-number">5.8.3</span> Extraindo componentes de datas</h3>
 <p>Quando temos objetos do tipo POSIXt<a href="#fn12" class="footnote-ref" id="fnref12" role="doc-noteref"><sup>12</sup></a> podemos extrair componentes ou elementos deles. Para isso são usadas algumas funções específicas do pacote <code>lubridate</code> como mostrado a seguir.</p>
 <div class="no-row-height column-margin column-container"><div id="fn12"><p><sup>12</sup>&nbsp;POSIXt é uma classe de objetos do R que representa datas e horas. POSIXt significa Portable Operating System Interface for Unix Time, que é um padrão para medir o tempo em segundos desde 1 de janeiro de 1970. Existem duas formas internas de implementar POSIXt: POSIXct e POSIXlt. POSIXct armazena os segundos desde a época UNIX e POSIXlt armazena uma lista de dia, mês, ano, hora, minuto, segundo, etc.</p></div></div><div class="cell">
+<details class="code-fold">
+<summary>Mostrar código-fonte</summary>
 <div class="sourceCode cell-code" id="cb99"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb99-1"><a href="#cb99-1" aria-hidden="true" tabindex="-1"></a>data <span class="ot">&lt;-</span> <span class="fu">now</span>()</span>
 <span id="cb99-2"><a href="#cb99-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb99-3"><a href="#cb99-3" aria-hidden="true" tabindex="-1"></a><span class="fu">year</span>(data)            <span class="co"># Extrai o ano</span></span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] 2026</code></pre>
 </div>
+<details class="code-fold">
+<summary>Mostrar código-fonte</summary>
 <div class="sourceCode cell-code" id="cb101"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb101-1"><a href="#cb101-1" aria-hidden="true" tabindex="-1"></a><span class="fu">month</span>(data)           <span class="co"># Extrai o mês</span></span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] 8</code></pre>
 </div>
+<details class="code-fold">
+<summary>Mostrar código-fonte</summary>
 <div class="sourceCode cell-code" id="cb103"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb103-1"><a href="#cb103-1" aria-hidden="true" tabindex="-1"></a><span class="fu">week</span>(data)            <span class="co"># Extrai a semana</span></span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] 32</code></pre>
 </div>
+<details class="code-fold">
+<summary>Mostrar código-fonte</summary>
 <div class="sourceCode cell-code" id="cb105"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb105-1"><a href="#cb105-1" aria-hidden="true" tabindex="-1"></a><span class="fu">day</span>(data)             <span class="co"># Extrai o dia</span></span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] 11</code></pre>
 </div>
+<details class="code-fold">
+<summary>Mostrar código-fonte</summary>
 <div class="sourceCode cell-code" id="cb107"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb107-1"><a href="#cb107-1" aria-hidden="true" tabindex="-1"></a><span class="fu">minute</span>(data)          <span class="co"># Extrai o minuto</span></span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] 47</code></pre>
 </div>
+<details class="code-fold">
+<summary>Mostrar código-fonte</summary>
 <div class="sourceCode cell-code" id="cb109"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb109-1"><a href="#cb109-1" aria-hidden="true" tabindex="-1"></a><span class="fu">second</span>(data)          <span class="co"># Extrai o segundo</span></span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] 25.03393</code></pre>
 </div>
 </div>
 <p>Para verificar o número de dias tem em um determinado mês, usa-se a função <code>days_in_month()</code>:</p>
 <div class="cell">
+<details class="code-fold">
+<summary>Mostrar código-fonte</summary>
 <div class="sourceCode cell-code" id="cb111"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb111-1"><a href="#cb111-1" aria-hidden="true" tabindex="-1"></a> data1 <span class="ot">&lt;-</span> <span class="fu">dmy</span>(<span class="st">"25/02/2000"</span>)</span>
 <span id="cb111-2"><a href="#cb111-2" aria-hidden="true" tabindex="-1"></a> <span class="fu">days_in_month</span>(data1)          </span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
 <div class="cell-output cell-output-stdout">
 <pre><code>Feb 
  29 </code></pre>
@@ -1675,44 +1876,68 @@ Para evitar confusões e verificar que as funções corretas estão sendo usadas
 <h3 data-number="5.8.4" class="anchored" data-anchor-id="operações-com-datas"><span class="header-section-number">5.8.4</span> Operações com datas</h3>
 <p>O pacote <code>lubridate</code> possui funções de duração e de período para manipular as datas. As funções de duração calculam o número de segundos correspondentes a um determinado intervalo de tempo (por exemplo, dias, horas ou minutos). As funções de duração não levam em consideração anos bissextos e horário de verão, enquanto as funções de período consideram esses fatores.</p>
 <div class="cell">
+<details class="code-fold">
+<summary>Mostrar código-fonte</summary>
 <div class="sourceCode cell-code" id="cb113"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb113-1"><a href="#cb113-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ddays</span> (<span class="dv">1</span>)           <span class="co"># Número de segundos em 1 dia</span></span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] "86400s (~1 days)"</code></pre>
 </div>
+<details class="code-fold">
+<summary>Mostrar código-fonte</summary>
 <div class="sourceCode cell-code" id="cb115"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb115-1"><a href="#cb115-1" aria-hidden="true" tabindex="-1"></a><span class="fu">dhours</span> (<span class="dv">1</span>)          <span class="co"># Número de segundos em 1 hora</span></span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] "3600s (~1 hours)"</code></pre>
 </div>
+<details class="code-fold">
+<summary>Mostrar código-fonte</summary>
 <div class="sourceCode cell-code" id="cb117"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb117-1"><a href="#cb117-1" aria-hidden="true" tabindex="-1"></a><span class="fu">dminutes</span> (<span class="dv">1</span>)        <span class="co"># Número de segundos em 1 minuto</span></span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] "60s (~1 minutes)"</code></pre>
 </div>
+<details class="code-fold">
+<summary>Mostrar código-fonte</summary>
 <div class="sourceCode cell-code" id="cb119"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb119-1"><a href="#cb119-1" aria-hidden="true" tabindex="-1"></a><span class="fu">days</span> (<span class="dv">5</span>)            <span class="co"># Cria um período de 5 dias</span></span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] "5d 0H 0M 0S"</code></pre>
 </div>
+<details class="code-fold">
+<summary>Mostrar código-fonte</summary>
 <div class="sourceCode cell-code" id="cb121"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb121-1"><a href="#cb121-1" aria-hidden="true" tabindex="-1"></a><span class="fu">weeks</span> (<span class="dv">5</span>)           <span class="co"># Cria um período de 5 semanas</span></span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] "35d 0H 0M 0S"</code></pre>
 </div>
 </div>
 <p>Suponha-se que haja necessidade de saber em qual dia cairá após acrescentarmos 5 semanas à <code>data1</code> (25/02/2000), criada acima:</p>
 <div class="cell">
+<details class="code-fold">
+<summary>Mostrar código-fonte</summary>
 <div class="sourceCode cell-code" id="cb123"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb123-1"><a href="#cb123-1" aria-hidden="true" tabindex="-1"></a>data1 <span class="sc">+</span> <span class="fu">weeks</span> (<span class="dv">5</span>)           </span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] "2000-03-31"</code></pre>
 </div>
 </div>
 <p>Adicionando 1 ano à <code>data1</code> (25/02/2000) com uma função de duração, tem-se:</p>
 <div class="cell">
+<details class="code-fold">
+<summary>Mostrar código-fonte</summary>
 <div class="sourceCode cell-code" id="cb125"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb125-1"><a href="#cb125-1" aria-hidden="true" tabindex="-1"></a>data1 <span class="sc">+</span> <span class="fu">dyears</span> (<span class="dv">1</span>)           </span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] "2001-02-24 06:00:00 UTC"</code></pre>
 </div>
 </div>
 <p>Se for adicionado um ano à mesma data, mas agora com uma função de período, tem-se:</p>
 <div class="cell">
+<details class="code-fold">
+<summary>Mostrar código-fonte</summary>
 <div class="sourceCode cell-code" id="cb127"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb127-1"><a href="#cb127-1" aria-hidden="true" tabindex="-1"></a>data1 <span class="sc">+</span> <span class="fu">years</span> (<span class="dv">1</span>)           </span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] "2001-02-25"</code></pre>
 </div>
@@ -1721,10 +1946,13 @@ Para evitar confusões e verificar que as funções corretas estão sendo usadas
 <h4 data-number="5.8.4.1" class="anchored" data-anchor-id="intervalo-de-tempo-entre-datas"><span class="header-section-number">5.8.4.1</span> Intervalo de tempo entre datas</h4>
 <p>Um intervalo de tempo pode ser obtido a partir de uma <strong>data inicial</strong> e uma <strong>data final</strong>. Suponha que uma gestante tenha como data da sua última menstruação 04/10/2022 e o bebê tenha nascido em 30/06/2023. Qual a idade gestacional em dias? A sintaxe para calcular um intervalo é dada pela subtração das duas datas:</p>
 <div class="cell">
+<details class="code-fold">
+<summary>Mostrar código-fonte</summary>
 <div class="sourceCode cell-code" id="cb129"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb129-1"><a href="#cb129-1" aria-hidden="true" tabindex="-1"></a>data.inicial <span class="ot">&lt;-</span> <span class="fu">dmy</span>(<span class="st">"04/10/2022"</span>)</span>
 <span id="cb129-2"><a href="#cb129-2" aria-hidden="true" tabindex="-1"></a>data.final <span class="ot">&lt;-</span> <span class="fu">dmy</span>(<span class="st">"30/06/2023"</span>)</span>
 <span id="cb129-3"><a href="#cb129-3" aria-hidden="true" tabindex="-1"></a>idade_gesta <span class="ot">&lt;-</span> data.final <span class="sc">-</span> data.inicial</span>
 <span id="cb129-4"><a href="#cb129-4" aria-hidden="true" tabindex="-1"></a>idade_gesta</span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
 <div class="cell-output cell-output-stdout">
 <pre><code>Time difference of 269 days</code></pre>
 </div>

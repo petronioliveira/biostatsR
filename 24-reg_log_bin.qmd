@@ -1,0 +1,1043 @@
+# Regressão Logística Binária {#sec-reglogbin}
+
+## Pacotes usados neste capítulo
+
+Os seguintes pacotes devem estar instalados e carregados. Para evitar conflitos de nomes (por exemplo, o `MASS` mascara a função `select()` do `dplyr`), neste capítulo `select()` e `filter()` são sempre chamadas com o prefixo `dplyr::`. O pacote `rms`, usado na validação por *bootstrap* e na calibração, é carregado na seção de validação.
+
+```{r}
+#| message: false
+#| warning: false
+
+if(!require("pacman")){install.packages("pacman")} 
+pacman::p_load(car,
+               flextable,
+               gigs,
+               ggrepel,
+               kableExtra,
+               knitr,
+               logistf,
+               pROC,
+               readxl,
+               ResourceSelection,
+               rio,
+               tibble,
+               tidyverse)
+```
+
+## Introdução
+
+Os dois modelos de regressão mais comuns são a regressão linear e a regressão logística. A regressão linear modela uma média e exige uma variável dependente (VD) numérica contínua; na regressão logística, a VD é categórica. Em ambas, as variáveis independentes (VI) podem ser numéricas ou categóricas [^24-rlb_revisado2-1].
+
+[^24-rlb_revisado2-1]: As variáveis categóricas podem entrar normalmente no modelo, desde que codificadas (ex.: variáveis *dummy*).
+
+A **regressão logística** pode ser classificada em três tipos:
+
+1.  **Regressão Logística Binária** – é usada quando a VD é categórica nominal dicotômica (sim/não, morto/vivo, doente/não doente etc.).
+
+2.  **Regressão Logística Multinomial** – é usada quando a VD é categórica nominal com 3 ou mais níveis, sem ordem natural (ex.: tipo sanguíneo, meio de transporte utilizado, cor preferida).
+
+3.  **Regressão Logística Ordinal** – é usada quando a VD tem 3 ou mais níveis com uma ordem natural (ex.: estágio do câncer, intensidade da dor classificada em leve/moderada/intensa, tabagismo classificado em nunca fumou/ex-fumante/fumante).
+
+## Fundamentos da regressão logística binária
+
+A regressão logística binária (RLB) é utilizada quando o objetivo é estimar a probabilidade de um indivíduo pertencer a uma das duas categorias possíveis de uma variável resposta dicotômica (0 ou 1), a partir de uma ou mais variáveis preditoras, que podem ser contínuas ou categóricas. Em outras palavras, a RLB é um modelo estatístico que descreve a relação entre uma variável dependente binária e um conjunto de variáveis independentes, produzindo estimativas da probabilidade de ocorrência do evento de interesse, como observado na @fig-mod_rlb, no caso do naufrágio do navio Titanic, em 1912 [@wikipedia2025titanic]. O modelo foi desenvolvido pelo estatístico britânico David Cox (1924–2022) para a análise de desfechos binários [@cox1958regression]. A regressão logística binária integra a família dos Modelos Lineares Generalizados (GLM), assumindo distribuição binomial para a variável resposta e empregando a função de ligação logit. [@nelder1972generalized].
+
+![Exemplo onde se pode aplicar a RLB](images/modelo_rlb.png){#fig-mod_rlb fig-align="center" width="10cm"}
+
+### Do modelo linear ao logit
+
+A regressão linear simples (RLS) estima a relação entre uma **variável dependente quantitativa contínua (Y)** e uma **variável explicativa (X)**. Por exemplo, a relação entre o comprimento (Y) e a idade (X) de crianças é estimada pelo método dos *Mínimos Quadrados Ordinários* (MQO) e descrita pela equação da reta de regressão (@fig-reglinear):
+
+$$y = \beta_0 + \beta_1 x + \varepsilon$$
+
+Com vários preditores, tem-se a regressão linear múltipla:
+
+$$y = \beta_0 + \beta_{1} x_{1} + \beta_{2} x_{2} + ... + \beta_{k} x_{k} + \varepsilon$$
+
+```{r}
+#| echo: false
+#| out-width: "50%"
+#| label: fig-reglinear
+#| fig-align: 'center'
+#| fig-cap: "Regressão Linear Simples" 
+#| message: false
+#| warning: false
+
+dados_reg <- readxl::read_excel("dados/dadosReg.xlsx") |> 
+  dplyr::select(idade, comp)
+
+ggplot(dados_reg, 
+       aes(x = idade, y = comp)) +
+  geom_point(position = position_jitter(width = 0.2, height = 0),
+             shape = 19,
+             alpha = 1,
+             size = 2,
+             stroke =1,
+             color = "gray") +
+  geom_smooth(method = "lm", 
+              se =FALSE,
+              color= "blue") +
+  ylab("Comprimento (cm)") +
+  xlab("Idade (meses)") +
+  theme_minimal(base_size = 12) 
+```
+
+Quando o desfecho é uma variável dicotômica (0/1, por exemplo, não ter doença ou ter doença; @fig-outcomebin), o modelo linear não é adequado para relacioná-lo a uma variável contínua como a idade.
+
+![Relação de uma variável desfecho dicotômica e uma variável preditora contínua.](images/vd_vp.png){#fig-outcomebin fig-align="center" width="10cm"}
+
+Se for ajustada uma reta de regressão aos pontos pelo método dos mínimos quadrados (*Ordinary Least Squares - OLS*), o gráfico (@fig-fittingline) terá a aparência abaixo, com a reta se estendendo abaixo de 0 e acima de 1 no eixo Y.
+
+![Reta de regressão quando a variável desfecho é dicotômica.](images/reta_vd.png){#fig-fittingline fig-align="center" width="10cm"}
+
+Os problemas são dois. Primeiro, a probabilidade (Y) não pode assumir valores fora do intervalo \[0, 1\], mas a reta pode. Segundo, como Y segue uma distribuição de Bernoulli, os **erros** do modelo não são normais e sua variância depende de X, pois $Var(Y|x) = p(x)\,[1-p(x)]$; ou seja, os pressupostos de normalidade e de homoscedasticidade dos erros são violados. É possível ajustar um "modelo de probabilidade linear" por MQO, mas ele tem esses defeitos e, por isso, não é a abordagem recomendada na maioria das situações.
+
+A **solução** é usar a **regressão logística binária**, que emprega uma função de ligação (*link function*) para transformar a probabilidade, restrita ao intervalo (0, 1), em um valor que pode ser modelado linearmente e varia de $-\infty$ a $+\infty$. A função de ligação da regressão logística é o **logit**, o logaritmo natural da chance (*odds*):
+
+$$\textrm{logit}(p)= ln\left ( \frac{p}{1 - p} \right )$$
+
+O termo $\frac{p}{1-p}$ é a chance (*odds*), a razão entre a probabilidade de ocorrência do evento (*p*) e a probabilidade de sua não ocorrência ($1-p$). O **logit**[^24-rlb_revisado2-2] é, portanto, o logaritmo natural da chance. Na regressão logística, o logit é modelado como uma função linear dos preditores. Essa relação é a função de ligação, que conecta o componente aleatório (distribuição binomial) ao componente sistemático (combinação linear das variáveis independentes) do GLM [@agresti2015foundations]:
+
+[^24-rlb_revisado2-2]: Também conhecido como `log(odds)` ou `logit(p)`.
+
+$$ln\left ( \frac{p}{1 - p} \right )=\beta_0 + \beta_{1} x_{1} + \beta_{2} x_{2} + ... + \beta_{k} x_{k}$$
+
+Através de manipulação algébrica, podemos isolar *p* e obter a probabilidade do evento Y = 1 diretamente. Denotando o logit por $\eta$ [^24-rlb_revisado2-3]:
+
+[^24-rlb_revisado2-3]: $\eta$ é o preditor linear. Na regressão linear (ligação identidade), $\eta = \mu$. Na regressão logística, $\eta = log(odds)$, ou seja, $odds = e^{\eta}$.
+
+$$ln\left ( \frac{p}{1 - p} \right )=\eta, \qquad \eta=\beta_0 + \beta_{1} x_{1} + \beta_{2} x_{2} + ... + \beta_{k} x_{k}$$
+
+Aplicando a exponencial aos dois lados:
+
+$$\frac{p}{1 - p}=e^{\eta}$$
+
+Multiplicando ambos os lados por $(1 - p)$ e distribuindo:
+
+$$p=e^{\eta}(1-p) = e^{\eta}-e^{\eta}p$$
+
+Agrupando os termos em *p*:
+
+$$p+e^{\eta}p=e^{\eta} \quad\Rightarrow\quad p( 1+ e^{\eta})=e^{\eta}$$
+
+Isolando *p*:
+
+$$p=\frac{e^{\eta}}{1+e^{\eta}} = \frac{1}{1+e^{-\eta}}$$
+
+Esta é a **função logística**, a *inversa* do logit. Substituindo $\eta$ pelo preditor linear:
+
+$$p=\frac{e^{\beta_0 + \beta_{1} x_{1} + ... + \beta_{k} x_{k}}}{1+e^{\beta_0 + \beta_{1} x_{1} + ... + \beta_{k} x_{k}}}$$
+
+O preditor linear pode assumir qualquer valor real, mas probabilidades não podem ser menores que 0 nem maiores que 1. A função logística resolve isso: quando $\eta \to +\infty$, $p \to 1$; e quando $\eta \to -\infty$, $p \to 0$. Ou seja, **não importa o valor dos coeficientes ou das variáveis**, o resultado sempre será uma probabilidade válida. O gráfico da função logística tem forma de "S" (**curva logística** ou **sigmoide**; @fig-logit): a probabilidade varia lentamente quando está próxima de 0 ou de 1 e mais rapidamente em torno de 0,5. Essa forma é uma *suposição* do modelo, que costuma ser razoável para riscos e probabilidades, mas deve ser verificada, e não presumida.
+
+![Curva de Regressão Logística](images/curva_reglog.png){#fig-logit fig-align="center" width="10cm"}
+
+### Máxima Verossimilhança
+
+Diferentemente da regressão linear, cujos coeficientes são estimados por mínimos quadrados ordinários (OLS), os coeficientes da regressão logística são estimados por **máxima verossimilhança** (*maximum likelihood estimation* - MLE): buscam-se os valores de $\beta$ que tornam máxima a probabilidade de observar os dados da amostra. Não há solução algébrica fechada; a função `glm()` do R usa um algoritmo iterativo (mínimos quadrados reponderados iterativamente, ou *Fisher scoring*), o que explica a linha "*Number of Fisher Scoring iterations*" na saída do modelo.
+
+## Pressupostos da RLB
+
+A regressão logística é menos restritiva que a linear: **não exige** normalidade dos resíduos, homocedasticidade nem relação linear entre X e Y. Mesmo assim, há pressupostos importantes [@hosmer2013; @menard2002; @harrell2015].
+
+### Pressupostos do desenho e dos dados
+
+**Variável dependente binária, com categorias mutuamente exclusivas e exaustivas**\
+
+- [Verificação]{.underline}: tabela de frequências; confirme que há apenas dois níveis e que o evento de interesse está codificado como 1.
+
+**Independência das observações**\
+
+- Os casos não podem ser medidas repetidas, dados pareados ou aglomerados (*clusters*).\
+- [Verificação]{.underline}: pelo desenho do estudo. Se houver dependência (pacientes dentro de hospitais, medidas ao longo do tempo), deve-se usar modelos mistos (GLMM), GEE [@liang1986] ou erros padrão robustos por *cluster*.
+
+**Tamanho amostral adequado e eventos suficientes**\
+
+- [Regra prática]{.underline}: pelo menos **10 a 20 eventos por variável preditora (EPV)**, contando o menor grupo da resposta [@peduzzi1996; @vittinghoff2007; @riley2020].\
+- [Verificação]{.underline}: conte os casos do desfecho menos frequente e divida pelo número de parâmetros do modelo. Com poucos eventos ou desfecho raro, considere a regressão logística de Firth [@firth1993].
+
+### Pressupostos do Modelo
+
+**Linearidade entre as variáveis contínuas e o logit**\
+Este é o pressuposto de linearidade correto na logística: a relação é linear com o log-odds, não com a probabilidade.
+
+- [Verificação]{.underline}:
+  - **Teste de Box-Tidwell**: inclua o termo de interação $X \times ln(X)$ no modelo. Se o resultado for significativo, há violação [@box1962]. Usar o nível de significância corrigido por Bonferroni, p. ex. 0,05 dividido pelo número de preditores contínuos. Sem ajuste, a probabilidade de encontrar pelo menos um resultado significativo apenas por acaso aumenta à medida que o número de testes cresce. A correção de Bonferroni controla o erro do Tipo I familiar (*Family-Wise Error Rate*).
+  - Gráfico do logit empírico contra o preditor (por decis).\
+  - Splines ou polinômios fracionários.
+- [Correção]{.underline}: transformar a variável, usar splines [^24-rlb_revisado2-4][@harrell2015rms] ou categorizar (com cautela).
+
+[^24-rlb_revisado2-4]: **Splines** são uma técnica para modelar relações **não lineares** entre uma variável contínua e o desfecho sem precisar categorizar a variável e sem impor uma forma específica (como quadrática ou cúbica).
+
+**Ausência de multicolinearidade**
+
+- [Verificação]{.underline}: **VIF** (problema se \> 5 ou \> 10) e **tolerância** (\< 0,1 ou \< 0,2); matriz de correlações (\|r\| \> 0,8 a 0,9); erros padrão muito inflados ou coeficientes com sinais inesperados [@fox2019; @menard2002].
+- [Correção]{.underline}: remover ou combinar variáveis, ou usar regularização (regressão Ridge/LASSO) [@segatto2024ridge].
+
+**Ausência de outliers e pontos influentes**
+
+- [Verificação]{.underline}:
+  - Resíduos padronizados (\|z\| \> 3)\
+  - **Distância de Cook** (\> 1, ou acima de 4/n como critério mais sensível) [@cook1977; @pregibon1981]\
+  - **Leverage** (*hat values*) e DFBeta\
+- [Observação]{.underline}: investigue os casos antes de excluí-los; só remova se houver erro de dados.
+
+**Especificação correta do modelo**
+
+- Inclusão de todas as variáveis relevantes e exclusão das irrelevantes; ausência de variáveis omitidas importantes e de interações não modeladas.\
+- [Verificação]{.underline}: teste de link, teste de razão de verossimilhança entre modelos, análise de interações plausíveis [@hosmer2013; @harrell2015].
+
+### Problemas que também merecem verificação
+
+**Separação completa ou quase completa**
+
+- Um preditor (ou combinação) prevê perfeitamente o desfecho. Sinais: coeficientes e erros-padrão enormes, avisos de não convergência.\
+- Correção: Firth [@firth1993; @heinze2002], agrupar categorias, remover a variável.
+
+**Células com frequência zero ou muito baixa**
+
+- Atenção a preditores categóricos cruzados com o desfecho.
+
+### Resumo
+
+1.  Desfecho binário
+
+2.  Observações independentes
+
+3.  Amostra/Eventos por variável preditora (EPV) adequados
+
+4.  Linearidade entre as variáveis contínuas e o logit
+
+5.  Sem multicolinearidade severa
+
+6.  Sem *outliers*/pontos influentes
+
+7.  Modelo bem especificado e sem separação
+
+## Dados do exemplo
+
+::: callout-note
+## Contexto
+
+O peso ao nascimento é um marcador importante em Neonatologia. A Organização Mundial da Saúde (OMS) classifica os recém-nascidos, de acordo com o peso e idade gestacional em Pequeno para a Idade Gestacional (PIG), Adequado para a Idade Gestacional (AIG) e Grande para a Idade Gestacional (GIG). Um dos parâmetros para essa avaliação é um estudo multicêntrico e transcultural que estabeleceu padrões internacionais prescritivos de crescimento fetal, tamanho ao nascer e crescimento pós-natal de prematuros, complementando os padrões da OMS [@Villar2014Newborn].
+
+- PIG: peso abaixo do percentil 10 para a idade gestacional;\
+- AIG: peso entre os percentis 10 e 90 para a idade gestacional;\
+- GIG: peso acima do percentil 90 para a idade gestacional.
+
+O nascimento de bebês pequenos para a idade gestacional (PIG) permanece como um dos principais desafios globais de saúde pública, pois é um determinante crítico da mortalidade neonatal e infantil, além de estar associado a repercussões negativas a longo prazo, incluindo atrasos no desenvolvimento cognitivo e maior suscetibilidade a doenças crônicas não transmissíveis na vida adulta, como hipertensão e diabetes.
+
+Diante desse cenário, o presente exemplo tem como objetivo descrever os fatores associados ao nascimento de recém-nascidos pequenos para a idade gestacional (PIG).
+:::
+
+O banco de dados a ser utilizado é `dadosMater.xlsx` (@sec-dadosMater). Este conjunto de dados pode ser obtido [**aqui**](https://github.com/petronioliveira/Arquivos/blob/main/dadosMater.xlsx). Baixe-o para o diretório de trabalho e leia com a função `import()` do pacote `rio` ou `read_excel()` do pacote `readxl`:
+
+```{r}
+dados <- rio::import("dados/dadosMater.xlsx")
+```
+
+### Seleção e Transformação dos dados
+
+Inicialmente, serão selecionadas as variáveis que importam para a análise:
+
+[Variáveis maternas]{.underline}: id, idade_mae, altura, peso, ganho_peso, anos_est, estado_civil, renda, prenatal, fumo, droga, para, ig, tipo_parto, itu, diabetes, hipertensao, inf_cong.
+
+[Variáveis do recém-nascido]{.underline}: sexo e peso_rn.
+
+A seguir, serão criadas novas variáveis, como escores z para os pesos, baseado no Intergrowth-21st [@villar2014] e transformação em fatores.
+
+```{r}
+#| label: setup-rlb
+#| warning: false
+#| message: false
+
+# Dados para RLB
+dadosRLB <- dados |>
+  dplyr::select(id, idade_mae, altura, peso, ganho_peso, anos_est,
+                estado_civil, renda, prenatal, fumo, droga, para, ig,
+                tipo_parto, itu, diabetes, hipertensao, inf_cong,
+                sexo, peso_rn) |>
+  dplyr::mutate(
+
+    # ---- Insumos do INTERGROWTH-21st ----------------------------
+    ig_dias = ig * 7,                                  # ig em semanas completas (+0 dias)
+    sexo_ig = dplyr::if_else(sexo == 1, "M", "F"),     # 1 = masculino
+    peso_kg = peso_rn / 1000,                          # gigs usa kg
+
+    # ---- Escore Z e percentil do peso para IG e sexo -------------
+    # Cobertura do padrão: 168 a 300 dias (24+0 a 42+6 semanas); fora = NA
+    z_peso = gigs::value2zscore(y = peso_kg, x = ig_dias, sex = sexo_ig,
+                                family = "ig_nbs", acronym = "wfga"),
+    p_peso = 100 * gigs::value2centile(y = peso_kg, x = ig_dias, sex = sexo_ig,
+                                       family = "ig_nbs", acronym = "wfga"),
+
+    # ---- Desfecho: PIG (< p10) -----------------------------------
+    pig = factor(dplyr::if_else(p_peso < 10, 1, 0),
+                 levels = c(0, 1), labels = c("Não", "Sim")),
+    baixo_peso = factor(dplyr::if_else(peso_rn < 2500, 1, 0),
+                        levels = c(0, 1), labels = c("Não", "Sim")),
+
+    # ---- Fatores de risco (referência = categoria de menor risco) -
+    fumo_cat      = factor(dplyr::if_else(fumo == 1, "Sim", "Não"),
+                           levels = c("Não", "Sim")),
+    droga_cat     = factor(dplyr::if_else(droga == 1, "Sim", "Não"),
+                           levels = c("Não", "Sim")),
+    prenatal_cat  = factor(dplyr::if_else(prenatal == 2, "Insuficiente", "Adequado"),
+                           levels = c("Adequado", "Insuficiente")),
+    renda_cat     = factor(dplyr::if_else(renda < 3, "<3 SM", ">=3 SM"),
+                           levels = c(">=3 SM", "<3 SM")),
+    eCivil_cat    = factor(dplyr::if_else(estado_civil == 1, "Mãe solo", "Companheiro"),
+                           levels = c("Companheiro", "Mãe solo")),
+    escolaridade  = factor(dplyr::if_else(anos_est < 4, "<4 anos", ">=4 anos"),
+                           levels = c(">=4 anos", "<4 anos")),
+    idade_cat     = factor(dplyr::if_else(idade_mae < 20, "<20 anos", ">=20 anos"),
+                           levels = c(">=20 anos", "<20 anos")),
+    estatura_cat  = factor(dplyr::if_else(altura < 1.50, "<150 cm", ">=150 cm"),
+                           levels = c(">=150 cm", "<150 cm")),
+    ganhoPeso_cat = factor(dplyr::if_else(ganho_peso < 10, "<10 kg", ">=10 kg"),
+                           levels = c(">=10 kg", "<10 kg")),
+    paridade      = factor(dplyr::if_else(para == 0, "Primípara", "Multípara"),
+                           levels = c("Multípara", "Primípara")),
+    itu_cat       = factor(dplyr::if_else(itu == 1, "sim", "não"),
+                           levels = c("não", "sim")),
+    diabetes_cat  = factor(dplyr::if_else(diabetes == 1, "sim", "não"),
+                           levels = c("não", "sim")),
+    hipert_cat    = factor(dplyr::if_else(hipertensao == 1, "sim", "não"),
+                           levels = c("não", "sim")),
+    infcong_cat   = factor(dplyr::if_else(inf_cong == 1, "sim", "não"),
+                           levels = c("não", "sim")),
+
+    # ---- IMC pré-gestacional -----------------------------------
+    imc = peso / altura^2,
+    imc_cat = dplyr::case_when(
+      imc < 18.5 ~ "inadequado",
+      imc < 25   ~ "adequado",
+      imc < 30   ~ "sobrepeso",
+      TRUE       ~ "obesidade"),
+    # SEM ordered = TRUE: ordenado vira contraste polinomial no glm
+    imc_cat = factor(imc_cat,
+                     levels = c("adequado", "inadequado", "sobrepeso", "obesidade")),
+
+    # Apenas descritivo (a IG já está "dentro" do escore Z) ------
+    ig_cat = factor(dplyr::case_when(
+      ig < 37  ~ "pré-termo",
+      ig < 42  ~ "termo",
+      TRUE     ~ "pós-termo"),
+      levels = c("termo", "pré-termo", "pós-termo"))
+  )
+
+names(dadosRLB)
+
+# Funções de formatação (vírgula decimal)
+fmt    <- function(x, d = 2) formatC(x, format = "f", digits = d, decimal.mark = ",")
+fmt_p  <- function(p) ifelse(p < 0.001, "< 0,001", fmt(p, 3))
+fmt_ic <- function(or, lo, hi) paste0(fmt(or), " (", fmt(lo), "–", fmt(hi), ")")
+
+# Rótulos dos coeficientes
+rotulos <- c(
+  "idade_cat<20 anos"        = "Idade < 20 anos",
+  "estatura_cat<150 cm"      = "Estatura < 150 cm",
+  "imc_catinadequado"        = "IMC inadequado (vs. adequado)",
+  "imc_catsobrepeso"         = "IMC sobrepeso (vs. adequado)",
+  "imc_catobesidade"         = "IMC obesidade (vs. adequado)",
+  "ganhoPeso_cat<10 kg"      = "Ganho de peso < 10 kg",
+  "paridadePrimípara"        = "Primiparidade",
+  "fumo_catSim"              = "Fumo",
+  "droga_catSim"             = "Uso de drogas",
+  "prenatal_catInsuficiente" = "Pré-natal insuficiente",
+  "renda_cat<3 SM"           = "Renda < 3 SM",
+  "eCivil_catMãe solo"       = "Mãe solo",
+  "escolaridade<4 anos"      = "Escolaridade < 4 anos",
+  "hipert_catsim"            = "Hipertensão",
+  "diabetes_catsim"          = "Diabetes",
+  "itu_catsim"               = "Infecção urinária",
+  "infcong_catsim"           = "Infecção congênita")
+```
+
+### Desfecho: escore Z e percentil do INTERGROWTH-21st {#sec-rlb-desfecho}
+
+O peso ao nascer (g) foi convertido em escore Z e percentil específicos para a idade gestacional e o sexo, com os padrões de tamanho ao nascer do INTERGROWTH-21st [@villar2014; @villar2016], pelo pacote `gigs` do R. O padrão cobre de 24+0 a 42+6 semanas; os 7 nascidos com 22 e 23 semanas ficaram sem escore e foram excluídos (n analisado = 1.361). Definiu-se **PIG** como percentil $\lt$ 10.
+
+```{r}
+# Excluindo os 7 recém-nascidos não cobertos pelo INTERGROWTH-21st e criando os dadosPIG
+
+dadosPIG <- dplyr::filter(dadosRLB, !is.na(pig))
+
+summary(dadosPIG$z_peso)
+
+tab <- with(data = dadosPIG, table(pig, baixo_peso))
+addmargins(tab)
+
+tab1 <- with(data = dadosPIG, table(pig, ig_cat))
+addmargins(tab1)
+```
+
+A saída dos comandos acima, mostra que o escore Z teve média praticamente 0,00 e desvio padrão 1,04, próximos do esperado (0 e 1). A prevalência de PIG foi semelhante em recém-nascidos a termo (122/1.086; 11,2%) e em pré-termo (32/257; 12,5%), o que mostra que o escore removeu o efeito da idade gestacional. Apenas 84 recém-nascidos eram ao mesmo tempo PIG e de baixo peso ($\lt$ 2.500 g): 151 tinham baixo peso sem serem PIG e 72 eram PIG com 2.500 g ou mais. Os dois desfechos, portanto, não se sobrepõem.
+
+## Modelo Completo e Odds Ratios
+
+O número de eventos disponíveis (peso ao nascer $\lt percentil \ 10$) é de
+
+```{r}
+n_eventos <- sum(dadosPIG$pig == "Sim", na.rm = TRUE)
+n_eventos
+```
+
+Será ajustada uma regressão logística com 17 parâmetros: idade, estatura, IMC pré-gestacional (4 categorias, usa 3), ganho de peso, paridade, fumo, uso de drogas, pré-natal, renda, estado civil, escolaridade, hipertensão, diabetes, infecção urinária e infecção congênita. Sexo e idade gestacional não entraram, porque o escore já é específico para ambos; o tipo de parto também ficou de fora, por ser consequência do parto e não fator de risco. Com 156 eventos, o EPV é de cerca de 9 (156/17), no limite da regra de 10 eventos por parâmetro [@peduzzi1996; @vittinghoff2007; @riley2020].
+
+O modelo completo será designado por `mod_pig` e construído com a função nativa `glm()` (*generalized linear model*), usada para ajustar uma regressão logística no R. Sua sintaxe é semelhante à da função `lm()` da regressão linear. Necessita de alguns argumentos:
+
+- **formula** $\to$ objeto da classe formula. Um preditor típico tem o formato `resposta ~ preditor`, em que `resposta`, na regressão logística binária, é uma variável dicotômica e o preditor pode ser uma série de variáveis numéricas ou categóricas;
+
+- **family** $\to$ uma descrição da distribuição de erro e da função de ligação a ser usada no modelo. O padrão é `family = gaussian()`. Na regressão logística binária, usa-se `family = binomial()` ou `family = binomial(link = "logit")`. Para outras informações, use `help(glm)` ou `help(family)`;
+
+- **data** $\to$ banco de dados.
+
+À esquerda do til (`~`) encontra-se a variável dependente, que pode ser um fator (o **primeiro nível** é interpretado como "não evento" e os demais como "evento") ou uma variável numérica 0/1. Aqui, `pig` é um fator com níveis `Não` e `Sim`, de modo que o modelo estima a chance de `pig` (pequenos para idade gestacional). Após o til, listam-se os preditores. O uso de um ponto (`~ .`) indica a inclusão de todas as demais variáveis do banco; o asterisco (`*`) entre duas variáveis especifica os efeitos principais mais a interação, e os dois-pontos (`:`) especificam somente a interação. Neste modelo , não consta termo de interação e entrarão as variáveis mencionadas acima.
+
+Como a função `glm()` usa o `logit` como ligação padrão para a família binomial, não é necessário especificá-lo, embora isso torne o código mais explícito [@field2012logit].
+
+```{r}
+# Modelo completo: glm (OR, Cook) e lrm (validação e calibração por bootstrap)
+mod_pig <- glm(pig ~ idade_cat + estatura_cat + imc_cat + ganhoPeso_cat + paridade + fumo_cat + droga_cat + prenatal_cat + renda_cat + eCivil_cat + escolaridade + hipert_cat + diabetes_cat + itu_cat + infcong_cat,
+               data = dadosPIG, 
+               family = binomial(link = "logit"))
+
+summary(mod_pig)
+
+fit <- rms::lrm(formula(mod_pig), data = dadosPIG, x = TRUE, y = TRUE)
+
+
+```
+
+Numericamente, os coeficientes de regressão logística não são facilmente interpretáveis em escala bruta, pois estão representados como log (odds) ou logit . Para tornar mais simples, inverte-se a transformação logística, exponenciando os coeficientes (exp(coeficiente)). Isso faz com que os coeficientes se transformem em razões de chance (*odds ratio*), ficando mais intuitivos facilitando a interpretação.
+
+```{r}
+round(exp(cbind(OR = coef(mod_pig), confint(mod_pig))), 2)
+```
+
+Esses dados geram a @tbl-ORajustado:
+
+```{r}
+#| echo: false
+#| message: false
+#| warning: false
+#| label: tbl-ORajustado
+
+library(knitr)
+library(kableExtra)
+
+# Dados
+tab2 <- data.frame(
+  "Fator (categoria vs. referência)" = c(
+    "Idade < 20 anos",
+    "Estatura < 150 cm",
+    "IMC inadequado (vs. adequado)",
+    "IMC sobrepeso (vs. adequado)",
+    "IMC obesidade (vs. adequado)",
+    "Ganho de peso < 10 kg",
+    "Primiparidade",
+    "Fumo",
+    "Uso de drogas",
+    "Pré-natal insuficiente",
+    "Renda < 3 SM",
+    "Mãe solo",
+    "Escolaridade < 4 anos",
+    "Hipertensão",
+    "Diabetes",
+    "Infecção urinária",
+    "Infecção congênita"
+  ),
+  "OR ajustado" = c(
+    "0,77", "2,10", "1,65", "0,69", "0,49", "1,17",
+    "1,73", "2,40", "1,33", "1,23", "1,22", "0,92",
+    "1,42", "0,87", "1,30", "1,41", "1,03"
+  ),
+  "IC 95%" = c(
+    "0,46–1,27", "0,99–4,14", "0,82–3,12",
+    "0,44–1,06", "0,24–0,89", "0,81–1,68",
+    "1,16–2,57", "1,64–3,48", "0,63–2,59",
+    "0,84–1,78", "0,75–2,07", "0,63–1,34",
+    "0,69–2,70", "0,48–1,49", "0,55–2,73",
+    "0,86–2,24", "0,56–1,80"
+  ),
+  "p (LR)" = c(
+    "0,314", "0,054", "0,015 (variável, 3 gl)",
+    "—", "—", "0,392", "0,008", "< 0,001",
+    "0,439", "0,286", "0,442", "0,680",
+    "0,324", "0,626", "0,532", "0,173", "0,913"
+  ),
+  check.names = FALSE
+)
+
+# Tabela formatada
+kable(
+  tab2,
+  format = "html",
+  escape = FALSE,
+  align = c("l", "c", "c", "c"),
+  col.names = c(
+    "Fator (categoria vs. referência)",
+    "OR ajustado",
+    "IC 95%",
+    "p (LR)"
+  ),
+  caption = "Associação entre fatores maternos e o desfecho estudado (modelo ajustado)."
+) |>
+  kable_styling(
+    bootstrap_options = c("striped", "condensed"),
+    full_width = FALSE,
+    position = "center",
+    font_size = 12
+  ) |>
+  column_spec(
+    column = 1,
+    width = "7cm"
+  ) |>
+  column_spec(
+    column = 2,
+    width = "3cm"
+  ) |>
+  column_spec(
+    column = 3,
+    width = "3cm",
+    extra_css = "white-space: nowrap;"
+  ) |>
+  column_spec(
+    column = 4,
+    width = "3.5cm"
+  )
+```
+
+O fumo (OR 2,40) foi a associação mais forte e precisa. A primiparidade (OR 1,73) e a obesidade (OR 0,49, frente ao IMC adequado) também foram significativas e a baixa estatura ficou no limite (OR 2,10; IC 95% 0,99–4,14; *p* = 0,054), melhor descrita como tendência. Os demais fatores tiveram ICs largos, compatíveis com ausência de efeito e também com efeitos relevantes, o que reflete o poder limitado de 156 eventos. Como o PIG tem prevalência de 11,5%, os OR superestimam o risco relativo.
+
+## Modelo por Regressão Logística de Firth
+
+Em 1993, David Firth propôs uma abordagem para solucionar o problema de risco na separação dos casos e não casos, denominada RL de FIrth. Também usada quando as amostras são pequenas ou os eventos são raros.\
+O pacote `logistf`[@heinze2025logistf] aplica a correção de Firth à verossimilhança através da função `logistf()`. Por padrão, intervalos de confiança e testes de hipóteses usam verossimilhança perfilada penalizada (`pl = TRUE`).
+
+```{r}
+library(logistf)
+
+mod_firth <- logistf(formula(mod_pig), pl = TRUE, data = dadosPIG)
+
+summary(mod_firth)   # coeficientes, ICs por verossimilhança perfilada penalizada e p
+```
+
+O `summary()` mostra os coeficientes na escala logit. Para chegar aos OR usa-se os objetos retornados pela função:
+
+```{r}
+tab_firth <- data.frame(
+  OR     = exp(mod_firth$coefficients),
+  IC_inf = exp(mod_firth$ci.lower),
+  IC_sup = exp(mod_firth$ci.upper),
+  p      = mod_firth$prob
+)
+
+round(tab_firth[-1, ], 3)    # sem o intercepto
+```
+
+A **Razão da Verossimilhança global** (*Likelihood Ratio*) dada pelo modelo de Firth:
+
+```{r}
+lr <- 2 * (mod_firth$loglik[["full"]] - mod_firth$loglik[["null"]])
+round(c(LR = lr, 
+        gl = mod_firth$df, 
+        p = pchisq(lr, mod_firth$df, lower.tail = FALSE)), 6)
+```
+
+Com a análise de sensibilidade, o modelo completo foi reajustado por regressão logística de Firth (máxima verossimilhança penalizada, com IC por verossimilhança perfilada penalizada), que reduz o viés de estimativa quando há poucos eventos ou risco de separação [@firth1993; @heinze2002]. Os 17 OR ficaram praticamente idênticos aos da máxima verossimilhança, com diferença máxima de 0,05 (OR do diabetes), e o teste de razão de verossimilhança global foi de 48,50 (17 gl; *p* $\lt 0,001$). Esse teste compara o modelo completo (17 parâmetros) com um modelo só com o intercepto. O resultado mostra que o conjunto dos 17 fatores se associa ao PIG mais do que o acaso explicaria. Esse teste não diz quais fatores importam nem se o modelo prediz bem. Para isso, ver os OR individuais e ver a validação por *bootstrap* (ver @sec-rlb-validacao).\
+A única mudança de classificação foi a da estatura $\lt 150$ cm (@tbl-ORajustado e @tbl-firth): o IC passou a excluir o 1 por pouco (1,02–4,13; *p* = 0,044), em vez de incluí-lo (0,99–4,14; *p* = 0,054 na razão de verossimilhança). É uma variação pequena em torno do limiar de 5% e não altera a descrição como associação limítrofe. A concordância entre os dois métodos indica que as estimativas não sofrem de viés de pequena amostra nem de separação. Ela não resolve, porém, o sobreajuste preditivo discutido na @sec-rlb-validacao (slope de 0,73), que decorre de ajustar 17 parâmetros ao ruído amostral e exigiria encolhimento dos coeficientes, por exemplo por regressão ridge [@segatto2024ridge].
+
+```{r}
+#| echo: false
+#| message: false
+#| warning: false
+#| label: tbl-firth
+
+# Dados
+tab3 <- data.frame(
+  "Fator" = c(
+    "Fumo", "Primiparidade", "IMC obesidade (vs. adequado)", "Estatura < 150 cm"
+  ),
+  "OR por máxima verossimilhança (IC 95%)" = c(
+    "2,40 (1,64 - 3,48)", "1,73 (1,16 - 2,57)", "0,49 (0,24 - 0,89)", "2,10 (0,99 - 4,14)"
+  ),
+  "OR de Firth (IC 95%)" = c(
+    "2,37 (1,63- 3,42)", "1,72 (1,15 - 2,55)", "0,51 (0,26 - 0,92)", "2,13 (1,02 - 4,13)"  ),
+  "p (Firth)" = c(
+    "< 0,001", "0,008", "0,023", "0,044"
+  ),
+  check.names = FALSE
+)
+
+kable(
+  tab3,
+  format = "html",
+  escape = FALSE,
+  align = c("l", "c", "c", "c"),
+  col.names = c(
+    "Fator",
+    "OR por LR (IC 95%)",
+    "OR por Firth (IC 95%)",
+    "p (Firth)"
+  ),
+  caption = "Comparação entre os OR por máxima verossimilhança e 
+  por regressão de Firth para os fatores principais."
+) |>
+  kable_styling(
+    bootstrap_options = c("striped", "condensed"),
+    full_width = FALSE,
+    position = "center",
+    font_size = 12
+  ) |>
+  column_spec(
+    column = 1,
+    width = "7cm"
+  ) |>
+  column_spec(
+    column = 2,
+    width = "5cm"
+  ) |>
+  column_spec(
+    column = 3,
+    width = "4cm",
+    extra_css = "white-space: nowrap;"
+  ) |>
+  column_spec(
+    column = 4,
+    width = "3cm"
+  )
+```
+
+## Modelo Reduzido
+
+É o modelo ajustado com as variáveis fumo, primiparidade, IMC e estatura \< 150 cm, retidas nos dados originais pela eliminação retroativa com critério individual. Ele é tratado como análise de sensibilidade quanto ao número de variáveis; o modelo principal do capítulo é o completo (@sec-rlb-conclusao):
+
+```{r}
+mod_reduzido <- glm(pig ~ fumo_cat + paridade + imc_cat + estatura_cat,
+                    data = dadosPIG, family = binomial)
+
+summary(mod_reduzido)
+
+round(exp(cbind(OR = coef(mod_reduzido), confint(mod_reduzido))), 2)
+```
+
+A @tbl-or-reduzido resume os dados comparando os resultados do modelo reduzido com o modelo completo.
+
+```{r}
+#| label: tbl-or-reduzido
+#| echo: false
+#| message: false
+#| tbl-cap: "OR do modelo reduzido ajustados entre si, com IC 95% por verossimilhança perfilada; p do teste de razão de verossimilhança (Type III)."
+
+ic_red <- exp(confint(mod_reduzido))        # IC por verossimilhança perfilada
+or_red <- exp(coef(mod_reduzido))
+an     <- car::Anova(mod_reduzido, type = 3)
+
+ordem <- c("fumo_catSim", "paridadePrimípara", "imc_catinadequado",
+           "imc_catsobrepeso", "imc_catobesidade", "estatura_cat<150 cm")
+
+# p da razão de verossimilhança por variável (IMC: um p para as 3 categorias)
+p_lr <- c("fumo_catSim"         = an["fumo_cat", "Pr(>Chisq)"],
+          "paridadePrimípara"   = an["paridade", "Pr(>Chisq)"],
+          "imc_catinadequado"   = an["imc_cat", "Pr(>Chisq)"],
+          "estatura_cat<150 cm" = an["estatura_cat", "Pr(>Chisq)"])
+
+p_txt <- ifelse(ordem %in% names(p_lr), fmt_p(p_lr[ordem]), "")
+p_txt[ordem == "imc_catinadequado"] <-
+  paste0(fmt_p(p_lr["imc_catinadequado"]), " (variável, 3 gl)")
+
+tab <- data.frame(
+  Fator       = unname(rotulos[ordem]),
+  OR_reduzido = fmt_ic(or_red[ordem], ic_red[ordem, 1], ic_red[ordem, 2]),
+  p           = p_txt,
+  OR_completo = fmt(exp(coef(mod_pig))[ordem]))
+
+knitr::kable(tab, row.names = FALSE, align = c("l", "l", "l", "r"),
+             col.names = c("Fator (categoria vs. referência)",
+                           "OR modelo reduzido (IC 95%)",
+                           "p (razão de verossimilhança)",
+                           "OR modelo completo"))
+```
+
+Fazendo um teste estatístico (qui-quadrado) para comparar os dois modelos:
+
+```{r}
+anova(mod_reduzido, mod_pig, test = "Chisq")
+```
+
+Em relação ao modelo completo, a diferença de desvio (*Residual deviance*) foi de 8,42 com 11 gl (*p* = 0,675); como a comparação foi feita depois de a seleção olhar os dados, ela favorece o modelo reduzido.
+
+Os OR do modelo reduzido são praticamente iguais aos do completo para fumo, IMC e estatura. A primiparidade cai de 1,73 para 1,48 (*p* de 0,008[^24-rlb_revisado2-5] para 0,032), possivelmente pelo ajuste para as variáveis retiradas ou pelo sobreajuste do modelo completo; em ambos, a associação permanece positiva e significativa. A estatura, limítrofe no modelo completo (*p* = 0,054[^24-rlb_revisado2-6] ), passa a ter IC de 1,01 a 4,17 (*p* = 0,047). Como o *p* oscila em torno de 5% conforme o modelo (0,054 no completo, 0,044 no Firth e 0,047 no reduzido), a estatura continua descrita como associação limítrofe. O modelo reduzido tem AIC de 943,7, contra 957,3 do completo. Quando se comparam os mesmos dados, o AIC (Akaike Information Criterion) com menor valor tende a ser um modelo com melhor ajuste. O AIC busca equilibrar a qualidade do ajuste (verossimilhança) e a complexidade do modelo (número de parâmetros). Entretanto, o que importa é a diferença ($\Delta \ \mathrm{AIC}$). Uma regra prática bastante usada:
+
+[^24-rlb_revisado2-5]: Veja @tbl-ORajustado
+
+[^24-rlb_revisado2-6]: Veja @tbl-ORajustado
+
+- $\Delta \ \mathrm{AIC} < 2$: modelos praticamente equivalentes;
+
+- $\Delta \ \mathrm{AIC} < 7$: alguma evidência a favor do menor AIC;
+
+- $\Delta \ \mathrm{AIC} \ge 10$: forte evidência a favor do menor AIC.
+
+```{r}
+delta_aic <- abs(AIC(mod_reduzido) - AIC(mod_pig))
+round(delta_aic,2)
+```
+
+O teste da razão de verossimilhança e o AIC não mostram ganho de ajuste com as 11 variáveis adicionais do modelo completo (`mod_pig`). Esses resultados, porém, favorecem o modelo reduzido por construção, já que ele foi escolhido com os mesmos dados; e o ganho de desempenho preditivo não se confirma quando a seleção é repetida dentro de cada reamostra do *bootstrap* (@sec-rlb-adicional). O modelo reduzido tem a vantagem de contar com 26 eventos por parâmetro (156/6), contra 9,2 do completo (156/17), e produz OR semelhantes; por isso é apresentado como análise de sensibilidade. O modelo completo, definido a priori, permanece como modelo principal.
+
+## Validação do modelo {#sec-rlb-validacao}
+
+Avaliar:
+
+- multicolinearidade (VIF);
+
+- observações influentes (Cook);
+
+- resíduos/diagnósticos;
+
+- calibração e discriminação (se estiver fazendo predição).
+
+Todos os diagnósticos desta seção referem-se ao modelo completo (`mod_pig`), definido como modelo principal. O modelo reduzido foi tratado como análise de sensibilidade; por ter sido selecionado com os próprios dados, o desempenho preditivo dele só é confiável se a seleção de variáveis for repetida em cada reamostra do *bootstrap*, o que é feito na @sec-rlb-adicional.
+
+### Avaliação da multicolinearidade
+
+Na RLB, a multicolinearidade costuma ser avaliada pelo Fator de Inflação da Variância (VIF - *Variance Inflation Factor*), usando a função `vif()` do pacote `car`:
+
+```{r}
+car::vif(mod_pig)
+```
+
+A saída do `vif()` retorna:
+
+- **GVIF** (*Generalized Variance Inflation Factor*): extensão do VIF para variáveis com mais de 1 grau de liberdade (fatores com múltiplas categorias).\
+- **Df**: Graus de liberdade associados à variável. Para fatores, geralmente é o número de parâmetros estimados.\
+- $\mathrm{GVIF}^{1/(2 \times Df)}$: GVIF ajustado pelo número de graus de liberdade. Esta é a coluna que deve ser interpretada de forma análoga ao VIF tradicional.
+
+Os critérios de diagnóstico não apontaram problemas de multicolinearidade ($\mathrm{GVIF}^{1/(2 \times Df)}$) entre 1,01 e 1,15). Esse resultado é considerado excelente para um modelo de regressão logística.
+
+### Distância de Cook e DFBETAS
+
+A distância de Cook mede o quanto os coeficientes do modelo mudariam se cada observação fosse removida. O limiar conservador habitualmente adotado é $4/n$ e o limiar crítico é 1.
+
+```{r}
+cook   <- cooks.distance(mod_pig)
+round(summary(cook),5)
+
+n_mod  <- nobs(mod_pig)       # n efetivamente usado no modelo
+limiar <- 4 / n_mod
+```
+
+O limiar $4/n$ é igual a `r fmt(limiar, 4)`. O resumo mostra que existem observações acima deste:
+
+```{r}
+n_lim <- which(cook > limiar)
+length(n_lim)
+```
+
+Essas `r length(n_lim)` observações acima do limiar correspondem a `r fmt(100 * length(n_lim) / n_mod, 1)`% das observações, o que não é necessariamente alarmante, pois o critério $4/n$ é muito sensível.\
+A maior distância de Cook foi `r fmt(max(cook), 3)`, substancialmente inferior ao limiar clássico de 1. Esses resultados sugerem ausência de observações excessivamente influentes sobre as estimativas do modelo. A @fig-cook mostra como se distribuem as distâncias de Cook; o ponto mais distante (observação `r names(which.max(cook))`) tem distância de apenas `r fmt(max(cook), 3)`.
+
+```{r}
+#| label: fig-cook
+#| echo: false
+#| fig-width: 7
+#| fig-height: 4
+#| fig-cap: "Distância de Cook das 1.361 observações do modelo completo para PIG. Estão identificadas as cinco maiores (observações 1265, 1015, 767, 743 e 1267); o valor máximo, 0,019, fica muito abaixo do limiar de 1."
+cook_df <- data.frame(
+  obs  = seq_along(cook),
+  cook = cook,
+  flag = cook > limiar)
+
+ggplot(cook_df, aes(x = obs, y = cook)) +
+  geom_point(aes(color = flag), size = 1, alpha = 0.6) +
+  geom_hline(yintercept = limiar, linetype = "dashed",
+             color = "red", linewidth = 1) +
+  ggrepel::geom_text_repel(
+    data  = cook_df |> dplyr::slice_max(cook, n = 5),
+    aes(label = obs), size = 3
+  ) +
+  scale_color_manual(
+    values = c("FALSE" = "green", "TRUE" = "violetred"),
+    labels = c("Abaixo do limiar", "Acima de 4/n"),
+    name   = NULL
+  ) +
+  scale_y_continuous(
+    labels = scales::number_format(accuracy = 0.001),
+    limits = c(0, max(cook) * 1.2)
+  ) +
+  labs(
+    x       = "Índice da observação",
+    y       = "Distância de Cook") +
+  theme_classic()
+
+```
+
+A DFBETAS (*Difference in BETAS*) é uma medida de diagnóstico que avalia o quanto cada observação influencia cada coeficiente do modelo individualmente.\
+Enquanto, a distância de Cook mede a influência de uma observação sobre o modelo como um todo a DFBETAS mede a influência de uma observação sobre um coeficiente específico $\beta_{j}$. É calculado no R com o pacote 'car' usando a função `dfbetas()`:
+
+```{r}
+dfb <- dfbetas(mod_pig)
+```
+
+O critério mais utilizado para identificar observações influentes é igual a $\left | DFBETAS\right |> \frac{2}{\sqrt{n}}$. Ou seja.
+
+```{r}
+n <- nobs(mod_pig)
+2/sqrt(n)
+```
+
+Logo, valores absolutos maiores que aproximadamente $\left | DFBETAS\right |> 0,054$ merecem investigação. Usando a função `summary(abs(dfb))`, pode-se verificar os máximos DFBETAS por coeficientes.\
+O maior valor é `r fmt(max(abs(dfb[, -1])), 3)`, referente ao coeficiente da variável `r names(which.max(apply(abs(dfb[, -1]), 2, max)))`. O critério máximo de $\left | DFBETAS\right |> \frac{2}{\sqrt{n}}$ serve apenas para a triagem. Em amostras grandes ele tende a identificar muitas observações. O que realmente preocupa são valores muito altos, por exemplo:
+
+- $\left | DFBETAS\right |> 1$\
+- $\left | DFBETAS\right |> 2$
+
+e todos os DFBETAS máximos ficaram abaixo de 1 [@cook1977; @pregibon1981]. Nenhuma observação foi excluída.\
+Dessa forma, pode-se concluir que existem observações com alguma influência, mas nenhuma observação altera drasticamente os coeficientes. Portanto, não há evidência de pontos extremamente influentes que indiquem a necessidade de excluir observações ou de refazer o modelo (@tbl-influencia).
+
+```{r}
+#| label: tbl-influencia
+#| echo: false
+#| tbl-cap: "Avaliação de multicolinearidade e influência das observações"
+#| warning: false
+library(tibble)
+
+diag_modelo <- tibble(
+  Diagnóstico = c(
+    "Maior GVIF^(1/(2Df))",
+    "Maior distância de Cook",
+    "Observações com Cook > 4/n",
+    "Maior |DFBETAS|"
+  ),
+  Resultado = c(
+    fmt(max(car::vif(mod_pig)[, 3]), 2),
+    fmt(max(cook), 4),
+    as.character(length(n_lim)),
+    fmt(max(abs(dfb[, -1])), 3)
+  ),
+  Interpretação = c(
+    "Ausência de multicolinearidade relevante",
+    "Sem observações altamente influentes",
+    "Critério conservador de rastreamento",
+    "Sem influência excessiva nos coeficientes"
+  ))
+
+kable(
+  diag_modelo,
+  format = "html",
+  escape = FALSE,
+  align = c("l", "c", "c"),
+  col.names = c(
+    "Indicador",
+    "Valor",
+    "Interpretação"
+  )
+  ) |>
+  kable_styling(
+    bootstrap_options = c("striped", "condensed"),
+    full_width = FALSE,
+    position = "center",
+    font_size = 12
+  ) |>
+  column_spec(
+    column = 1,
+    width = "7cm"
+  ) |>
+  column_spec(
+    column = 2,
+    width = "2cm"
+  ) |>
+  column_spec(
+    column = 3,
+    width = "7cm",
+  ) 
+```
+
+### Avaliação do desempenho do modelo
+
+#### Teste de Hosmer-Lemeshow
+
+O Teste de Hosmer-Lemeshow é um teste estatístico utilizado para avaliar o ajuste (*goodness-of-fit*) de modelos de regressão logística. Tem por objetivo verificar se as probabilidades previstas pelo modelo são consistentes com os resultados observados.\
+A função `hoslem.test()` do pacote `ResourceSelection` permite executar o teste. Como a variável `dadosPIG$pig` encontra-se codificada como `Sim`/`Não` e o teste exige uma variável binária numérica (0/1), usa-se `mod_pig$y`, que já traz o desfecho em 0/1. O valor do argumento `g` (grupos) é escolhido, usando uma regra prática [@hosmer2013applied]:
+
+- Escolhe-se geralmente o número de grupos (*g*) igual ao número de deciles da amostra, ou seja, 10 grupos (g = 10) para uma amostra de 1000 observações.\
+- Amostras moderadas: *g* = 5 ou *g* = 8 podem ser mais adequados.\
+- Amostras pequenas ou eventos raros: reduzir *g*.
+
+```{r}
+ResourceSelection::hoslem.test(
+  x = mod_pig$y,
+  y = fitted(mod_pig),
+  g = 10
+)
+```
+
+O teste de Hosmer-Lemeshow apresentou resultados dependentes do número de grupos (*p* = 0,26 com 6 grupos, 0,013 com 8, 0,010 com 10 e 0,34 com 12) utilizado para a estratificação das probabilidades preditas, evidenciando a conhecida sensibilidade desse teste à definição de *g*. Como todos os preditores são categóricos, há apenas `r length(unique(round(fitted(mod_pig), 8)))` probabilidades previstas distintas entre as `r nobs(mod_pig)` gestantes, e os empates tornam a formação dos grupos em parte arbitrária. Dessa forma, o teste tem papel apenas complementar, e a avaliação do desempenho foi baseada em medidas de discriminação e calibração corrigidas por *bootstrap* [@Harrell2015; @Steyerberg2019].
+
+#### Área sob a curva ROC (AUC)
+
+Pode-se usar a área sob a curva ROC (AUC) [^24-rlb_revisado2-7] para avaliar a capacidade discriminatória do modelo, usando a `roc()` do pacote `pROC`:
+
+[^24-rlb_revisado2-7]: AUC = Area Under Curve, área sob a curva ROC (ver também @sec-rocurve)
+
+```{r}
+library(pROC)
+
+roc_obj <- roc(mod_pig$y, fitted(mod_pig))
+auc(roc_obj)
+ci_auc <- ci.auc(roc_obj)
+ci_auc
+
+# Validação interna por bootstrap (1.000 reamostras): medidas corrigidas pelo
+# otimismo, usadas adiante na calibração e na tabela de desempenho
+set.seed(123)
+val_comp <- rms::validate(fit, B = 1000)
+auc_corr <- (val_comp["Dxy", "index.corrected"] + 1) / 2
+```
+
+A AUC calculada nos próprios dados de ajuste (AUC aparente) é `r fmt(as.numeric(auc(roc_obj)), 2)` (IC 95%: `r fmt(as.numeric(ci_auc)[1], 2)`–`r fmt(as.numeric(ci_auc)[3], 2)`). Como o modelo é avaliado nos mesmos dados em que foi estimado, esse valor é otimista; a AUC corrigida pelo otimismo, obtida por *bootstrap* com 1.000 reamostras, é `r fmt(auc_corr, 2)` (@tbl-desempenho) e é a que deve ser relatada. A @tbl-auc mostra os valores de referência:
+
+```{r}
+#| label: tbl-auc
+#| echo: false
+#| message: false
+#| warning: false
+#| tbl-cap: "Capacidade discriminatória do modelo"
+
+library(flextable)
+
+qualidade <-c("excelente", "boa", "aceitável", "fraca/modesta", "ruim", "sem discriminação")
+auc <- c(">0,90", "0,80 a 0,90", "0,70 a 0,80", "0,60 a 0,70", "0,50 a 0,60", "<0,50")
+
+df <- data.frame(auc, qualidade)
+
+minha_tab <- flextable(df) |>
+  set_header_labels(
+    auc = "AUC",
+    qualidade = "Capacidade de discriminação") |> 
+  autofit() |>
+  theme_booktabs() |>
+  align(align = "center", part = "header") |> 
+  align(align = "center", part = "body") |>   
+  bold(part = "header")
+minha_tab
+```
+
+Portanto, com a AUC corrigida (`r fmt(auc_corr, 2)`, discriminação fraca/modesta), o modelo consegue distinguir gestantes com e sem PIG melhor que o acaso, mas está longe de ser um modelo fortemente preditivo.
+
+#### Calibração e desempenho corrigido pelo otimismo
+
+A calibração mostra se as probabilidades previstas coincidem com as proporções observadas de PIG. Avaliá-la nos mesmos dados em que o modelo foi ajustado não é informativo: na regressão logística estimada por máxima verossimilhança, o intercepto e o *slope* de calibração aparentes valem, por construção, 0 e 1. Por isso, a calibração foi avaliada por *bootstrap*, com a função `calibrate()` do pacote `rms` [@harrell2015]: o modelo é reajustado em 1.000 reamostras e a curva é corrigida pelo otimismo (@fig-calibracao).
+
+```{r}
+#| label: fig-calibracao
+#| echo: true
+#| message: false
+#| warning: false
+#| fig-align: "center"
+#| out-width: "70%"
+#| fig-cap: "Curva de calibração do modelo completo, corrigida por bootstrap (1.000 reamostras). Linha tracejada: calibração ideal; pontilhada: curva aparente, nos dados originais; contínua: curva corrigida pelo otimismo; linhas cinzas: limites de confiança de 95%."
+library(rms)
+
+set.seed(123)
+cal <- rms::calibrate(fit, method = "boot", B = 1000)
+plot(cal,
+     xlab = "Probabilidade prevista de PIG",
+     ylab = "Proporção observada de PIG",
+     subtitles = TRUE,
+     legend = FALSE)
+```
+
+O erro absoluto médio de calibração, corrigido pelo otimismo, foi de 0,014 (rodapé da @fig-calibracao). As demais medidas de desempenho, aparentes e corrigidas pelo otimismo, estão na @tbl-desempenho, calculadas com a função `validate()`.
+
+```{r}
+#| label: tbl-desempenho
+#| echo: false
+#| message: false
+#| warning: false
+#| tbl-cap: "Desempenho do modelo completo: medidas aparentes (nos dados de ajuste) e corrigidas pelo otimismo (bootstrap, 1.000 reamostras)."
+
+auc_ap <- (val_comp["Dxy", "index.orig"] + 1) / 2
+
+desemp <- data.frame(
+  Medida    = c("AUC", "Slope de calibração", "R² de Nagelkerke", "Escore de Brier"),
+  Aparente  = c(fmt(auc_ap, 3),
+                fmt(val_comp["Slope", "index.orig"], 2),
+                fmt(val_comp["R2", "index.orig"], 3),
+                fmt(val_comp["B", "index.orig"], 3)),
+  Corrigida = c(fmt(auc_corr, 3),
+                fmt(val_comp["Slope", "index.corrected"], 2),
+                fmt(val_comp["R2", "index.corrected"], 3),
+                fmt(val_comp["B", "index.corrected"], 3)))
+
+knitr::kable(desemp, row.names = FALSE, align = c("l", "r", "r"),
+             col.names = c("Medida", "Aparente", "Corrigida pelo otimismo"))
+```
+
+O *slope* de calibração aparente é 1,00 por construção; corrigido pelo otimismo, cai para `r fmt(val_comp["Slope", "index.corrected"], 2)`. Isso indica sobreajuste: as previsões do modelo completo são extremas demais para novas gestantes, e os coeficientes (na escala do logit) precisariam ser encolhidos em cerca de `r fmt(100 * (1 - val_comp["Slope", "index.corrected"]), 0)`% para prever bem em dados novos. A curva corrigida da @fig-calibracao mostra o mesmo: acompanha a diagonal até cerca de 20% de risco previsto e fica abaixo dela nas probabilidades mais altas (para um risco previsto de `r fmt(100 * cal[nrow(cal), "predy"], 0)`%, a proporção observada corrigida é de `r fmt(100 * cal[nrow(cal), "calibrated.corrected"], 0)`%), ou seja, o modelo superestima o risco das gestantes com maior risco previsto. O sobreajuste era esperado: com 156 eventos e 17 parâmetros, há cerca de 9 eventos por parâmetro. Em termos práticos, as probabilidades previstas pelo modelo completo não devem ser usadas como estimativas confiáveis do risco individual: a calibração corrigida é razoável até cerca de 20% de risco previsto, mas a discriminação é fraca (AUC corrigida = `r fmt(auc_corr, 2)`).
+
+O R² de Nagelkerke [@nagelkerke1991] foi baixo (`r fmt(val_comp["R2", "index.orig"], 3)` aparente e `r fmt(val_comp["R2", "index.corrected"], 3)` corrigido), como é comum para o PIG, cujos determinantes principais (genéticos, placentários) não constam na base. O escore de Brier corrigido (`r fmt(val_comp["B", "index.corrected"], 3)`) é praticamente igual ao de um modelo sem preditores (`r fmt(mean(mod_pig$y) * (1 - mean(mod_pig$y)), 3)`), o que reforça a baixa capacidade preditiva.
+
+Em síntese, o modelo completo tem discriminação fraca/modesta (AUC corrigida = `r fmt(auc_corr, 2)`) e, embora a calibração aparente seja ideal por construção, a calibração corrigida mostra sobreajuste (*slope* = `r fmt(val_comp["Slope", "index.corrected"], 2)`). Ele serve para descrever os fatores associados ao PIG, não para triagem individual. Embora o teste de Hosmer-Lemeshow tenha indicado falta de ajuste para g = 10, essa conclusão não se mostrou robusta a outras especificações do teste.
+
+## Análise Adicional {#sec-rlb-adicional}
+
+Como análise adicional, a eliminação retroativa por AIC com critério residual (`rms::fastbw`), aplicada ao modelo completo, removeu todas as variáveis exceto o fumo (qui-quadrado residual 26,03; 16 gl; p = 0,054). No passo de sua remoção, a paridade (p = 0,025), a estatura (p = 0,036) e o IMC (p = 0,044) tinham evidência individual de associação. Esse resultado mostra que a seleção automática pelos dados pode descartar variáveis com evidência individual e, por isso, não foi adotada como modelo principal [@harrell2015].
+
+Para estimar o desempenho do procedimento de seleção como um todo, a eliminação retroativa foi repetida dentro de cada uma das 1.000 reamostras do bootstrap [@harrell2015]. O modelo selecionado nos dados originais (apenas o fumo) teve AUC aparente de cerca de 0,59; a AUC corrigida foi de 0,56 (IC 95% 0,51–0,60), com slope de 0,82, R² de 0,008 e escore de Brier de 0,101, igual ao de um modelo sem preditores. O número de variáveis retidas variou de 0 a 8 entre as reamostras (mediana 2; média 2,6), e em 13 das 1.000 nenhuma foi mantida, o que mostra a instabilidade da seleção. A AUC corrigida do procedimento (0,56) é menor que a do modelo completo, sem seleção (0,61), e é a medida que deve ser comparada com ela. Por isso o modelo completo foi mantido como principal.
+
+O critério residual é muito agressivo; por isso a validação foi repetida com a eliminação retroativa por critério individual, que remove uma variável por vez quando seu qui-quadrado é menor que duas vezes seus graus de liberdade. Nos dados originais, esse critério manteve estatura, IMC, paridade e fumo (e removeu a infecção urinária), e o desempenho corrigido ficou praticamente igual ao do modelo completo (@tbl-estrategias).
+
+```{r}
+#| label: tbl-estrategias
+#| echo: false
+#| cache: true
+#| message: false
+#| warning: false
+#| tbl-cap: "Desempenho corrigido por bootstrap das estratégias de modelagem. Nas duas linhas de seleção, a seleção de variáveis foi repetida dentro de cada reamostra (1.000 reamostras); o slope do critério residual se baseia apenas nas reamostras em que ao menos uma variável foi retida."
+
+# validate(bw = TRUE) imprime o passo a passo da seleção; capturamos para não
+# aparecer no capítulo
+silencioso <- function(x) { utils::capture.output(res <- x); res }
+
+set.seed(123)
+v_comp <- silencioso(rms::validate(fit, B = 1000))
+set.seed(123)
+v_ind  <- silencioso(rms::validate(fit, B = 1000, bw = TRUE, type = "individual"))
+set.seed(123)
+v_res  <- silencioso(rms::validate(fit, B = 1000, bw = TRUE))   # critério residual
+
+# Medidas corrigidas de uma validação; AUC = (Dxy + 1)/2
+resumo_val <- function(v) {
+  auc    <- function(d) (d + 1) / 2
+  tem_ic <- all(c("Lower", "Upper") %in% colnames(v)) &&
+            !anyNA(v["Dxy", c("Lower", "Upper")])
+  ic <- if (tem_ic) {
+    paste0(" (", fmt(auc(v["Dxy", "Lower"]), 3), "–", fmt(auc(v["Dxy", "Upper"]), 3), ")")
+  } else ""
+  c(paste0(fmt(auc(v["Dxy", "index.corrected"]), 3), ic),
+    fmt(v["Slope", "index.corrected"], 2),
+    fmt(v["R2", "index.corrected"], 3),
+    fmt(v["B", "index.corrected"], 3))
+}
+
+tab <- rbind(
+  c("Modelo completo, sem seleção",            resumo_val(v_comp)),
+  c("Seleção retroativa, critério individual", resumo_val(v_ind)),
+  c("Seleção retroativa, critério residual",   resumo_val(v_res)))
+
+knitr::kable(tab, row.names = FALSE, align = c("l", "r", "r", "r", "r"),
+             col.names = c("Estratégia", "AUC corrigida (IC 95%)",
+                           "Slope de calibração", "R² corrigido", "Brier corrigido"))
+```
+
+A frequência com que cada variável foi retida nas 1.000 reamostras mede a estabilidade da seleção: fumo (99,7%), paridade (84,8%), IMC (84,4%) e estatura (68,6%) foram as mais estáveis; infecção urinária (49,5%) e as demais (17,7% a 38,0%) mudaram de uma reamostra para outra. O número de fatores retidos variou de 3 a 12 (mediana 7; média 6,7). Assim, o conjunto formado por fumo, paridade e IMC é o mais sustentado pelos dados, a estatura tem sustentação intermediária e a infecção urinária tem sustentação fraca. Em conjunto, as três linhas da tabela indicam que escolher variáveis pelos dados não melhora a capacidade preditiva em relação ao modelo completo.
+
+### Conclusão e limitações {#sec-rlb-conclusao}
+
+Os resultados sustentam fumo, primiparidade e IMC como fatores associados ao PIG nesta maternidade. A discriminação baixa (AUC corrigida ≈ 0,61) e o Brier semelhante ao do modelo nulo desaconselham o uso do modelo para triagem individual. As limitações incluem: dados de um único serviço; exclusão de 7 nascidos com menos de 24 semanas; categorização de variáveis contínuas (idade, estatura, ganho de peso, renda e escolaridade), com perda de informação e sem avaliação da linearidade no logit; sobreajuste do modelo completo (*slope* corrigido de 0,73, com cerca de 9 eventos por parâmetro); possível confusão do ganho de peso pela idade gestacional; e interpretação de OR, que superestimam o risco relativo quando o desfecho é frequente.
+
+Em síntese, a estratégia de análise foi: (1) modelo completo, com as variáveis maternas selecionadas para o capítulo, como modelo principal; (2) regressão de Firth, como sensibilidade quanto ao viés de estimação, que reproduziu os OR da máxima verossimilhança (diferença máxima de 0,05) [@firth1993]; (3) modelo reduzido, com fumo, paridade, IMC e estatura, retidos pela eliminação retroativa individual (as quatro variáveis mais frequentemente retidas no *bootstrap*), como sensibilidade quanto ao número de variáveis, também com OR semelhantes; e (4) validação interna por bootstrap, com a seleção de variáveis repetida em cada reamostra [@harrell2015]. As três abordagens convergem para os mesmos fatores (fumo, primiparidade e IMC), e nenhuma estratégia de seleção superou o modelo completo em desempenho preditivo (AUC corrigida de 0,56 a 0,61).
