@@ -4,6 +4,7 @@ project:
 
 book:
   title: "Bioestatística Usando o R"
+  subtitle: "v3.0.0"
   author: "Petronio Fagundes de Oliveira Filho"
   date: today
   date-format: "DD/MM/YYYY"
