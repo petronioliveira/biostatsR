@@ -1,0 +1,113 @@
+---
+title: "Tabelas no R com a ferramenta table1"
+author: "Petronio Fagundes de Oliveira Filho"
+date: today
+format:
+  html:
+    toc: true
+    toc-title: "Sumário"
+    toc-depth: 5
+    number-sections: true
+    theme: cosmo
+    include-in-header:
+      text: |
+        <style>
+        body { text-align: justify; }
+        </style>
+editor: visual
+lang: pt
+bibliography: referencias.bib
+csl: chicago.csl
+---
+
+## Introdução
+
+O pacote `table1` foi projetado [@rich2025table1] para produzir tabelas de estatísticas descritivas do tipoque normalmente aparecem como "Tabela 1" em um artigo científico. Seu nome deriva disso!\
+Não tem todos os recurso para a construção de tabelas do `gt` ou `flextable` e comparado a esses pacotes possui limitações. Entretanto, ele consegue resolver o seu objetivo específico, criar uma Tabela 1 de maneira bem eficiente.
+
+## Pacotes necessarios
+
+Além de outros pacotes, como `rio`, para carregar o conjunto de dados, é necessário instalar o `table1` e os pacotes de análise estatística como `dplyr` e `ggplot2`.
+
+```{r}
+if(!require("pacman")){install.packages("pacman")} 
+pacman::p_load(dplyr, ggplot2, rio, table1)
+```
+
+## Dados do exemplo
+
+O conjunto de dados `dadosMater.xlsx` que usarei neste post é um que já utilizei diversas vezes e está muito bem documentado no site do livro [@oliveira_biostatsr_sec56]. Pode ser obtido [aqui](https://github.com/petronioliveira/Arquivos/blob/main/dadosMater.xlsx) para baixar em seu diretório de trabalho.
+
+```{r}
+dados <- rio::import("dados/dadosMater.xlsx")
+```
+
+### Seleção e transformação dos dados
+
+Serão selecionadas algumas **variáveis maternas** (idade_mae, peso, altura, ganho_peso, anos_est, prenatal, fumo, tipo_parto, ig) e algumas **variáveis do recém-nascido** (peso_rn, sexo, apgar1):
+
+```{r}
+dados <- dados |> 
+  dplyr::select(idade_mae, peso, altura, ganho_peso, anos_est, prenatal, fumo, tipo_parto, ig, peso_rn, sexo, apgar1) |> 
+  dplyr::mutate(
+    prenatal = factor(dplyr::if_else(prenatal == 2, "Insuficiente", "Adequado"),
+                           levels = c("Adequado", "Insuficiente")),
+    sexo = factor(dplyr::if_else(sexo == 1, "Masculino", "Feminino"),
+                  levels = c("Masculino", "Feminino")),
+    fumo = factor(dplyr::if_else(fumo == 1, "Sim", "Não"),
+                           levels = c("Não", "Sim")),
+    tipo_parto = factor(dplyr::if_else(tipo_parto == 1, "Normal", "Cesareo"),
+                           levels = c("Cesareo", "Normal"))
+  )
+
+dplyr::glimpse(dados)
+```
+
+## Exemplo Básico
+
+Para criar uma tabela descritiva no R com o pacote `table1`, use a função `table1()` com uma fórmula indicando as variáveis e, opcionalmente, o grupo de estratificação após o operador `|`.\
+Para criar uma tabela dos pesos dos recém-nascidos de acordo com o sexo, temos:
+
+```{r}
+table1::table1(~peso_rn + apgar1|sexo, dados)
+```
+
+## Renomeando colunas
+
+Podemos renomear as variáveis, adicionar unidades e ajustar o rótulo da coluna total com a função `label()`:
+
+```{r}
+label(dados$peso_rn) <- "Peso ao Nascer"
+units(dados$peso_rn) <- "g"
+label(dados$apgar1)  <- "Apgar 1º minuto"
+
+table1(
+  ~ peso_rn + apgar1 | sexo,
+  data = dados,
+  overall = c(right = "Total"),
+  topclass = "Rtable1-zebra"
+)
+```
+
+Isto também pode ser feito com a função `setLabel()`:
+
+```{r}
+dados <- dados |> 
+  mutate(
+    idade_mae = setLabel(idade_mae, "Idade Materna (anos)"),
+    altura = setLabel(altura, "Altura (m)"),
+    peso = setLabel(peso, "Peso (kg)"),
+    fumo = setLabel(fumo, "Tabagismo")
+  )
+
+table1(
+  ~ idade_mae + peso + altura | fumo,
+  data = dados,
+  overall = c(right = "Total"),
+  topclass = "Rtable1-zebra"
+)
+```
+
+https://blog.djnavarro.net/posts/2024-06-21_table1/#using-abbreviated-codes
+
+O pacote `table1` fornece valores padrão muito coerente para tabelas de estatísticas descritivas: [variáveis contínuas]{.underline} são resumidas não apenas por meio de médias e desvios padrão, mas também incluem medianas, amplitudes e resumos para dados faltantes. [Variáveis categóricas]{.underline} são resumidas com contagens e porcentagens e, novamente, obtém-se um resumo para dados faltantes (*missing*).
